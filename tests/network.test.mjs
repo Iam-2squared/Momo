@@ -114,3 +114,43 @@ test('Nagoya to Kyoto includes the three requested geographic alternatives', () 
   for(const id of ['yokkaichi','tsu','ise','kameyama','iga']) assert.ok(b.stops.includes(id));
   for(const id of ['gifu','tsuruga','fukui','obama']) assert.ok(c.stops.includes(id));
 });
+
+test('coastal rail routes follow the land around major bays instead of cutting across open water', () => {
+  const geography=JSON.parse(readFileSync(new URL('../public/data/japan.geojson', import.meta.url)));
+  const rings=geography.features.flatMap(f => f.geometry.type==='MultiPolygon' ? f.geometry.coordinates.map(p=>p[0]) : [f.geometry.coordinates[0]]).map(ring=>({
+    ring, minX:Math.min(...ring.map(p=>p[0])),maxX:Math.max(...ring.map(p=>p[0])),minY:Math.min(...ring.map(p=>p[1])),maxY:Math.max(...ring.map(p=>p[1]))
+  }));
+  function onLand(x,y) {
+    return rings.some(({ring,minX,maxX,minY,maxY})=>{
+      if(x<minX || x>maxX || y<minY || y>maxY) return false;
+      let inside=false;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
+        const [xi,yi]=ring[i], [xj,yj]=ring[j];
+        if((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) inside=!inside;
+      }
+      return inside;
+    });
+  }
+  // The source coastline is generalized: allow small shore/harbour rounding, but reject the long sea shortcuts
+  // that a two-point segment would create. Known bridges, tunnels, ships and aircraft are checked separately.
+  const coastalPairs=[['itoigawa','niigata'],['niigata','tsuruoka'],['imabari','takamatsu'],['hakodate','oshambambe'],['oshambambe','higashimuroran'],['higashimuroran','tomakomai'],['hiroshima','iwakuni'],['wakayama','osaka'],['tokyo','chiba'],['tsu','ise']];
+  for(const [from,to] of coastalPairs) {
+    const route=routes.find(r=>r.from===from && r.to===to);
+    assert.ok(route,`${from}→${to}`);
+    let total=0,sea=0;
+    for(let i=0;i<route.coordinates.length-1;i++) {
+      const a=route.coordinates[i],b=route.coordinates[i+1];
+      const steps=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/0.02));
+      for(let k=1;k<steps;k++) {
+        total++;
+        if(!onLand(a[0]+(b[0]-a[0])*k/steps,a[1]+(b[1]-a[1])*k/steps)) sea++;
+      }
+    }
+    assert.ok(sea/total <= 0.15,`${from}→${to}: ${sea}/${total} samples lie offshore`);
+  }
+  // The Kii Peninsula excursion follows the coastal railway through these intermediate cities.
+  for(const [from,to] of [['nara','wakayama'],['wakayama','gobo'],['gobo','kiitanabe'],['kiitanabe','kushimoto'],['kushimoto','shingu']]) {
+    assert.ok(routes.some(r=>r.from===from && r.to===to && ['rail','express'].includes(r.mode)));
+  }
+  assert.ok(!routes.some(r=>r.from==='nara' && r.to==='shingu'), 'avoid a fictional railway through the middle of the Kii mountains');
+});
