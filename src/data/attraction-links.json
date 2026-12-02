@@ -1,0 +1,1391 @@
+{
+  "notice": "見学プレビューの接続線です。複数の乗継・徒歩区間を代表交通手段で簡略表示し、実在する単一路線・運行・入域可能性を示しません。",
+  "routes": [
+    {
+      "id": "access--heritage-asuka-fujiwara",
+      "from": "nara",
+      "to": "heritage-asuka-fujiwara",
+      "mode": "bus",
+      "name": "奈良 → 飛鳥・藤原の宮都とその関連資産群 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.817,
+          34.621
+        ],
+        [
+          135.803,
+          34.538
+        ],
+        [
+          135.806,
+          34.483
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-horyuji",
+      "from": "nara",
+      "to": "heritage-horyuji",
+      "mode": "bus",
+      "name": "奈良 → 法隆寺地域の仏教建造物 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.791,
+          34.648
+        ],
+        [
+          135.749,
+          34.609
+        ],
+        [
+          135.734,
+          34.614
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-fujisan",
+      "from": "fujisummit",
+      "to": "heritage-fujisan",
+      "mode": "walk",
+      "name": "富士山頂 → 富士山―信仰の対象と芸術の源泉 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7274,
+          35.3606
+        ],
+        [
+          138.7274,
+          35.3606
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-ryukyu",
+      "from": "naha",
+      "to": "heritage-ryukyu",
+      "mode": "bus",
+      "name": "那覇 → 琉球王国のグスク及び関連遺産群 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6792,
+          26.2125
+        ],
+        [
+          127.699,
+          26.22
+        ],
+        [
+          127.719,
+          26.217
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-nagasaki-christian",
+      "from": "nagasaki",
+      "to": "heritage-nagasaki-christian",
+      "mode": "bus",
+      "name": "長崎 → 長崎と天草地方の潜伏キリシタン関連遺産 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.8708,
+          32.7532
+        ],
+        [
+          129.873,
+          32.742
+        ],
+        [
+          129.87,
+          32.734
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-himeji",
+      "from": "himeji",
+      "to": "heritage-himeji",
+      "mode": "walk",
+      "name": "姫路 → 姫路城 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.6907,
+          34.8275
+        ],
+        [
+          134.692,
+          34.833
+        ],
+        [
+          134.694,
+          34.839
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-hiraizumi",
+      "from": "hiraizumi",
+      "to": "heritage-hiraizumi",
+      "mode": "walk",
+      "name": "平泉 → 平泉―仏国土（浄土）を表す建築・庭園及び考古学的遺跡群 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1141,
+          38.9885
+        ],
+        [
+          141.106,
+          38.994
+        ],
+        [
+          141.1,
+          39.001
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-genbaku-dome",
+      "from": "hiroshima",
+      "to": "heritage-genbaku-dome",
+      "mode": "walk",
+      "name": "広島 → 広島平和記念碑（原爆ドーム） / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4753,
+          34.3976
+        ],
+        [
+          132.463,
+          34.397
+        ],
+        [
+          132.4536,
+          34.3955
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-ancient-kyoto",
+      "from": "kyoto",
+      "to": "heritage-ancient-kyoto",
+      "mode": "bus",
+      "name": "京都 → 古都京都の文化財（京都市、宇治市、大津市） / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.7588,
+          34.9858
+        ],
+        [
+          135.773,
+          34.99
+        ],
+        [
+          135.78,
+          34.995
+        ],
+        [
+          135.785,
+          34.995
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-ancient-nara",
+      "from": "nara",
+      "to": "heritage-ancient-nara",
+      "mode": "walk",
+      "name": "奈良 → 古都奈良の文化財 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.829,
+          34.684
+        ],
+        [
+          135.84,
+          34.689
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-shirakawago",
+      "from": "shirakawago",
+      "to": "heritage-shirakawago",
+      "mode": "walk",
+      "name": "白川郷 → 白川郷・五箇山の合掌造り集落 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.9065,
+          36.2579
+        ],
+        [
+          136.907,
+          36.257
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-itsukushima",
+      "from": "hiroshima",
+      "to": "heritage-itsukushima",
+      "mode": "ferry",
+      "name": "広島 → 厳島神社 / 船・フェリー接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4753,
+          34.3976
+        ],
+        [
+          132.453,
+          34.36
+        ],
+        [
+          132.405,
+          34.325
+        ],
+        [
+          132.325,
+          34.303
+        ],
+        [
+          132.319,
+          34.296
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-iwami-ginzan",
+      "from": "iwamiginzan",
+      "to": "heritage-iwami-ginzan",
+      "mode": "walk",
+      "name": "石見銀山・大森 → 石見銀山遺跡とその文化的景観 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4448,
+          35.1131
+        ],
+        [
+          132.445,
+          35.105
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-jomon",
+      "from": "shin-aomori",
+      "to": "heritage-jomon",
+      "mode": "bus",
+      "name": "新青森 → 北海道・北東北の縄文遺跡群 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6934,
+          40.827
+        ],
+        [
+          140.697,
+          40.821
+        ],
+        [
+          140.697,
+          40.811
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-mozu-furuichi",
+      "from": "osaka",
+      "to": "heritage-mozu-furuichi",
+      "mode": "rail",
+      "name": "大阪 → 百舌鳥・古市古墳群―古代日本の墳墓群 / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.4959,
+          34.7025
+        ],
+        [
+          135.499,
+          34.649
+        ],
+        [
+          135.485,
+          34.586
+        ],
+        [
+          135.487,
+          34.564
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-munakata",
+      "from": "fukuoka",
+      "to": "heritage-munakata",
+      "mode": "bus",
+      "name": "福岡 → 「神宿る島」宗像・沖ノ島と関連遺産群 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.4206,
+          33.5902
+        ],
+        [
+          130.473,
+          33.666
+        ],
+        [
+          130.524,
+          33.75
+        ],
+        [
+          130.514,
+          33.831
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-kii-pilgrimage",
+      "from": "koyasan",
+      "to": "heritage-kii-pilgrimage",
+      "mode": "walk",
+      "name": "高野山 → 紀伊山地の霊場と参詣道 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.5862,
+          34.2131
+        ],
+        [
+          135.585,
+          34.213
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-sado-gold",
+      "from": "sadoaikawa",
+      "to": "heritage-sado-gold",
+      "mode": "walk",
+      "name": "佐渡・相川 → 佐渡島の金山 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.2511,
+          38.0391
+        ],
+        [
+          138.253,
+          38.042
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-nikko",
+      "from": "nikko",
+      "to": "heritage-nikko",
+      "mode": "walk",
+      "name": "日光 → 日光の社寺 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.622,
+          36.7479
+        ],
+        [
+          139.611,
+          36.752
+        ],
+        [
+          139.599,
+          36.758
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-meiji-industry",
+      "from": "nagasaki",
+      "to": "heritage-meiji-industry",
+      "mode": "ferry",
+      "name": "長崎 → 明治日本の産業革命遺産 製鉄・製鋼、造船、石炭産業 / 船・フェリー接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.8708,
+          32.7532
+        ],
+        [
+          129.863,
+          32.74
+        ],
+        [
+          129.799,
+          32.684
+        ],
+        [
+          129.738,
+          32.627
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-le-corbusier",
+      "from": "tokyo",
+      "to": "heritage-le-corbusier",
+      "mode": "rail",
+      "name": "東京 → ル・コルビュジエの建築作品―近代建築運動への顕著な貢献 / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          139.773,
+          35.699
+        ],
+        [
+          139.777,
+          35.713
+        ],
+        [
+          139.776,
+          35.716
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-tomioka",
+      "from": "tomioka",
+      "to": "heritage-tomioka",
+      "mode": "walk",
+      "name": "富岡 → 富岡製糸場と絹産業遺産群 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.8891,
+          36.255
+        ],
+        [
+          138.888,
+          36.255
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-amami-okinawa",
+      "from": "amami",
+      "to": "heritage-amami-okinawa",
+      "mode": "bus",
+      "name": "奄美大島・名瀬港 → 奄美大島、徳之島、沖縄島北部及び西表島 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.4938,
+          28.3831
+        ],
+        [
+          129.47,
+          28.355
+        ],
+        [
+          129.41,
+          28.31
+        ],
+        [
+          129.362,
+          28.277
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-ogasawara",
+      "from": "chichijima",
+      "to": "heritage-ogasawara",
+      "mode": "walk",
+      "name": "小笠原・父島 → 小笠原諸島 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          142.1945,
+          27.0942
+        ],
+        [
+          142.2,
+          27.084
+        ],
+        [
+          142.209,
+          27.073
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-shirakami",
+      "from": "shirakami",
+      "to": "heritage-shirakami",
+      "mode": "walk",
+      "name": "白神・西目屋 → 白神山地 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.296,
+          40.567
+        ],
+        [
+          140.241,
+          40.537
+        ],
+        [
+          140.18,
+          40.53
+        ],
+        [
+          140.132,
+          40.522
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-shiretoko",
+      "from": "utoro",
+      "to": "heritage-shiretoko",
+      "mode": "walk",
+      "name": "ウトロ・知床 → 知床 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          144.9951,
+          44.0697
+        ],
+        [
+          145.04,
+          44.08
+        ],
+        [
+          145.069,
+          44.102
+        ]
+      ]
+    },
+    {
+      "id": "access--heritage-yakushima",
+      "from": "arakawa",
+      "to": "heritage-yakushima",
+      "mode": "walk",
+      "name": "荒川登山口 → 屋久島 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5344,
+          30.3116
+        ],
+        [
+          130.528,
+          30.324
+        ],
+        [
+          130.535,
+          30.335
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-sapporo-clock",
+      "from": "sapporo",
+      "to": "landmark-sapporo-clock",
+      "mode": "walk",
+      "name": "札幌 → 札幌時計台 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.3508,
+          43.0687
+        ],
+        [
+          141.353,
+          43.0625
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-hakodate",
+      "from": "hakodate",
+      "to": "landmark-hakodate",
+      "mode": "walk",
+      "name": "函館 → 函館・元町の街並み / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.7264,
+          41.7737
+        ],
+        [
+          140.718,
+          41.767
+        ],
+        [
+          140.71,
+          41.762
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-tokyo-tower",
+      "from": "tokyo",
+      "to": "landmark-tokyo-tower",
+      "mode": "rail",
+      "name": "東京 → 東京タワー / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          139.758,
+          35.664
+        ],
+        [
+          139.748,
+          35.657
+        ],
+        [
+          139.7454,
+          35.6586
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-tokyo-skytree",
+      "from": "tokyo",
+      "to": "landmark-tokyo-skytree",
+      "mode": "rail",
+      "name": "東京 → 東京スカイツリー / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          139.79,
+          35.695
+        ],
+        [
+          139.803,
+          35.708
+        ],
+        [
+          139.8107,
+          35.7101
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-matsumoto-castle",
+      "from": "matsumoto",
+      "to": "landmark-matsumoto-castle",
+      "mode": "walk",
+      "name": "松本 → 松本城 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.964,
+          36.2303
+        ],
+        [
+          137.969,
+          36.238
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-nagoya-castle",
+      "from": "nagoya",
+      "to": "landmark-nagoya-castle",
+      "mode": "bus",
+      "name": "名古屋 → 名古屋城 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8815,
+          35.1709
+        ],
+        [
+          136.884,
+          35.18
+        ],
+        [
+          136.899,
+          35.1856
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-ise-jingu",
+      "from": "ise",
+      "to": "landmark-ise-jingu",
+      "mode": "bus",
+      "name": "伊勢 → 伊勢神宮 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.7094,
+          34.4913
+        ],
+        [
+          136.722,
+          34.473
+        ],
+        [
+          136.7258,
+          34.455
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-dinosaur-museum",
+      "from": "katsuyama",
+      "to": "landmark-dinosaur-museum",
+      "mode": "bus",
+      "name": "勝山 → 福井県立恐竜博物館 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.5003,
+          36.0563
+        ],
+        [
+          136.505,
+          36.071
+        ],
+        [
+          136.507,
+          36.083
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-osaka-castle",
+      "from": "osaka",
+      "to": "landmark-osaka-castle",
+      "mode": "rail",
+      "name": "大阪 → 大阪城 / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.4959,
+          34.7025
+        ],
+        [
+          135.517,
+          34.696
+        ],
+        [
+          135.5262,
+          34.6873
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-izumo-taisha",
+      "from": "izumo",
+      "to": "landmark-izumo-taisha",
+      "mode": "bus",
+      "name": "出雲市 → 出雲大社 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.7567,
+          35.3605
+        ],
+        [
+          132.735,
+          35.382
+        ],
+        [
+          132.697,
+          35.39
+        ],
+        [
+          132.686,
+          35.402
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-dogo-onsen",
+      "from": "matsuyama",
+      "to": "landmark-dogo-onsen",
+      "mode": "rail",
+      "name": "松山 → 道後温泉本館 / 鉄道・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.7517,
+          33.8408
+        ],
+        [
+          132.769,
+          33.845
+        ],
+        [
+          132.786,
+          33.852
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-ryozenji",
+      "from": "tokushima",
+      "to": "landmark-ryozenji",
+      "mode": "bus",
+      "name": "徳島 → 四国遍路・霊山寺 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.5509,
+          34.0744
+        ],
+        [
+          134.531,
+          34.115
+        ],
+        [
+          134.502,
+          34.159
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-chikurinji",
+      "from": "kochi",
+      "to": "landmark-chikurinji",
+      "mode": "bus",
+      "name": "高知 → 四国遍路・竹林寺 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.5436,
+          33.5669
+        ],
+        [
+          133.568,
+          33.56
+        ],
+        [
+          133.577,
+          33.546
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-zentsuji",
+      "from": "kotohira",
+      "to": "landmark-zentsuji",
+      "mode": "bus",
+      "name": "琴平 → 四国遍路・善通寺 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.8191,
+          34.1913
+        ],
+        [
+          133.802,
+          34.21
+        ],
+        [
+          133.774,
+          34.224
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-aso",
+      "from": "aso",
+      "to": "landmark-aso",
+      "mode": "bus",
+      "name": "阿蘇 → 阿蘇山 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.08,
+          32.9374
+        ],
+        [
+          131.096,
+          32.918
+        ],
+        [
+          131.104,
+          32.884
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-kumamoto-castle",
+      "from": "kumamoto",
+      "to": "landmark-kumamoto-castle",
+      "mode": "bus",
+      "name": "熊本 → 熊本城 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.6886,
+          32.7897
+        ],
+        [
+          130.7,
+          32.8
+        ],
+        [
+          130.706,
+          32.806
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-sakurajima",
+      "from": "sakurajima",
+      "to": "landmark-sakurajima",
+      "mode": "bus",
+      "name": "桜島港 → 桜島 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5984,
+          31.591
+        ],
+        [
+          130.611,
+          31.59
+        ],
+        [
+          130.627,
+          31.589
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-biwako",
+      "from": "otsu",
+      "to": "landmark-biwako",
+      "mode": "ferry",
+      "name": "大津 → 琵琶湖 / 船・フェリー接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8587,
+          35.0029
+        ],
+        [
+          135.87,
+          35.015
+        ],
+        [
+          135.95,
+          35.12
+        ],
+        [
+          136.095,
+          35.235
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-hikone-castle",
+      "from": "hikone",
+      "to": "landmark-hikone-castle",
+      "mode": "walk",
+      "name": "彦根 → 彦根城 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2638,
+          35.2726
+        ],
+        [
+          136.252,
+          35.276
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-gokayama",
+      "from": "gokayama",
+      "to": "landmark-gokayama",
+      "mode": "walk",
+      "name": "五箇山 → 五箇山・相倉集落 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.9353,
+          36.4297
+        ],
+        [
+          136.935,
+          36.428
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-koyasan",
+      "from": "koyasan",
+      "to": "landmark-koyasan",
+      "mode": "walk",
+      "name": "高野山 → 高野山 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.5862,
+          34.2131
+        ],
+        [
+          135.585,
+          34.213
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-gunkanjima",
+      "from": "heritage-meiji-industry",
+      "to": "landmark-gunkanjima",
+      "mode": "walk",
+      "name": "明治日本の産業革命遺産 製鉄・製鋼、造船、石炭産業 → 軍艦島（端島炭坑） / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.738,
+          32.627
+        ],
+        [
+          129.738,
+          32.627
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-shuri",
+      "from": "heritage-ryukyu",
+      "to": "landmark-shuri",
+      "mode": "walk",
+      "name": "琉球王国のグスク及び関連遺産群 → 首里城跡 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.719,
+          26.217
+        ],
+        [
+          127.719,
+          26.217
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-iriomote",
+      "from": "iriomote",
+      "to": "landmark-iriomote",
+      "mode": "bus",
+      "name": "西表島・大原港 → 西表島 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          123.8976,
+          24.2725
+        ],
+        [
+          123.872,
+          24.287
+        ],
+        [
+          123.832,
+          24.31
+        ],
+        [
+          123.8,
+          24.33
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-tokunoshima",
+      "from": "amami",
+      "to": "landmark-tokunoshima",
+      "mode": "ferry",
+      "name": "奄美大島・名瀬港 → 徳之島 / 船・フェリー接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.4938,
+          28.3831
+        ],
+        [
+          129.49,
+          28.39
+        ],
+        [
+          129.343,
+          28.18
+        ],
+        [
+          129.146,
+          27.98
+        ],
+        [
+          128.962,
+          27.817
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-yanbaru",
+      "from": "yanbaru",
+      "to": "landmark-yanbaru",
+      "mode": "walk",
+      "name": "やんばるの森 → やんばる（沖縄島北部） / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          128.24,
+          26.7564
+        ],
+        [
+          128.236,
+          26.753
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-jomon-sugi",
+      "from": "jomonsugi",
+      "to": "landmark-jomon-sugi",
+      "mode": "walk",
+      "name": "縄文杉周辺 → 縄文杉周辺 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.532,
+          30.361
+        ],
+        [
+          130.531,
+          30.361
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-fuji-fifth",
+      "from": "fuji5",
+      "to": "landmark-fuji-fifth",
+      "mode": "walk",
+      "name": "富士スバルライン五合目 → 富士山・富士スバルライン五合目 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7336,
+          35.3943
+        ],
+        [
+          138.733,
+          35.394
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-tsuruga-port",
+      "from": "tsuruga",
+      "to": "landmark-tsuruga-port",
+      "mode": "bus",
+      "name": "敦賀 → 敦賀港 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.077,
+          35.6451
+        ],
+        [
+          136.07,
+          35.668
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-sabae-glasses",
+      "from": "sabae",
+      "to": "landmark-sabae-glasses",
+      "mode": "walk",
+      "name": "鯖江 → 鯖江の眼鏡産業 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.1862,
+          35.9445
+        ],
+        [
+          136.184,
+          35.947
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-kanazawa",
+      "from": "kanazawa",
+      "to": "landmark-kanazawa",
+      "mode": "bus",
+      "name": "金沢 → 金沢・兼六園周辺 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.6479,
+          36.5781
+        ],
+        [
+          136.656,
+          36.571
+        ],
+        [
+          136.662,
+          36.563
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-kobe-port",
+      "from": "kobe",
+      "to": "landmark-kobe-port",
+      "mode": "walk",
+      "name": "神戸 → 神戸港・メリケンパーク / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.195,
+          34.6944
+        ],
+        [
+          135.189,
+          34.688
+        ],
+        [
+          135.188,
+          34.682
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-sendai-green",
+      "from": "sendai",
+      "to": "landmark-sendai-green",
+      "mode": "bus",
+      "name": "仙台 → 仙台・青葉山 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.8824,
+          38.2601
+        ],
+        [
+          140.872,
+          38.257
+        ],
+        [
+          140.856,
+          38.255
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-takamatsu-port",
+      "from": "takamatsu",
+      "to": "landmark-takamatsu-port",
+      "mode": "walk",
+      "name": "高松 → 高松港 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.0467,
+          34.3508
+        ],
+        [
+          134.049,
+          34.354
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-awaji",
+      "from": "akashi",
+      "to": "landmark-awaji",
+      "mode": "bus",
+      "name": "明石 → 淡路島 / バス・徒歩接続（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.9928,
+          34.6483
+        ],
+        [
+          135.016,
+          34.637
+        ],
+        [
+          135.019,
+          34.599
+        ],
+        [
+          134.937,
+          34.467
+        ],
+        [
+          134.872,
+          34.346
+        ]
+      ]
+    },
+    {
+      "id": "access--landmark-sado-island",
+      "from": "sadoryotsu",
+      "to": "landmark-sado-island",
+      "mode": "walk",
+      "name": "佐渡・両津港 → 佐渡島・両津港 / 徒歩見学（ゲーム用簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.437,
+          38.0785
+        ],
+        [
+          138.437,
+          38.078
+        ]
+      ]
+    }
+  ]
+}
