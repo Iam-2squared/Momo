@@ -6,6 +6,13 @@ import { project } from './projection';
 type Coord = [number, number];
 type Polygon = Coord[][];
 const polygons = (JSON.parse(japanRaw).features[0].geometry.coordinates as Polygon[]);
+const lakes: Coord[][] = [
+  [[136.15,35.46],[136.26,35.43],[136.27,35.32],[136.20,35.20],[136.07,35.08],[135.89,35.02],[135.87,35.12],[136.01,35.26],[136.04,35.39]],
+  [[140.13,36.14],[140.33,36.11],[140.45,36.03],[140.37,35.93],[140.21,35.97]],
+  [[144.25,43.65],[144.40,43.65],[144.43,43.58],[144.30,43.54],[144.23,43.60]],
+  [[140.76,37.47],[140.84,37.49],[140.89,37.41],[140.84,37.34],[140.77,37.38]],
+  [[132.93,35.47],[133.05,35.48],[133.10,35.43],[132.96,35.40]],
+];
 const bounds = polygons.map(p => {
   const ring = p[0];
   return [Math.min(...ring.map(c => c[0])), Math.min(...ring.map(c => c[1])), Math.max(...ring.map(c => c[0])), Math.max(...ring.map(c => c[1]))];
@@ -19,6 +26,7 @@ function insideRing(lon: number, lat: number, ring: Coord[]) {
   return inside;
 }
 export function isJapanLand(lon: number, lat: number) {
+  if (lakes.some(ring => insideRing(lon,lat,ring))) return false;
   return polygons.some((p, i) => {
     const b = bounds[i];
     return lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && insideRing(lon, lat, p[0]) && !p.slice(1).some(r => insideRing(lon, lat, r));
@@ -127,7 +135,7 @@ export function createTerrain(quality: 'low' | 'high' = 'high') {
   const treePoints: {lon:number;lat:number;h:number}[] = [];
   const step=quality==='low'?.18:.13;
   let seed=0;
-  for(let lat=30.2;lat<45.5;lat+=step) for(let lon=129.3;lon<145.8;lon+=step) {
+  for(let lat=24;lat<45.5;lat+=step) for(let lon=129.3;lon<145.8;lon+=step) {
     seed++;
     const x=lon+(random(seed)-.5)*step*.55, z=lat+(random(seed+1)-.5)*step*.55;
     if(!isJapanLand(x,z)) continue;
@@ -158,12 +166,27 @@ export function createTerrain(quality: 'low' | 'high' = 'high') {
     color.set(p.lat>41?'#497c61':p.lat<31?'#267a60':'#548e67');trees.setColorAt(i,color);
   });
   trees.castShadow=true;trees.name='Instanced regional forests';group.add(trees);
+  // Muted rice-field mosaics in actual plains; hill regions retain forest and rock.
+  const fields: {lon:number;lat:number}[] = [];
+  const plains: {center:Coord;radius:number}[] = [
+    {center:[141.8,43.2],radius:.5},{center:[139.15,37.8],radius:.25},
+    {center:[139.65,36.02],radius:.5},{center:[136.8,35.18],radius:.22},
+    {center:[133.95,34.68],radius:.18},{center:[130.55,33.2],radius:.2},
+  ];
+  plains.forEach(({center,radius},r) => {
+    for(let x=-radius;x<=radius;x+=.075) for(let z=-radius;z<=radius;z+=.075) {
+      const lon=center[0]+x,lat=center[1]+z;
+      if(Math.hypot(x,z)<radius && isJapanLand(lon,lat) && elevation(lon,lat)<.25 && random(r*600+x*110+z*67)>.25) fields.push({lon,lat});
+    }
+  });
+  const farms = new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),material('#c1cf7d',{side:THREE.DoubleSide}),fields.length);
+  fields.forEach((p,i)=>{
+    const pos=project(p.lon,p.lat);transform.position.set(pos.x,.633,pos.z);transform.rotation.set(-Math.PI/2,0,.08);transform.scale.set(.35,.45,1);transform.updateMatrix();farms.setMatrixAt(i,transform.matrix);
+    color.set(['#b6c67d','#cfcc91','#9dbe7c','#c5d49a'][i%4]);farms.setColorAt(i,color);
+  });
+  farms.name='Lowland agricultural mosaics';group.add(farms);
   // Recognizable large lakes. Coastline source does not contain inland waters.
-  waterPolygon(group,[[136.15,35.46],[136.26,35.43],[136.27,35.32],[136.20,35.20],[136.07,35.08],[135.89,35.02],[135.87,35.12],[136.01,35.26],[136.04,35.39]]);
-  waterPolygon(group,[[140.13,36.14],[140.33,36.11],[140.45,36.03],[140.37,35.93],[140.21,35.97]]);
-  waterPolygon(group,[[144.25,43.65],[144.40,43.65],[144.43,43.58],[144.30,43.54],[144.23,43.60]]);
-  waterPolygon(group,[[140.76,37.47],[140.84,37.49],[140.89,37.41],[140.84,37.34],[140.77,37.38]]);
-  waterPolygon(group,[[132.93,35.47],[133.05,35.48],[133.10,35.43],[132.96,35.40]]);
+  lakes.forEach(coords => waterPolygon(group, coords));
   // Ishikari, Shinano, Tone, Kiso, Yodo, Yoshino, Chikugo: simplified surface waterways.
   [[[142.2,43.8],[141.8,43.7],[141.7,43.35],[141.38,43.2]],[[138.6,36.7],[138.8,37.1],[138.9,37.4],[139.05,37.93]],[[139.2,36.6],[139.6,36.2],[140.2,35.9],[140.86,35.74]],[[137.1,35.7],[136.9,35.4],[136.72,35.1],[136.72,35.02]],[[135.87,35.02],[135.75,34.87],[135.57,34.75],[135.43,34.67]],[[133.6,33.8],[133.9,34.05],[134.55,34.07]],[[130.9,33.35],[130.6,33.3],[130.34,33.15]]].forEach(p=>river(group,p as Coord[]));
   return group;
