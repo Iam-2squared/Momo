@@ -1,0 +1,140 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createTerrain } from './terrain';
+import { createLandmark, createCityStyle, createVehicle } from './models';
+import { project } from './projection';
+import { modeColors, type Place, type Route, type Mode } from '../types';
+
+const major = new Set(['nagoya','kyoto','osaka','kobe','hiroshima','fukuoka','nagasaki','kumamoto','kagoshima','naha','kanazawa','niigata','sendai','aomori','hakodate','sapporo','asahikawa','tokyo','yokohama','matsuyama','takamatsu','kochi']);
+export class MapWorld {
+  scene = new THREE.Scene();
+  camera:THREE.OrthographicCamera;
+  renderer:THREE.WebGLRenderer;
+  controls:OrbitControls;
+  places:Place[];
+  routes:Route[];
+  selected = 'nagoya';
+  onSelect:(id:string)=>void = ()=>{};
+  onPreviewEnd:()=>void = ()=>{};
+  private routeObjects = new Map<string,THREE.Group>();
+  private curves = new Map<string,THREE.CatmullRomCurve3>();
+  private models = new Map<string,THREE.Group>();
+  private labels:{place:Place;el:HTMLButtonElement}[]=[];
+  private pickables:THREE.Object3D[]=[];
+  private ray = new THREE.Raycaster();
+  private pointer = new THREE.Vector2();
+  private vehicle:THREE.Group|null = null;
+  private journey:{ids:string[];index:number;t:number}|null=null;
+  private ring:THREE.Mesh;
+  private destination:THREE.Vector3|null=null;
+  private targetSpan=0;
+  private quality: 'low'|'high';
+  private activeModes = new Set<string>(Object.keys(modeColors));
+  private activeRouteIds = new Set<string>();
+  private labelsOn=true;
+  private landmarksOn=true;
+  private started=performance.now();
+  private disposed=false;
+  private resizeObserver:ResizeObserver;
+  private anim=0;
+
+  constructor(private container:HTMLElement,places:Place[],routes:Route[]){
+    this.places=places;this.routes=routes;
+    this.quality=window.innerWidth<760?'low':'high';
+    const w=container.clientWidth,h=container.clientHeight;
+    this.camera=new THREE.OrthographicCamera(-95*w/h,95*w/h,95,-95,.1,900);
+    this.camera.position.set(0,190,125);
+    this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:this.quality==='low'?'low-power':'high-performance'});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,this.quality==='low'?1.5:2));
+    this.renderer.setSize(w,h);this.renderer.setClearColor('#b7dce3');
+    this.renderer.shadowMap.enabled=this.quality==='high';this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.25;
+    this.renderer.domElement.setAttribute('aria-label','日本全国の2.5Dマップ。ドラッグで移動、ホイールやピンチで拡大縮小');
+    this.renderer.domElement.setAttribute('role','img');
+    container.prepend(this.renderer.domElement);
+    this.controls=new OrbitControls(this.camera,this.renderer.domElement);
+    this.controls.enableRotate=false;this.controls.enableDamping=true;this.controls.dampingFactor=.12;
+    this.controls.screenSpacePanning=false;this.controls.minZoom=.7;this.controls.maxZoom=24;
+    this.controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
+    this.controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
+    this.controls.addEventListener('start',()=>{this.destination=null;});
+    this.scene.add(new THREE.HemisphereLight('#fff9db','#8bafab',2.6));
+    const sun=new THREE.DirectionalLight('#fff3d6',3.3);sun.position.set(-60,120,65);
+    sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;sun.shadow.camera.far=350;sun.shadow.bias=-.001;this.scene.add(sun);
+    this.scene.add(createTerrain(this.quality));
+    this.addOcean();this.addPlaces();this.addRoutes();
+    this.ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.08,48),new THREE.MeshBasicMaterial({color:'#f16e62',side:THREE.DoubleSide,transparent:true,opacity:.9}));this.ring.rotation.x=-Math.PI/2;this.scene.add(this.ring);
+    this.select('nagoya');
+    let down={x:0,y:0};
+    this.renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+    this.renderer.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;const rect=container.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.ray.setFromCamera(this.pointer,this.camera);const hits=this.ray.intersectObjects(this.pickables,true);if(hits[0]){let ob:THREE.Object3D|null=hits[0].object;while(ob&&!ob.userData.placeId)ob=ob.parent;if(ob)this.onSelect(ob.userData.placeId);}});
+    this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(container);
+    this.overview(false);this.loop();
+  }
+  private addOcean(){
+    const seabed=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshStandardMaterial({color:'#a9d3dc',roughness:1}));seabed.rotation.x=-Math.PI/2;seabed.position.y=-1.8;seabed.receiveShadow=true;this.scene.add(seabed);
+    // Sparse cartographic meridians gently anchor the miniature world.
+    const material=new THREE.LineBasicMaterial({color:'#87bbc9',transparent:true,opacity:.19});
+    for(let lon=120;lon<153;lon+=2){const a=project(lon,20),b=project(lon,49);a.y=b.y=-1.7;this.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),material));}
+    for(let lat=20;lat<49;lat+=2){const a=project(120,lat),b=project(153,lat);a.y=b.y=-1.7;this.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),material));}
+  }
+  private addPlaces(){
+    const markerGeo=new THREE.CylinderGeometry(.23,.23,.18,12);
+    const markerMat=new THREE.MeshStandardMaterial({color:'#fff8e9',roughness:1});
+    for(const p of this.places){
+      const position=project(p.lon,p.lat);position.y=.72;
+      const group=new THREE.Group();group.position.copy(position);group.userData.placeId=p.id;
+      const isLandmark=!!p.model && p.category!=='city';
+      if(isLandmark){const model=createLandmark(p.model!);model.scale.setScalar(p.model==='mountain'?1.5:1.05);group.add(model);}
+      else if(p.category==='city'){group.add(createCityStyle(p.id, this.hash(p.id)));}
+      else {const dot=new THREE.Mesh(markerGeo,markerMat);dot.position.y=.2;group.add(dot);if(p.category==='airport'||p.category==='port'){const v=createVehicle(p.category==='airport'?'air':'ferry');v.scale.setScalar(.5);v.position.y=.2;group.add(v);}}
+      this.scene.add(group);this.models.set(p.id,group);this.pickables.push(group);
+      const label=document.createElement('button');label.type='button';label.className=`map-label ${isLandmark?'landmark-label':''} ${major.has(p.id)?'major-label':''}`;
+      label.dataset.place=p.id;label.innerHTML=`${p.id==='nagoya'?'<i class="start-dot"></i>':''}${p.id==='tokyo'?'<i class="goal-dot"></i>':''}<span></span>`;label.querySelector('span')!.textContent=p.name;
+      label.addEventListener('click',()=>this.onSelect(p.id));this.container.append(label);this.labels.push({place:p,el:label});
+    }
+  }
+  private addRoutes(){
+    for(const route of this.routes){
+      const from=this.places.find(p=>p.id===route.from),to=this.places.find(p=>p.id===route.to);if(!from||!to)continue;
+      const coords=route.coordinates?.length?route.coordinates:[[from.lon,from.lat],[to.lon,to.lat]];
+      const pts=coords.map((c,i)=>{const v=project(c[0],c[1]);v.y=route.mode==='air'?1.5+Math.sin(i/(coords.length-1)*Math.PI)*5:1.02;return v;});
+      if(route.mode==='air'&&pts.length===2){const mid=pts[0].clone().lerp(pts[1],.5);mid.y=Math.min(16,pts[0].distanceTo(pts[1])*.16);pts.splice(1,0,mid);}
+      const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');this.curves.set(route.id,curve);
+      const group=new THREE.Group();
+      const dashed=['air','ferry','walk','ropeway'].includes(route.mode);
+      const material = dashed?new THREE.LineDashedMaterial({color:modeColors[route.mode],dashSize:route.mode==='air'?.8:.3,gapSize:route.mode==='air'?.5:.18,transparent:true,opacity:.7}):new THREE.LineBasicMaterial({color:modeColors[route.mode],transparent:true,opacity:.55});
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(Math.max(12,pts.length*6))),material);line.computeLineDistances();group.add(line);
+      group.userData.mode=route.mode;this.routeObjects.set(route.id,group);this.scene.add(group);
+    }
+  }
+  private hash(s:string){return [...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;}
+  select(id:string){this.selected=id;const p=this.places.find(p=>p.id===id);if(!p)return;this.ring?.position.copy(project(p.lon,p.lat)).setY(1.12);for(const l of this.labels)l.el.classList.toggle('selected',l.place.id===id);}
+  focus(id:string){const p=this.places.find(p=>p.id===id);if(!p)return;this.destination=project(p.lon,p.lat);this.targetSpan=8;}
+  overview(smooth=true){this.destination=project(136,35.8);this.targetSpan=92;if(!smooth){const delta=this.destination.clone().sub(this.controls.target);this.camera.position.add(delta);this.controls.target.copy(this.destination);this.camera.zoom=1;this.destination=null;this.controls.update();}}
+  zoom(factor:number){this.destination=null;this.camera.zoom=THREE.MathUtils.clamp(this.camera.zoom*factor,.7,24);this.camera.updateProjectionMatrix();}
+  setLabels(value:boolean){this.labelsOn=value;}
+  setLandmarks(value:boolean){this.landmarksOn=value;for(const p of this.places)if(p.model&&p.category!=='city')this.models.get(p.id)!.visible=value;}
+  setModes(modes:string[]){this.activeModes=new Set(modes);this.updateRoutes();}
+  highlight(ids:string[]){this.activeRouteIds=new Set(ids);this.updateRoutes();}
+  private updateRoutes(){for(const [id,group] of this.routeObjects){group.visible=this.activeModes.has(group.userData.mode);const selected=this.activeRouteIds.has(id);const line=group.children[0] as THREE.Line;const mat=line.material as THREE.LineBasicMaterial;mat.opacity=selected?1:this.activeRouteIds.size?.18:.55;mat.color.set(selected?'#ef6c58':modeColors[group.userData.mode as Mode]);if(group.children.length>1){const old=group.children.pop()!;if(old instanceof THREE.Mesh){old.geometry.dispose();(old.material as THREE.Material).dispose();}}if(selected){const c=this.curves.get(id)!;const tube=new THREE.Mesh(new THREE.TubeGeometry(c,40,.085,5,false),new THREE.MeshBasicMaterial({color:'#ef7059'}));group.add(tube);}}}
+  preview(ids:string[]){this.stop();if(!ids.length)return;this.journey={ids:ids.filter(id=>this.curves.has(id)),index:0,t:0};if(!this.journey.ids.length){this.stop();return;}this.highlight(ids);this.makeVehicle();}
+  private makeVehicle(){if(this.vehicle)this.scene.remove(this.vehicle);const route=this.routes.find(r=>r.id===this.journey!.ids[this.journey!.index])!;this.vehicle=createVehicle(route.mode);this.vehicle.scale.setScalar(1.3);this.scene.add(this.vehicle);}
+  stop(){this.journey=null;if(this.vehicle){this.scene.remove(this.vehicle);this.vehicle.traverse(ob=>{if(ob instanceof THREE.Mesh){/* Shared model resources live with the scene. */}});this.vehicle=null;}}
+  getState(){return {selected:this.selected,zoom:this.camera.zoom,previewing:!!this.journey,modes:[...this.activeModes],drawCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,quality:this.quality};}
+  private resize(){const w=this.container.clientWidth,h=this.container.clientHeight;this.camera.left=-95*w/h;this.camera.right=95*w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);}
+  private loop=()=>{
+    if(this.disposed)return;this.anim=requestAnimationFrame(this.loop);
+    if(this.destination){const delta=this.destination.clone().sub(this.controls.target).multiplyScalar(.07);this.camera.position.add(delta);this.controls.target.add(delta);const desired=95/this.targetSpan;this.camera.zoom=THREE.MathUtils.lerp(this.camera.zoom,desired,.07);this.camera.updateProjectionMatrix();if(delta.length()<.002&&Math.abs(this.camera.zoom-desired)<.002)this.destination=null;}
+    this.controls.update();const time=(performance.now()-this.started)/1000;
+    this.ring.scale.setScalar(1+Math.sin(time*2)*.09);
+    if(this.journey&&this.vehicle){const j=this.journey;const curve=this.curves.get(j.ids[j.index])!;j.t+=.0028;const v=curve.getPoint(Math.min(1,j.t));this.vehicle.position.copy(v).add(new THREE.Vector3(0,.45,0));const tangent=curve.getTangent(Math.min(1,j.t));this.vehicle.rotation.y=Math.atan2(tangent.x,tangent.z);if(j.t>=1){j.index++;j.t=0;if(j.index>=j.ids.length){this.stop();this.onPreviewEnd();}else this.makeVehicle();}}
+    const w=this.container.clientWidth,h=this.container.clientHeight;const zoom=this.camera.zoom;
+    for(const [id,model] of this.models){const p=this.places.find(p=>p.id===id)!;const v=model.position.clone().project(this.camera);const visible=Math.abs(v.x)<1.12&&Math.abs(v.y)<1.15;model.visible=visible&&(!(p.model&&p.category!=='city')||this.landmarksOn);}
+    const candidates=this.labels.map(l=>{const p=project(l.place.lon,l.place.lat);p.y=2;const v=p.project(this.camera);return {...l,x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,z:v.z,rank:l.place.id===this.selected?0:major.has(l.place.id)?1:l.place.model?2:3};}).sort((a,b)=>a.rank-b.rank);
+    const occupied:{x:number;y:number;width:number}[]=[];
+    for(const l of candidates){const eligible=this.labelsOn&&l.x>15&&l.x<w-15&&l.y>15&&l.y<h-15&&l.z>-1&&l.z<1&&(l.rank<2||zoom>3)&&(l.rank<3||zoom>6);const width=l.place.name.length*12+20;const overlaps=occupied.some(o=>Math.abs(o.x-l.x)<(o.width+width)*.5&&Math.abs(o.y-l.y)<25);const show=eligible&&(!overlaps||l.rank===0);l.el.hidden=!show;if(show){l.el.style.transform=`translate(${l.x}px,${l.y}px) translate(-50%, -125%)`;occupied.push({x:l.x,y:l.y,width});}}
+    this.renderer.render(this.scene,this.camera);
+  };
+  dispose(){this.disposed=true;cancelAnimationFrame(this.anim);this.resizeObserver.disconnect();this.controls.dispose();this.renderer.dispose();}
+}
