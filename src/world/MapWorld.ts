@@ -34,6 +34,9 @@ export class MapWorld {
   private labelsOn=true;
   private landmarksOn=true;
   private started=performance.now();
+  private lastFrame=performance.now();
+  private farCities:THREE.InstancedMesh|null=null;
+  private farSights:THREE.InstancedMesh|null=null;
   private disposed=false;
   private resizeObserver:ResizeObserver;
   private anim=0;
@@ -48,7 +51,7 @@ export class MapWorld {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,this.quality==='low'?1.5:2));
     this.renderer.setSize(w,h);this.renderer.setClearColor('#b7dce3');
     this.renderer.shadowMap.enabled=this.quality==='high';this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.25;
+    this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.08;
     this.renderer.domElement.setAttribute('aria-label','日本全国の2.5Dマップ。ドラッグで移動、ホイールやピンチで拡大縮小');
     this.renderer.domElement.setAttribute('role','img');
     container.prepend(this.renderer.domElement);
@@ -58,8 +61,8 @@ export class MapWorld {
     this.controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
     this.controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
     this.controls.addEventListener('start',()=>{this.destination=null;});
-    this.scene.add(new THREE.HemisphereLight('#fff9db','#8bafab',2.6));
-    const sun=new THREE.DirectionalLight('#fff3d6',3.3);sun.position.set(-60,120,65);
+    this.scene.add(new THREE.HemisphereLight('#fff9db','#8bafab',1.9));
+    const sun=new THREE.DirectionalLight('#fff3d6',2.1);sun.position.set(-60,120,65);
     sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=110;sun.shadow.camera.bottom=-110;sun.shadow.camera.far=350;sun.shadow.bias=-.001;this.scene.add(sun);
     this.scene.add(createTerrain(this.quality));
     this.addOcean();this.addPlaces();this.addRoutes();
@@ -81,18 +84,27 @@ export class MapWorld {
   private addPlaces(){
     const markerGeo=new THREE.CylinderGeometry(.23,.23,.18,12);
     const markerMat=new THREE.MeshStandardMaterial({color:'#fff8e9',roughness:1});
+    const cities:THREE.Vector3[]=[],sights:THREE.Vector3[]=[];
+    const landmarkKinds=new Set(['castle','temple','torii','tower','skytree','factory','church','mountain','forest','island','village','dome','museum','tomb','mine','clock','onsen','city']);
     for(const p of this.places){
       const position=project(p.lon,p.lat);position.y=.72;
       const group=new THREE.Group();group.position.copy(position);group.userData.placeId=p.id;
-      const isLandmark=!!p.model && p.category!=='city';
-      if(isLandmark){const model=createLandmark(p.model!);model.scale.setScalar(p.model==='mountain'?1.5:1.05);group.add(model);}
-      else if(p.category==='city'){group.add(createCityStyle(p.id, this.hash(p.id)));}
+      const isLandmark=!!p.model && p.category!=='city' && landmarkKinds.has(p.model);
+      if(isLandmark){const model=createLandmark(p.model!);model.scale.setScalar(p.model==='mountain'?1.2:.65);group.add(model);sights.push(position.clone());}
+      else if(p.category==='city'){const city=createCityStyle(p.id, this.hash(p.id));city.scale.setScalar(.65);group.add(city);cities.push(position.clone());}
       else {const dot=new THREE.Mesh(markerGeo,markerMat);dot.position.y=.2;group.add(dot);if(p.category==='airport'||p.category==='port'){const v=createVehicle(p.category==='airport'?'air':'ferry');v.scale.setScalar(.5);v.position.y=.2;group.add(v);}}
+      group.userData.detailed=isLandmark||p.category==='city';
       this.scene.add(group);this.models.set(p.id,group);this.pickables.push(group);
       const label=document.createElement('button');label.type='button';label.className=`map-label ${isLandmark?'landmark-label':''} ${major.has(p.id)?'major-label':''}`;
       label.dataset.place=p.id;label.innerHTML=`${p.id==='nagoya'?'<i class="start-dot"></i>':''}${p.id==='tokyo'?'<i class="goal-dot"></i>':''}<span></span>`;label.querySelector('span')!.textContent=p.name;
       label.addEventListener('click',()=>this.onSelect(p.id));this.container.append(label);this.labels.push({place:p,el:label});
     }
+    this.farCities=this.makeFarModels(cities,new THREE.BoxGeometry(.4,.46,.4),'#e2c394');
+    this.farSights=this.makeFarModels(sights,new THREE.ConeGeometry(.4,.8,5),'#587a53');
+  }
+  private makeFarModels(positions:THREE.Vector3[],geometry:THREE.BufferGeometry,color:string){
+    const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshStandardMaterial({color,roughness:1}),positions.length);
+    const dummy=new THREE.Object3D();positions.forEach((p,i)=>{dummy.position.copy(p);dummy.position.y+=.23;dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});this.scene.add(mesh);return mesh;
   }
   private addRoutes(){
     for(const route of this.routes){
@@ -110,8 +122,14 @@ export class MapWorld {
   }
   private hash(s:string){return [...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;}
   select(id:string){this.selected=id;const p=this.places.find(p=>p.id===id);if(!p)return;this.ring?.position.copy(project(p.lon,p.lat)).setY(1.12);for(const l of this.labels)l.el.classList.toggle('selected',l.place.id===id);}
-  focus(id:string){const p=this.places.find(p=>p.id===id);if(!p)return;this.destination=project(p.lon,p.lat);this.targetSpan=8;}
-  overview(smooth=true){this.destination=project(136,35.8);this.targetSpan=92;if(!smooth){const delta=this.destination.clone().sub(this.controls.target);this.camera.position.add(delta);this.controls.target.copy(this.destination);this.camera.zoom=1;this.destination=null;this.controls.update();}}
+  fitRoute(ids:string[]){
+    const points=ids.flatMap(id=>this.curves.get(id)?.getPoints(10)||[]);if(!points.length)return;
+    const box=new THREE.Box3().setFromPoints(points),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());center.y=0;
+    this.destination=center;const aspect=this.container.clientWidth/this.container.clientHeight;
+    this.targetSpan=Math.max(6,size.z*.58+size.y*.5+5,(size.x+7)/Math.max(.5,aspect)/2);
+  }
+  focus(id:string){const p=this.places.find(p=>p.id===id);if(!p)return;this.destination=project(p.lon,p.lat);this.targetSpan=4.6;}
+  overview(smooth=true){this.destination=project(138.5,33.4);this.targetSpan=Math.max(90,112/(this.container.clientWidth/this.container.clientHeight));if(!smooth){const delta=this.destination.clone().sub(this.controls.target);this.camera.position.add(delta);this.controls.target.copy(this.destination);this.camera.zoom=95/this.targetSpan;this.destination=null;this.controls.update();}}
   zoom(factor:number){this.destination=null;this.camera.zoom=THREE.MathUtils.clamp(this.camera.zoom*factor,.7,24);this.camera.updateProjectionMatrix();}
   setLabels(value:boolean){this.labelsOn=value;}
   setLandmarks(value:boolean){this.landmarksOn=value;for(const p of this.places)if(p.model&&p.category!=='city')this.models.get(p.id)!.visible=value;}
@@ -125,12 +143,14 @@ export class MapWorld {
   private resize(){const w=this.container.clientWidth,h=this.container.clientHeight;this.camera.left=-95*w/h;this.camera.right=95*w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);}
   private loop=()=>{
     if(this.disposed)return;this.anim=requestAnimationFrame(this.loop);
-    if(this.destination){const delta=this.destination.clone().sub(this.controls.target).multiplyScalar(.07);this.camera.position.add(delta);this.controls.target.add(delta);const desired=95/this.targetSpan;this.camera.zoom=THREE.MathUtils.lerp(this.camera.zoom,desired,.07);this.camera.updateProjectionMatrix();if(delta.length()<.002&&Math.abs(this.camera.zoom-desired)<.002)this.destination=null;}
+    const frameNow=performance.now(),dt=(frameNow-this.lastFrame)/1000;this.lastFrame=frameNow;const lerp=1-Math.exp(-dt*5);
+    if(this.destination){const delta=this.destination.clone().sub(this.controls.target).multiplyScalar(lerp);this.camera.position.add(delta);this.controls.target.add(delta);const desired=95/this.targetSpan;this.camera.zoom=THREE.MathUtils.lerp(this.camera.zoom,desired,lerp);this.camera.updateProjectionMatrix();if(delta.length()<.002&&Math.abs(this.camera.zoom-desired)<.002)this.destination=null;}
     this.controls.update();const time=(performance.now()-this.started)/1000;
     this.ring.scale.setScalar(1+Math.sin(time*2)*.09);
-    if(this.journey&&this.vehicle){const j=this.journey;const curve=this.curves.get(j.ids[j.index])!;j.t+=.0028;const v=curve.getPoint(Math.min(1,j.t));this.vehicle.position.copy(v).add(new THREE.Vector3(0,.45,0));const tangent=curve.getTangent(Math.min(1,j.t));this.vehicle.rotation.y=Math.atan2(tangent.x,tangent.z);if(j.t>=1){j.index++;j.t=0;if(j.index>=j.ids.length){this.stop();this.onPreviewEnd();}else this.makeVehicle();}}
+    if(this.journey&&this.vehicle){const j=this.journey;const curve=this.curves.get(j.ids[j.index])!;j.t+=dt/3.5;const v=curve.getPoint(Math.min(1,j.t));this.vehicle.position.copy(v).add(new THREE.Vector3(0,.45,0));const tangent=curve.getTangent(Math.min(1,j.t));this.vehicle.rotation.y=Math.atan2(tangent.x,tangent.z);if(j.t>=1){j.index++;j.t=0;if(j.index>=j.ids.length){this.stop();this.onPreviewEnd();}else this.makeVehicle();}}
     const w=this.container.clientWidth,h=this.container.clientHeight;const zoom=this.camera.zoom;
-    for(const [id,model] of this.models){const p=this.places.find(p=>p.id===id)!;const v=model.position.clone().project(this.camera);const visible=Math.abs(v.x)<1.12&&Math.abs(v.y)<1.15;model.visible=visible&&(!(p.model&&p.category!=='city')||this.landmarksOn);}
+    for(const [id,model] of this.models){const p=this.places.find(p=>p.id===id)!;const v=model.position.clone().project(this.camera);const visible=Math.abs(v.x)<1.12&&Math.abs(v.y)<1.15;model.visible=visible&&(!model.userData.detailed||zoom>=2.5||id===this.selected)&&(!(p.model&&p.category!=='city')||this.landmarksOn);}
+    if(this.farCities)this.farCities.visible=zoom<2.5;if(this.farSights)this.farSights.visible=zoom<2.5&&this.landmarksOn;
     const candidates=this.labels.map(l=>{const p=project(l.place.lon,l.place.lat);p.y=2;const v=p.project(this.camera);return {...l,x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,z:v.z,rank:l.place.id===this.selected?0:major.has(l.place.id)?1:l.place.model?2:3};}).sort((a,b)=>a.rank-b.rank);
     const occupied:{x:number;y:number;width:number}[]=[];
     for(const l of candidates){const eligible=this.labelsOn&&l.x>15&&l.x<w-15&&l.y>15&&l.y<h-15&&l.z>-1&&l.z<1&&(l.rank<2||zoom>3)&&(l.rank<3||zoom>6);const width=l.place.name.length*12+20;const overlaps=occupied.some(o=>Math.abs(o.x-l.x)<(o.width+width)*.5&&Math.abs(o.y-l.y)<25);const show=eligible&&(!overlaps||l.rank===0);l.el.hidden=!show;if(show){l.el.style.transform=`translate(${l.x}px,${l.y}px) translate(-50%, -125%)`;occupied.push({x:l.x,y:l.y,width});}}
