@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** Original low-poly miniatures, authored for Momo. No external model assets. */
 const palette = {
@@ -353,6 +354,37 @@ function forest(island = false) {
   return group;
 }
 
+/** Bake each immutable miniature by material, keeping draw calls low on phones. */
+function bake(group: THREE.Group) {
+  group.updateMatrixWorld(true);
+  const buckets = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const meshes: THREE.Mesh[] = [];
+  group.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || Array.isArray(object.material)) return;
+    const geometry = object.geometry.clone();
+    geometry.applyMatrix4(object.matrixWorld);
+    // The original roof is non-indexed; use the same layout for all primitives.
+    const source = geometry.index ? geometry.toNonIndexed() : geometry;
+    source.deleteAttribute('uv');
+    if (source !== geometry) geometry.dispose();
+    const list = buckets.get(object.material) ?? [];
+    list.push(source);
+    buckets.set(object.material, list);
+    meshes.push(object);
+  });
+  for (const mesh of meshes) mesh.removeFromParent();
+  for (const [surface, geometries] of buckets) {
+    const combined = mergeGeometries(geometries, false);
+    for (const geometry of geometries) geometry.dispose();
+    if (!combined) continue;
+    const mesh = new THREE.Mesh(combined, surface);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  return group;
+}
+
 /** Models share immutable primitive geometry and pooled standard materials. */
 export function createLandmark(kind: string): THREE.Group {
   const factories: Record<string, () => THREE.Group> = {
@@ -363,7 +395,7 @@ export function createLandmark(kind: string): THREE.Group {
   };
   const group = (factories[kind] ?? temple)();
   group.name = `landmark-${kind}`;
-  return group;
+  return bake(group);
 }
 
 function random(seed: number) {
@@ -423,7 +455,7 @@ export function createCityStyle(id: string, seed: number): THREE.Group {
   }
   tree(group, -1.02, -0.3, 0.55, tropical ? '#66a87a' : '#8caf75', north);
   tree(group, 0.9, 0.25, 0.48, '#7b9e66', north);
-  return group;
+  return bake(group);
 }
 
 export function createVehicle(mode: string): THREE.Group {
@@ -435,14 +467,14 @@ export function createVehicle(mode: string): THREE.Group {
     wing.rotation.y = -0.12;
     box(group, palette.red, 0.37, 0.03, 0.13, 0, 0.2, -0.34);
     box(group, palette.red, 0.035, 0.24, 0.18, 0, 0.28, -0.34);
-    return group;
+    return bake(group);
   }
   if (mode === 'ferry') {
     cylinder(group, '#36596c', 0.23, 0.29, 0.22, 0, 0.11, 0, 6).scale.set(1, 1, 2.2);
     box(group, palette.white, 0.37, 0.17, 0.6, 0, 0.28);
     box(group, '#8db4bc', 0.27, 0.12, 0.25, 0, 0.43, 0.12);
     cylinder(group, palette.red, 0.055, 0.055, 0.15, 0, 0.5, -0.16, 8);
-    return group;
+    return bake(group);
   }
   if (mode === 'walk') {
     part(group, sphere, '#f1bc88', 0, 0.56, 0, 0.09, 0.1, 0.09);
@@ -452,14 +484,14 @@ export function createVehicle(mode: string): THREE.Group {
       leg.rotation.x = x * 6;
     }
     box(group, '#698d75', 0.12, 0.21, 0.1, 0, 0.37, -0.1);
-    return group;
+    return bake(group);
   }
   if (mode === 'ropeway') {
     box(group, palette.red, 0.37, 0.28, 0.33, 0, 0.19);
     box(group, '#b8dae0', 0.33, 0.13, 0.34, 0, 0.26);
     box(group, palette.dark, 0.035, 0.32, 0.035, 0, 0.51);
     box(group, palette.dark, 0.28, 0.035, 0.035, 0, 0.67);
-    return group;
+    return bake(group);
   }
   const colors: Record<string, string> = { rail: '#61a888', express: '#d79545', shinkansen: '#f8f4e6', bus: '#dc7552' };
   const length = mode === 'bus' ? 0.64 : 1.05;
@@ -473,5 +505,5 @@ export function createVehicle(mode: string): THREE.Group {
   for (const x of [-0.17, 0.17]) for (const z of [-length * 0.31, length * 0.31]) {
     cylinder(group, palette.dark, 0.065, 0.065, 0.03, x, 0.095, z, 8).rotation.z = Math.PI / 2;
   }
-  return group;
+  return bake(group);
 }
