@@ -1,5 +1,68 @@
-# Momo
+# Momo — 日本を、旅しよう。
 
-MOMO V1 — Japan Map Foundation.
+名古屋から日本全国を巡り、東京へ。その先の世界へつながる、独自の2.5Dミニチュアマップです。
 
-Implementation is developed and reviewed on a dedicated branch.
+**V1 Japan Map Foundation** / TypeScript・Vite・Three.js / 無料の静的Webアプリ / 認証・課金・DB不要
+
+![日本全国マップ](screenshots/japan-overview.png)
+
+## 確認
+
+[確認用Cloud Preview](https://593e95e4e588819182eea85352e9cd7f--3000--preview.chatgpt.site/) · [Draft PR #1](https://github.com/Iam-2squared/Momo/pull/1)
+
+Previewは作業環境の所有者向けで、環境の稼働中に利用できます。本番公開はしていません。
+
+## 収録
+
+|項目|件数|
+|---|---:|
+|都道府県|47|
+|地点（都市・交通拠点・観光地）|237|
+|都市|120|
+|交通区間|333|
+|交通モード|8|
+|世界遺産|27（文化22・自然5）|
+|追加ランドマーク・重点構成地点|36|
+|進行|12章・34主要区間・71分岐|
+
+世界遺産はUNESCOの2026-12-02時点の公式登録一覧と照合。飛鳥・藤原の宮都とその関連資産群も含みます。すべての遺産構成資産の敷地を個別再現するのではなく、各登録物件の代表・重点地点を収録しています。
+
+[集計JSON](docs/DATA-REPORT.json) · [全地点CSV](docs/inventory/places.csv) · [全経路CSV](docs/inventory/routes.csv) · [全ランドマークCSV](docs/inventory/landmarks.csv)
+
+## 操作
+
+- ドラッグ/タッチドラッグ：移動。ホイール/ピンチ：ズーム。
+- 地図の建物・地点名をクリック、または検索で地点を選択。
+- 左の区間・分岐を選び「移動をプレビュー」。全分岐が次の主要都市へ合流します。
+- 地域ボタンで地方を見渡し、地点カードの「この場所へ」で建物を拡大。
+- 右のコントロールで全体表示、名古屋への復帰、交通手段・ラベル・建物の表示切替。
+- キーボード：`+`/`-`でズーム、`H`で全体、`N`で名古屋、`/`で検索。
+- モバイルでは右上メニューから旅のパネルを開きます。
+
+区間セレクターは全国をレビューするため自由に切替可能。将来のゲーム進行では主要都市を順番に通過する設計です。プレビューは経路確認用で、運行時刻・現実の所要時間・現在の運航を保証しません。
+
+## 開発
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run test:e2e
+```
+
+Node.js 22.12以上。ポート3000。E2EはChromiumを使用（必要なら `npx playwright install chromium`）。
+
+## スクリーンショット・検証資料
+
+[全体・各地方・都市・富士山・世界遺産・離島・モバイル](screenshots/README.md)
+
+[動作確認結果](docs/VERIFICATION.md) · [引き継ぎ](docs/HANDOFF.md) · [交通網・全進行区間](docs/NETWORK.md) · [世界遺産](docs/HERITAGE.md) · [出典とライセンス](docs/SOURCES.md)
+
+## 範囲と制約
+
+海岸線はNatural Earth。立体地形・建築物・乗り物は独自生成。山の高さ・建物サイズはデフォルメし、密集地点は表示位置を少し広げています。現実の交通網を参考にゲーム用に簡略化しています。
+
+PC/モバイルサイズのChromiumで検証。実機iPhone/Safariは未検証です。全国データは初回同梱し、詳細モデルの生成と描画は可視範囲で制御します。地域データのネットワーク分割読込は未実装です。
+
+ログイン、轟、物件購入売却、収益、ランキング、マルチプレイヤー、海外、ガチャは対象外。既存KGSシステムは変更していません。mainへのマージ・本番公開はユーザーによるマップ確認後に判断します。

@@ -1,0 +1,1122 @@
+{
+  "checkedAt": "2026-12-02",
+  "sourceUrls": [
+    "https://whc.unesco.org/en/statesparties/jp",
+    "https://whc.unesco.org/en/list/1757/"
+  ],
+  "coordinateNote": "代表的な見学・展望地点の概略座標。登録区域や全構成資産の境界ではありません。",
+  "sites": [
+    {
+      "unescoId": 1757,
+      "officialName": "Ancient Capitals of Asuka and Fujiwara",
+      "year": 2026,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1757/",
+      "id": "heritage-asuka-fujiwara",
+      "name": "飛鳥・藤原の宮都とその関連資産群",
+      "prefecture": "奈良県",
+      "region": "近畿",
+      "lat": 34.483,
+      "lon": 135.806,
+      "description": "古代国家の形成を伝える宮殿・寺院・墳墓の遺跡群。模型は藤原宮跡の景観を象徴する。",
+      "model": "tomb",
+      "components": [
+        "飛鳥宮跡",
+        "藤原宮跡",
+        "石舞台古墳",
+        "高松塚古墳"
+      ]
+    },
+    {
+      "unescoId": 660,
+      "officialName": "Buddhist Monuments in the Horyu-ji Area",
+      "year": 1993,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/660/",
+      "id": "heritage-horyuji",
+      "name": "法隆寺地域の仏教建造物",
+      "prefecture": "奈良県",
+      "region": "近畿",
+      "lat": 34.614,
+      "lon": 135.734,
+      "description": "世界最古級の木造建築を伝える法隆寺・法起寺。信仰と建築の歴史に配慮した静かな表現。",
+      "model": "temple",
+      "components": [
+        "法隆寺",
+        "法起寺"
+      ]
+    },
+    {
+      "unescoId": 1418,
+      "officialName": "Fujisan, sacred place and source of artistic inspiration",
+      "year": 2013,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1418/",
+      "id": "heritage-fujisan",
+      "name": "富士山―信仰の対象と芸術の源泉",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.3606,
+      "lon": 138.7274,
+      "description": "信仰・巡礼と芸術に大きな影響を与えた山。自然遺産ではなく文化遺産として登録。",
+      "model": "mountain",
+      "components": [
+        "富士山域",
+        "富士五湖",
+        "富士山本宮浅間大社",
+        "三保松原"
+      ]
+    },
+    {
+      "unescoId": 972,
+      "officialName": "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
+      "year": 2000,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/972/",
+      "id": "heritage-ryukyu",
+      "name": "琉球王国のグスク及び関連遺産群",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.217,
+      "lon": 127.719,
+      "description": "琉球王国の歴史と交流を伝える城跡・聖地。首里城の模型は復元建築を象徴し、登録対象は首里城跡。",
+      "model": "castle",
+      "components": [
+        "首里城跡",
+        "今帰仁城跡",
+        "座喜味城跡",
+        "勝連城跡",
+        "中城城跡",
+        "斎場御嶽"
+      ]
+    },
+    {
+      "unescoId": 1495,
+      "officialName": "Hidden Christian Sites in the Nagasaki Region",
+      "year": 2018,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1495/",
+      "id": "heritage-nagasaki-christian",
+      "name": "長崎と天草地方の潜伏キリシタン関連遺産",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.734,
+      "lon": 129.87,
+      "description": "長く信仰を守った人々の文化的伝統と歴史を伝える。模型は大浦天主堂を象徴する。",
+      "model": "church",
+      "components": [
+        "大浦天主堂",
+        "原城跡",
+        "天草の﨑津集落",
+        "外海の出津集落",
+        "久賀島の集落"
+      ]
+    },
+    {
+      "unescoId": 661,
+      "officialName": "Himeji-jo",
+      "year": 1993,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/661/",
+      "id": "heritage-himeji",
+      "name": "姫路城",
+      "prefecture": "兵庫県",
+      "region": "近畿",
+      "lat": 34.839,
+      "lon": 134.694,
+      "description": "白漆喰の連立式天守と城郭の構造を表す、日本の木造城郭建築の代表例。",
+      "model": "castle",
+      "components": [
+        "姫路城"
+      ]
+    },
+    {
+      "unescoId": 1277,
+      "officialName": "Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land",
+      "year": 2011,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1277/",
+      "id": "heritage-hiraizumi",
+      "name": "平泉―仏国土（浄土）を表す建築・庭園及び考古学的遺跡群",
+      "prefecture": "岩手県",
+      "region": "東北",
+      "lat": 39.001,
+      "lon": 141.1,
+      "description": "中尊寺・毛越寺など、浄土の思想と自然が結びついた文化的景観。",
+      "model": "temple",
+      "components": [
+        "中尊寺",
+        "毛越寺",
+        "観自在王院跡",
+        "無量光院跡",
+        "金鶏山"
+      ]
+    },
+    {
+      "unescoId": 775,
+      "officialName": "Hiroshima Peace Memorial (Genbaku Dome)",
+      "year": 1996,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/775/",
+      "id": "heritage-genbaku-dome",
+      "name": "広島平和記念碑（原爆ドーム）",
+      "prefecture": "広島県",
+      "region": "中国",
+      "lat": 34.3955,
+      "lon": 132.4536,
+      "description": "核兵器の惨禍を伝え、恒久平和を願う慰霊の場所。娯楽的演出や報酬を伴わず、静かな模型で表示する。",
+      "model": "dome",
+      "components": [
+        "原爆ドーム"
+      ]
+    },
+    {
+      "unescoId": 688,
+      "officialName": "Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)",
+      "year": 1994,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/688/",
+      "id": "heritage-ancient-kyoto",
+      "name": "古都京都の文化財（京都市、宇治市、大津市）",
+      "prefecture": "京都府",
+      "region": "近畿",
+      "lat": 34.995,
+      "lon": 135.785,
+      "description": "千年を超える都の寺社・城郭・庭園。模型は清水寺の舞台と塔を象徴する。",
+      "model": "temple",
+      "components": [
+        "清水寺",
+        "鹿苑寺",
+        "慈照寺",
+        "二条城",
+        "平等院",
+        "延暦寺"
+      ]
+    },
+    {
+      "unescoId": 870,
+      "officialName": "Historic Monuments of Ancient Nara",
+      "year": 1998,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/870/",
+      "id": "heritage-ancient-nara",
+      "name": "古都奈良の文化財",
+      "prefecture": "奈良県",
+      "region": "近畿",
+      "lat": 34.689,
+      "lon": 135.84,
+      "description": "東大寺・春日大社・平城宮跡などに残る古代の都と自然の文化的景観。",
+      "model": "temple",
+      "components": [
+        "東大寺",
+        "興福寺",
+        "春日大社",
+        "春日山原始林",
+        "平城宮跡"
+      ]
+    },
+    {
+      "unescoId": 734,
+      "officialName": "Historic Villages of Shirakawa-go and Gokayama",
+      "year": 1995,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/734/",
+      "id": "heritage-shirakawago",
+      "name": "白川郷・五箇山の合掌造り集落",
+      "prefecture": "岐阜県",
+      "region": "中部",
+      "lat": 36.257,
+      "lon": 136.907,
+      "description": "豪雪地帯の暮らしに適応した合掌造りの家並み。白川郷と富山県五箇山の集落で構成。",
+      "model": "village",
+      "components": [
+        "荻町集落",
+        "相倉集落",
+        "菅沼集落"
+      ]
+    },
+    {
+      "unescoId": 776,
+      "officialName": "Itsukushima Shinto Shrine",
+      "year": 1996,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/776/",
+      "id": "heritage-itsukushima",
+      "name": "厳島神社",
+      "prefecture": "広島県",
+      "region": "中国",
+      "lat": 34.296,
+      "lon": 132.319,
+      "description": "海と社殿が結びつく信仰の景観。潮の満ち引きを象徴する鳥居模型。",
+      "model": "torii",
+      "components": [
+        "厳島神社"
+      ]
+    },
+    {
+      "unescoId": 1246,
+      "officialName": "Iwami Ginzan Silver Mine and its Cultural Landscape",
+      "year": 2007,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1246/",
+      "id": "heritage-iwami-ginzan",
+      "name": "石見銀山遺跡とその文化的景観",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.105,
+      "lon": 132.445,
+      "description": "銀の採掘・精錬・輸送と山林の景観を伝える。模型は坑道入口を象徴する。",
+      "model": "mine",
+      "components": [
+        "銀鉱山跡と鉱山町",
+        "石見銀山街道",
+        "港と港町"
+      ]
+    },
+    {
+      "unescoId": 1632,
+      "officialName": "Jomon Prehistoric Sites in Northern Japan",
+      "year": 2021,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1632/",
+      "id": "heritage-jomon",
+      "name": "北海道・北東北の縄文遺跡群",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.811,
+      "lon": 140.697,
+      "description": "定住と祭祀の文化を伝える17遺跡。代表表示は三内丸山遺跡。",
+      "model": "village",
+      "components": [
+        "三内丸山遺跡",
+        "大湯環状列石",
+        "御所野遺跡",
+        "垣ノ島遺跡",
+        "北黄金貝塚"
+      ]
+    },
+    {
+      "unescoId": 1593,
+      "officialName": "Mozu-Furuichi Kofun Group: Mounded Tombs of Ancient Japan",
+      "year": 2019,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1593/",
+      "id": "heritage-mozu-furuichi",
+      "name": "百舌鳥・古市古墳群―古代日本の墳墓群",
+      "prefecture": "大阪府",
+      "region": "近畿",
+      "lat": 34.564,
+      "lon": 135.487,
+      "description": "古代の社会と葬送文化を伝える巨大な墳墓群。立入可能な見学地点から見る象徴模型。",
+      "model": "tomb",
+      "components": [
+        "仁徳天皇陵古墳",
+        "履中天皇陵古墳",
+        "応神天皇陵古墳"
+      ]
+    },
+    {
+      "unescoId": 1535,
+      "officialName": "Sacred Island of Okinoshima and Associated Sites in the Munakata Region",
+      "year": 2017,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1535/",
+      "id": "heritage-munakata",
+      "name": "「神宿る島」宗像・沖ノ島と関連遺産群",
+      "prefecture": "福岡県",
+      "region": "九州",
+      "lat": 33.831,
+      "lon": 130.514,
+      "description": "海の交流と祭祀の歴史を伝える。模型は参拝可能な宗像大社辺津宮を代表表示し、沖ノ島への観光上陸を案内しない。",
+      "model": "torii",
+      "components": [
+        "沖ノ島",
+        "宗像大社沖津宮遙拝所",
+        "宗像大社中津宮",
+        "宗像大社辺津宮",
+        "新原・奴山古墳群"
+      ]
+    },
+    {
+      "unescoId": 1142,
+      "officialName": "Sacred Sites and Pilgrimage Routes in the Kii Mountain Range",
+      "year": 2004,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1142/",
+      "id": "heritage-kii-pilgrimage",
+      "name": "紀伊山地の霊場と参詣道",
+      "prefecture": "和歌山県",
+      "region": "近畿",
+      "lat": 34.213,
+      "lon": 135.585,
+      "description": "高野山・熊野三山・吉野大峯と参詣道が結ぶ、山岳信仰の文化的景観。",
+      "model": "temple",
+      "components": [
+        "高野山",
+        "熊野三山",
+        "吉野・大峯",
+        "熊野参詣道"
+      ]
+    },
+    {
+      "unescoId": 1698,
+      "officialName": "Sado Island Gold Mines",
+      "year": 2024,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1698/",
+      "id": "heritage-sado-gold",
+      "name": "佐渡島の金山",
+      "prefecture": "新潟県",
+      "region": "中部",
+      "lat": 38.042,
+      "lon": 138.253,
+      "description": "伝統的な手工業による金生産の歴史を伝える。採掘技術とそこで働いた人々の歴史を学ぶ場所。",
+      "model": "mine",
+      "components": [
+        "西三川砂金山",
+        "相川鶴子金銀山"
+      ]
+    },
+    {
+      "unescoId": 913,
+      "officialName": "Shrines and Temples of Nikko",
+      "year": 1999,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/913/",
+      "id": "heritage-nikko",
+      "name": "日光の社寺",
+      "prefecture": "栃木県",
+      "region": "関東",
+      "lat": 36.758,
+      "lon": 139.599,
+      "description": "山林と一体となる東照宮・二荒山神社・輪王寺。彫刻と社殿の奥行きを象徴する模型。",
+      "model": "temple",
+      "components": [
+        "東照宮",
+        "二荒山神社",
+        "輪王寺"
+      ]
+    },
+    {
+      "unescoId": 1484,
+      "officialName": "Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining",
+      "year": 2015,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1484/",
+      "id": "heritage-meiji-industry",
+      "name": "明治日本の産業革命遺産 製鉄・製鋼、造船、石炭産業",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.627,
+      "lon": 129.738,
+      "description": "8県23資産からなる産業化の歴史。代表模型は端島炭坑（軍艦島）。労働の歴史を含む遺産全体を学ぶ。",
+      "model": "factory",
+      "components": [
+        "端島炭坑",
+        "三池炭鉱",
+        "官営八幡製鐵所",
+        "韮山反射炉",
+        "旧集成館",
+        "松下村塾"
+      ]
+    },
+    {
+      "unescoId": 1321,
+      "officialName": "The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement",
+      "year": 2016,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1321/",
+      "id": "heritage-le-corbusier",
+      "name": "ル・コルビュジエの建築作品―近代建築運動への顕著な貢献",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.716,
+      "lon": 139.776,
+      "description": "7か国にまたがる登録物件。日本の構成資産は上野の国立西洋美術館本館。",
+      "model": "museum",
+      "components": [
+        "国立西洋美術館本館"
+      ]
+    },
+    {
+      "unescoId": 1449,
+      "officialName": "Tomioka Silk Mill and Related Sites",
+      "year": 2014,
+      "category": "cultural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1449/",
+      "id": "heritage-tomioka",
+      "name": "富岡製糸場と絹産業遺産群",
+      "prefecture": "群馬県",
+      "region": "関東",
+      "lat": 36.255,
+      "lon": 138.888,
+      "description": "日本の近代養蚕・製糸技術の発展と交流を伝える。赤レンガの製糸場を象徴する。",
+      "model": "factory",
+      "components": [
+        "富岡製糸場",
+        "田島弥平旧宅",
+        "高山社跡",
+        "荒船風穴"
+      ]
+    },
+    {
+      "unescoId": 1574,
+      "officialName": "Amami-Oshima Island, Tokunoshima Island, Northern part of Okinawa Island, and Iriomote Island",
+      "year": 2021,
+      "category": "natural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1574/",
+      "id": "heritage-amami-okinawa",
+      "name": "奄美大島、徳之島、沖縄島北部及び西表島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 28.277,
+      "lon": 129.362,
+      "description": "島ごとの進化と生物多様性を守る亜熱帯の森。代表表示は奄美大島で、他の構成地域も別地点を用意。",
+      "model": "forest",
+      "components": [
+        "奄美大島",
+        "徳之島",
+        "沖縄島北部",
+        "西表島"
+      ]
+    },
+    {
+      "unescoId": 1362,
+      "officialName": "Ogasawara Islands",
+      "year": 2011,
+      "category": "natural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1362/",
+      "id": "heritage-ogasawara",
+      "name": "小笠原諸島",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 27.073,
+      "lon": 142.209,
+      "description": "独自の進化を遂げた生態系をもつ海洋島。父島を代表地点として表示。東京から船で結ぶ。",
+      "model": "island",
+      "components": [
+        "父島列島",
+        "母島列島",
+        "聟島列島",
+        "硫黄列島の一部",
+        "西之島"
+      ]
+    },
+    {
+      "unescoId": 663,
+      "officialName": "Shirakami-Sanchi",
+      "year": 1993,
+      "category": "natural",
+      "sourceUrl": "https://whc.unesco.org/en/list/663/",
+      "id": "heritage-shirakami",
+      "name": "白神山地",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.522,
+      "lon": 140.132,
+      "description": "青森・秋田にまたがる原生的なブナ林。保護区域の散策には実際の利用規則を確認する。",
+      "model": "forest",
+      "components": [
+        "青森県側",
+        "秋田県側"
+      ]
+    },
+    {
+      "unescoId": 1193,
+      "officialName": "Shiretoko",
+      "year": 2005,
+      "category": "natural",
+      "sourceUrl": "https://whc.unesco.org/en/list/1193/",
+      "id": "heritage-shiretoko",
+      "name": "知床",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 44.102,
+      "lon": 145.069,
+      "description": "流氷が支える海と陸の生態系。知床半島と周辺海域の自然を表現。",
+      "model": "forest",
+      "components": [
+        "知床半島",
+        "周辺海域"
+      ]
+    },
+    {
+      "unescoId": 662,
+      "officialName": "Yakushima",
+      "year": 1993,
+      "category": "natural",
+      "sourceUrl": "https://whc.unesco.org/en/list/662/",
+      "id": "heritage-yakushima",
+      "name": "屋久島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.335,
+      "lon": 130.535,
+      "description": "標高差に沿った植生と屋久杉の森林。縄文杉周辺へはバスと徒歩の見学ルートを用意。",
+      "model": "forest",
+      "components": [
+        "屋久杉の森林",
+        "宮之浦岳周辺"
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "landmark-sapporo-clock",
+      "name": "札幌時計台",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.0625,
+      "lon": 141.353,
+      "category": "landmark",
+      "description": "旧札幌農学校演武場。札幌の都市史を伝える木造建築。",
+      "model": "clock",
+      "industries": [
+        "歴史観光",
+        "文化"
+      ]
+    },
+    {
+      "id": "landmark-hakodate",
+      "name": "函館・元町の街並み",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 41.762,
+      "lon": 140.71,
+      "category": "landmark",
+      "description": "港を見下ろす坂道と洋風建築が残る街並み。",
+      "model": "city",
+      "industries": [
+        "港湾",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-tokyo-tower",
+      "name": "東京タワー",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.6586,
+      "lon": 139.7454,
+      "category": "landmark",
+      "description": "赤と白の鉄塔が街を見渡す、東京の象徴のひとつ。",
+      "model": "tower",
+      "industries": [
+        "都市観光",
+        "放送"
+      ]
+    },
+    {
+      "id": "landmark-tokyo-skytree",
+      "name": "東京スカイツリー",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.7101,
+      "lon": 139.8107,
+      "category": "landmark",
+      "description": "隅田川の東に立つ電波塔。足元の商業地区とともに表現。",
+      "model": "skytree",
+      "industries": [
+        "都市観光",
+        "商業",
+        "放送"
+      ]
+    },
+    {
+      "id": "landmark-matsumoto-castle",
+      "name": "松本城",
+      "prefecture": "長野県",
+      "region": "中部",
+      "lat": 36.238,
+      "lon": 137.969,
+      "category": "landmark",
+      "description": "黒と白の天守が北アルプスを背景に立つ城。国宝だが世界遺産ではない。",
+      "model": "castle",
+      "industries": [
+        "歴史観光",
+        "伝統工芸"
+      ]
+    },
+    {
+      "id": "landmark-nagoya-castle",
+      "name": "名古屋城",
+      "prefecture": "愛知県",
+      "region": "中部",
+      "lat": 35.1856,
+      "lon": 136.899,
+      "category": "landmark",
+      "description": "金の鯱と緑の屋根をもつ名古屋の象徴。自動車・ものづくりの街の出発点。",
+      "model": "castle",
+      "industries": [
+        "自動車",
+        "工業",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-ise-jingu",
+      "name": "伊勢神宮",
+      "prefecture": "三重県",
+      "region": "中部",
+      "lat": 34.455,
+      "lon": 136.7258,
+      "category": "landmark",
+      "description": "森と社殿がつくる信仰の場所。世界遺産とは別の文化・宗教施設として表示。",
+      "model": "temple",
+      "industries": [
+        "参拝",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-dinosaur-museum",
+      "name": "福井県立恐竜博物館",
+      "prefecture": "福井県",
+      "region": "中部",
+      "lat": 36.083,
+      "lon": 136.507,
+      "category": "landmark",
+      "description": "銀色のドームが特徴の博物館。勝山の恐竜研究と地質の学びの拠点。",
+      "model": "museum",
+      "industries": [
+        "博物館",
+        "研究",
+        "観光"
+      ]
+    },
+    {
+      "id": "landmark-osaka-castle",
+      "name": "大阪城",
+      "prefecture": "大阪府",
+      "region": "近畿",
+      "lat": 34.6873,
+      "lon": 135.5262,
+      "category": "landmark",
+      "description": "石垣と天守が公園に囲まれる大阪の歴史拠点。",
+      "model": "castle",
+      "industries": [
+        "歴史観光",
+        "商業"
+      ]
+    },
+    {
+      "id": "landmark-izumo-taisha",
+      "name": "出雲大社",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.402,
+      "lon": 132.686,
+      "category": "landmark",
+      "description": "大社造の本殿と門前町をもつ信仰の場所。世界遺産とは別に収録。",
+      "model": "temple",
+      "industries": [
+        "参拝",
+        "伝統工芸",
+        "観光"
+      ]
+    },
+    {
+      "id": "landmark-dogo-onsen",
+      "name": "道後温泉本館",
+      "prefecture": "愛媛県",
+      "region": "四国",
+      "lat": 33.852,
+      "lon": 132.786,
+      "category": "landmark",
+      "description": "重なり合う屋根と楼閣をもつ温泉建築。松山の温泉街を象徴する。",
+      "model": "onsen",
+      "industries": [
+        "温泉",
+        "宿泊",
+        "観光"
+      ]
+    },
+    {
+      "id": "landmark-ryozenji",
+      "name": "四国遍路・霊山寺",
+      "prefecture": "徳島県",
+      "region": "四国",
+      "lat": 34.159,
+      "lon": 134.502,
+      "category": "landmark",
+      "description": "四国八十八箇所の第一番札所。巡礼の文化を尊重して表現。世界遺産ではない。",
+      "model": "temple",
+      "industries": [
+        "巡礼",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-chikurinji",
+      "name": "四国遍路・竹林寺",
+      "prefecture": "高知県",
+      "region": "四国",
+      "lat": 33.546,
+      "lon": 133.577,
+      "category": "landmark",
+      "description": "五台山に立つ第三十一番札所。庭園と五重塔を象徴する。",
+      "model": "temple",
+      "industries": [
+        "巡礼",
+        "庭園",
+        "観光"
+      ]
+    },
+    {
+      "id": "landmark-zentsuji",
+      "name": "四国遍路・善通寺",
+      "prefecture": "香川県",
+      "region": "四国",
+      "lat": 34.224,
+      "lon": 133.774,
+      "category": "landmark",
+      "description": "弘法大師ゆかりの第七十五番札所。四国の巡礼文化を伝える。",
+      "model": "temple",
+      "industries": [
+        "巡礼",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-aso",
+      "name": "阿蘇山",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.884,
+      "lon": 131.104,
+      "category": "nature",
+      "description": "広いカルデラと草原の山岳景観。ユネスコ世界ジオパークであり、世界遺産とは区別。",
+      "model": "mountain",
+      "industries": [
+        "農業",
+        "自然観光"
+      ]
+    },
+    {
+      "id": "landmark-kumamoto-castle",
+      "name": "熊本城",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.806,
+      "lon": 130.706,
+      "category": "landmark",
+      "description": "黒い天守と石垣が特徴の城。復旧の歩みと地域の歴史を伝える。",
+      "model": "castle",
+      "industries": [
+        "歴史観光",
+        "農業",
+        "半導体"
+      ]
+    },
+    {
+      "id": "landmark-sakurajima",
+      "name": "桜島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.589,
+      "lon": 130.627,
+      "category": "nature",
+      "description": "錦江湾にそびえる活火山。港からのフェリーと展望地点を表現。地点は湯之平展望所付近を代表表示し、立入禁止の山頂への到達を示さない。",
+      "model": "mountain",
+      "industries": [
+        "自然観光",
+        "港湾",
+        "農業"
+      ]
+    },
+    {
+      "id": "landmark-biwako",
+      "name": "琵琶湖",
+      "prefecture": "滋賀県",
+      "region": "近畿",
+      "lat": 35.235,
+      "lon": 136.095,
+      "category": "nature",
+      "description": "日本最大の湖。湖岸の水辺と周囲の山々を表す。",
+      "model": "island",
+      "industries": [
+        "湖畔観光",
+        "水運",
+        "農業"
+      ]
+    },
+    {
+      "id": "landmark-hikone-castle",
+      "name": "彦根城",
+      "prefecture": "滋賀県",
+      "region": "近畿",
+      "lat": 35.276,
+      "lon": 136.252,
+      "category": "landmark",
+      "description": "琵琶湖に近い丘に立つ現存天守。世界遺産登録物件ではない。",
+      "model": "castle",
+      "industries": [
+        "歴史観光",
+        "湖畔観光"
+      ]
+    },
+    {
+      "id": "landmark-gokayama",
+      "name": "五箇山・相倉集落",
+      "prefecture": "富山県",
+      "region": "中部",
+      "lat": 36.428,
+      "lon": 136.935,
+      "category": "landmark",
+      "description": "世界遺産「白川郷・五箇山の合掌造り集落」の構成資産。山間の合掌造りを表現。",
+      "model": "village",
+      "industries": [
+        "伝統工芸",
+        "山村観光"
+      ]
+    },
+    {
+      "id": "landmark-koyasan",
+      "name": "高野山",
+      "prefecture": "和歌山県",
+      "region": "近畿",
+      "lat": 34.213,
+      "lon": 135.585,
+      "category": "landmark",
+      "description": "世界遺産「紀伊山地の霊場と参詣道」の構成資産。信仰と山林が息づく場所。",
+      "model": "temple",
+      "industries": [
+        "巡礼",
+        "宿坊",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-gunkanjima",
+      "name": "軍艦島（端島炭坑）",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.627,
+      "lon": 129.738,
+      "category": "landmark",
+      "description": "「明治日本の産業革命遺産」の構成資産。炭鉱と集合住宅の歴史を伝える島。",
+      "model": "factory",
+      "industries": [
+        "産業遺産",
+        "港湾"
+      ]
+    },
+    {
+      "id": "landmark-shuri",
+      "name": "首里城跡",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.217,
+      "lon": 127.719,
+      "category": "landmark",
+      "description": "「琉球王国のグスク及び関連遺産群」の構成資産。復元建築は象徴模型で、遺産の対象は城跡。",
+      "model": "castle",
+      "industries": [
+        "琉球文化",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-iriomote",
+      "name": "西表島",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 24.33,
+      "lon": 123.8,
+      "category": "nature",
+      "description": "奄美・沖縄の世界自然遺産の構成地域。亜熱帯の森と水系を表現。",
+      "model": "forest",
+      "industries": [
+        "自然観光",
+        "保全"
+      ]
+    },
+    {
+      "id": "landmark-tokunoshima",
+      "name": "徳之島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 27.817,
+      "lon": 128.962,
+      "category": "nature",
+      "description": "奄美・沖縄の世界自然遺産の構成地域。独自の生きものが暮らす森。亀徳港を代表表示し、島内の保護区域の位置・境界は示さない。",
+      "model": "forest",
+      "industries": [
+        "農業",
+        "自然観光"
+      ]
+    },
+    {
+      "id": "landmark-yanbaru",
+      "name": "やんばる（沖縄島北部）",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.753,
+      "lon": 128.236,
+      "category": "nature",
+      "description": "奄美・沖縄の世界自然遺産の構成地域。亜熱帯照葉樹林と固有の生物を守る。",
+      "model": "forest",
+      "industries": [
+        "自然観光",
+        "保全"
+      ]
+    },
+    {
+      "id": "landmark-jomon-sugi",
+      "name": "縄文杉周辺",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.361,
+      "lon": 130.531,
+      "category": "nature",
+      "description": "屋久島の山中にある屋久杉。荒川登山口から徒歩で向かう長い登山の象徴地点。",
+      "model": "forest",
+      "industries": [
+        "自然観光",
+        "保全"
+      ]
+    },
+    {
+      "id": "landmark-fuji-fifth",
+      "name": "富士山・富士スバルライン五合目",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.394,
+      "lon": 138.733,
+      "category": "nature",
+      "description": "富士山周辺駅からバスで向かう登山拠点。山頂までの徒歩プレビューは登山案内ではない。",
+      "model": "mountain",
+      "industries": [
+        "登山",
+        "自然観光"
+      ]
+    },
+    {
+      "id": "landmark-tsuruga-port",
+      "name": "敦賀港",
+      "prefecture": "福井県",
+      "region": "中部",
+      "lat": 35.668,
+      "lon": 136.07,
+      "category": "landmark",
+      "description": "日本海のフェリーと物流の拠点。山間ルートから港へつなぐ。",
+      "model": "city",
+      "industries": [
+        "港湾",
+        "物流",
+        "観光"
+      ]
+    },
+    {
+      "id": "landmark-sabae-glasses",
+      "name": "鯖江の眼鏡産業",
+      "prefecture": "福井県",
+      "region": "中部",
+      "lat": 35.947,
+      "lon": 136.184,
+      "category": "landmark",
+      "description": "眼鏡フレームづくりの集積地。ものづくりの地域性を表す。",
+      "model": "factory",
+      "industries": [
+        "眼鏡",
+        "精密工業",
+        "伝統工芸"
+      ]
+    },
+    {
+      "id": "landmark-kanazawa",
+      "name": "金沢・兼六園周辺",
+      "prefecture": "石川県",
+      "region": "中部",
+      "lat": 36.563,
+      "lon": 136.662,
+      "category": "landmark",
+      "description": "庭園と歴史的な街並み、金箔や加賀友禅などの工芸が息づく。",
+      "model": "temple",
+      "industries": [
+        "伝統工芸",
+        "歴史観光"
+      ]
+    },
+    {
+      "id": "landmark-kobe-port",
+      "name": "神戸港・メリケンパーク",
+      "prefecture": "兵庫県",
+      "region": "近畿",
+      "lat": 34.682,
+      "lon": 135.188,
+      "category": "landmark",
+      "description": "赤い港の塔とウォーターフロント。洋風建築の街並みと物流を表現。",
+      "model": "tower",
+      "industries": [
+        "港湾",
+        "物流",
+        "都市観光"
+      ]
+    },
+    {
+      "id": "landmark-sendai-green",
+      "name": "仙台・青葉山",
+      "prefecture": "宮城県",
+      "region": "東北",
+      "lat": 38.255,
+      "lon": 140.856,
+      "category": "nature",
+      "description": "都市と広瀬川の緑が近い杜の都。仙台城跡周辺の丘陵を表す。",
+      "model": "forest",
+      "industries": [
+        "都市観光",
+        "商業",
+        "研究"
+      ]
+    },
+    {
+      "id": "landmark-takamatsu-port",
+      "name": "高松港",
+      "prefecture": "香川県",
+      "region": "四国",
+      "lat": 34.354,
+      "lon": 134.049,
+      "category": "landmark",
+      "description": "瀬戸内の島々へ船でつながる港。島の景観と四国の玄関口。",
+      "model": "city",
+      "industries": [
+        "港湾",
+        "物流",
+        "島嶼観光"
+      ]
+    },
+    {
+      "id": "landmark-awaji",
+      "name": "淡路島",
+      "prefecture": "兵庫県",
+      "region": "近畿",
+      "lat": 34.346,
+      "lon": 134.872,
+      "category": "nature",
+      "description": "明石海峡と鳴門海峡を結ぶ島。四国へ渡るバスルートの中継点。",
+      "model": "island",
+      "industries": [
+        "農業",
+        "観光",
+        "物流"
+      ]
+    },
+    {
+      "id": "landmark-sado-island",
+      "name": "佐渡島・両津港",
+      "prefecture": "新潟県",
+      "region": "中部",
+      "lat": 38.078,
+      "lon": 138.437,
+      "category": "nature",
+      "description": "本土とフェリーで結ぶ佐渡の玄関口。島内バスで金山へ向かう。",
+      "model": "island",
+      "industries": [
+        "港湾",
+        "観光",
+        "農業"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1566 @@
+{
+  "version": 1,
+  "start": "nagoya",
+  "goal": "tokyo",
+  "mandatory": [
+    "nagoya",
+    "kyoto",
+    "osaka",
+    "kobe",
+    "tokushima",
+    "takamatsu",
+    "kochi",
+    "matsuyama",
+    "okayama",
+    "hiroshima",
+    "yamaguchi",
+    "fukuoka",
+    "saga",
+    "nagasaki",
+    "kumamoto",
+    "oita",
+    "miyazaki",
+    "kagoshima",
+    "naha",
+    "kanazawa",
+    "toyama",
+    "nagano",
+    "niigata",
+    "yamagata",
+    "sendai",
+    "morioka",
+    "aomori",
+    "hakodate",
+    "sapporo",
+    "asahikawa",
+    "fukushima",
+    "utsunomiya",
+    "yokohama",
+    "kawaguchiko",
+    "tokyo"
+  ],
+  "chapters": [
+    {
+      "id": "01",
+      "chapterNumber": 1,
+      "name": "東海から古都へ",
+      "from": "nagoya",
+      "to": "kyoto",
+      "branches": [
+        {
+          "id": "01-A",
+          "name": "A｜琵琶湖・近江の道",
+          "kind": "short",
+          "stops": [
+            "nagoya",
+            "ogaki",
+            "maibara",
+            "hikone",
+            "otsu",
+            "kyoto"
+          ],
+          "routeIds": [
+            "nagoya--ogaki--rail",
+            "ogaki--maibara--rail",
+            "maibara--hikone--rail",
+            "hikone--otsu--rail",
+            "otsu--kyoto--rail"
+          ]
+        },
+        {
+          "id": "01-B",
+          "name": "B｜伊勢湾・参詣の道",
+          "kind": "balanced",
+          "stops": [
+            "nagoya",
+            "yokkaichi",
+            "tsu",
+            "ise",
+            "tsu",
+            "kameyama",
+            "iga",
+            "nara",
+            "uji",
+            "kyoto"
+          ],
+          "routeIds": [
+            "nagoya--yokkaichi--rail",
+            "yokkaichi--tsu--rail",
+            "tsu--ise--rail",
+            "ise--tsu--rail",
+            "tsu--kameyama--rail",
+            "kameyama--iga--rail",
+            "iga--nara--rail",
+            "nara--uji--rail",
+            "uji--kyoto--rail"
+          ]
+        },
+        {
+          "id": "01-C",
+          "name": "C｜美濃・若狭の道",
+          "kind": "scenic",
+          "stops": [
+            "nagoya",
+            "gifu",
+            "ogaki",
+            "maibara",
+            "tsuruga",
+            "sabae",
+            "fukui",
+            "sabae",
+            "tsuruga",
+            "obama",
+            "omiimazu",
+            "otsu",
+            "kyoto"
+          ],
+          "routeIds": [
+            "nagoya--gifu--rail",
+            "gifu--ogaki--rail",
+            "ogaki--maibara--rail",
+            "maibara--tsuruga--express",
+            "tsuruga--sabae--rail",
+            "sabae--fukui--rail",
+            "fukui--sabae--rail",
+            "sabae--tsuruga--rail",
+            "tsuruga--obama--rail",
+            "obama--omiimazu--bus",
+            "omiimazu--otsu--rail",
+            "otsu--kyoto--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chapterNumber": 2,
+      "name": "京都から大阪へ",
+      "from": "kyoto",
+      "to": "osaka",
+      "branches": [
+        {
+          "id": "02-A",
+          "name": "A｜淀川の都市ルート",
+          "kind": "short",
+          "stops": [
+            "kyoto",
+            "osaka"
+          ],
+          "routeIds": [
+            "kyoto--osaka--rail"
+          ]
+        },
+        {
+          "id": "02-B",
+          "name": "B｜宇治・奈良の文化ルート",
+          "kind": "scenic",
+          "stops": [
+            "kyoto",
+            "uji",
+            "nara",
+            "osaka"
+          ],
+          "routeIds": [
+            "kyoto--uji--rail",
+            "uji--nara--rail",
+            "nara--osaka--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chapterNumber": 2,
+      "name": "大阪から神戸へ",
+      "from": "osaka",
+      "to": "kobe",
+      "branches": [
+        {
+          "id": "03-A",
+          "name": "A｜阪神の街を結ぶ",
+          "kind": "short",
+          "stops": [
+            "osaka",
+            "kobe"
+          ],
+          "routeIds": [
+            "osaka--kobe--rail"
+          ]
+        },
+        {
+          "id": "03-B",
+          "name": "B｜紀ノ川・山上の道",
+          "kind": "scenic",
+          "stops": [
+            "osaka",
+            "hashimoto",
+            "gokurakubashi",
+            "koyasanstation",
+            "koyasan",
+            "koyasanstation",
+            "gokurakubashi",
+            "hashimoto",
+            "wakayama",
+            "osaka",
+            "kobe"
+          ],
+          "routeIds": [
+            "osaka--hashimoto--rail",
+            "hashimoto--gokurakubashi--rail",
+            "gokurakubashi--koyasanstation--rail",
+            "koyasanstation--koyasan--bus",
+            "koyasan--koyasanstation--bus",
+            "koyasanstation--gokurakubashi--rail",
+            "gokurakubashi--hashimoto--rail",
+            "hashimoto--wakayama--rail",
+            "wakayama--osaka--express",
+            "osaka--kobe--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chapterNumber": 3,
+      "name": "海峡を越えて阿波へ",
+      "from": "kobe",
+      "to": "tokushima",
+      "branches": [
+        {
+          "id": "04-A",
+          "name": "A｜淡路島・鳴門の道",
+          "kind": "short",
+          "stops": [
+            "kobe",
+            "naruto",
+            "tokushima"
+          ],
+          "routeIds": [
+            "kobe--naruto--bus",
+            "naruto--tokushima--rail"
+          ]
+        },
+        {
+          "id": "04-B",
+          "name": "B｜紀伊水道の船旅",
+          "kind": "scenic",
+          "stops": [
+            "kobe",
+            "osaka",
+            "wakayama",
+            "tokushima"
+          ],
+          "routeIds": [
+            "kobe--osaka--rail",
+            "osaka--wakayama--express",
+            "wakayama--tokushima--ferry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chapterNumber": 3,
+      "name": "阿波から讃岐へ",
+      "from": "tokushima",
+      "to": "takamatsu",
+      "branches": [
+        {
+          "id": "05-A",
+          "name": "A｜海沿いの高徳線",
+          "kind": "short",
+          "stops": [
+            "tokushima",
+            "takamatsu"
+          ],
+          "routeIds": [
+            "tokushima--takamatsu--express"
+          ]
+        },
+        {
+          "id": "05-B",
+          "name": "B｜鳴門の海を訪ねる",
+          "kind": "balanced",
+          "stops": [
+            "tokushima",
+            "naruto",
+            "takamatsu"
+          ],
+          "routeIds": [
+            "tokushima--naruto--rail",
+            "naruto--takamatsu--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chapterNumber": 3,
+      "name": "讃岐から土佐へ",
+      "from": "takamatsu",
+      "to": "kochi",
+      "branches": [
+        {
+          "id": "06-A",
+          "name": "A｜渓谷を越える特急",
+          "kind": "short",
+          "stops": [
+            "takamatsu",
+            "kotohira",
+            "oboke",
+            "kochi"
+          ],
+          "routeIds": [
+            "takamatsu--kotohira--express",
+            "kotohira--oboke--express",
+            "oboke--kochi--express"
+          ]
+        },
+        {
+          "id": "06-B",
+          "name": "B｜丸亀・門前町の道",
+          "kind": "scenic",
+          "stops": [
+            "takamatsu",
+            "marugame",
+            "kotohira",
+            "oboke",
+            "kochi"
+          ],
+          "routeIds": [
+            "takamatsu--marugame--rail",
+            "marugame--kotohira--rail",
+            "kotohira--oboke--rail",
+            "oboke--kochi--express"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chapterNumber": 3,
+      "name": "土佐から伊予へ",
+      "from": "kochi",
+      "to": "matsuyama",
+      "branches": [
+        {
+          "id": "07-A",
+          "name": "A｜四国横断バス",
+          "kind": "short",
+          "stops": [
+            "kochi",
+            "matsuyama"
+          ],
+          "routeIds": [
+            "kochi--matsuyama--bus"
+          ]
+        },
+        {
+          "id": "07-B",
+          "name": "B｜南予の海と山",
+          "kind": "scenic",
+          "stops": [
+            "kochi",
+            "uwajima",
+            "matsuyama"
+          ],
+          "routeIds": [
+            "kochi--uwajima--bus",
+            "uwajima--matsuyama--express"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chapterNumber": 4,
+      "name": "瀬戸内を渡る",
+      "from": "matsuyama",
+      "to": "okayama",
+      "branches": [
+        {
+          "id": "08-A",
+          "name": "A｜予讃線・瀬戸大橋",
+          "kind": "short",
+          "stops": [
+            "matsuyama",
+            "imabari",
+            "takamatsu",
+            "okayama"
+          ],
+          "routeIds": [
+            "matsuyama--imabari--express",
+            "imabari--takamatsu--express",
+            "takamatsu--okayama--rail"
+          ]
+        },
+        {
+          "id": "08-B",
+          "name": "B｜しまなみと尾道",
+          "kind": "scenic",
+          "stops": [
+            "matsuyama",
+            "imabari",
+            "onomichi",
+            "fukuyama",
+            "kurashiki",
+            "okayama"
+          ],
+          "routeIds": [
+            "matsuyama--imabari--rail",
+            "imabari--onomichi--bus",
+            "onomichi--fukuyama--rail",
+            "fukuyama--kurashiki--rail",
+            "kurashiki--okayama--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chapterNumber": 4,
+      "name": "晴れの国から広島へ",
+      "from": "okayama",
+      "to": "hiroshima",
+      "branches": [
+        {
+          "id": "09-A",
+          "name": "A｜山陽新幹線",
+          "kind": "short",
+          "stops": [
+            "okayama",
+            "hiroshima"
+          ],
+          "routeIds": [
+            "okayama--hiroshima--shinkansen"
+          ]
+        },
+        {
+          "id": "09-B",
+          "name": "B｜倉敷・尾道の街道",
+          "kind": "balanced",
+          "stops": [
+            "okayama",
+            "kurashiki",
+            "fukuyama",
+            "onomichi",
+            "hiroshima"
+          ],
+          "routeIds": [
+            "okayama--kurashiki--rail",
+            "kurashiki--fukuyama--rail",
+            "fukuyama--onomichi--rail",
+            "onomichi--hiroshima--rail"
+          ]
+        },
+        {
+          "id": "09-C",
+          "name": "C｜山陰の文化と銀山",
+          "kind": "scenic",
+          "stops": [
+            "okayama",
+            "yonago",
+            "tottori",
+            "yonago",
+            "matsue",
+            "izumo",
+            "oda",
+            "iwamiginzan",
+            "oda",
+            "hiroshima"
+          ],
+          "routeIds": [
+            "okayama--yonago--express",
+            "yonago--tottori--express",
+            "tottori--yonago--express",
+            "yonago--matsue--rail",
+            "matsue--izumo--rail",
+            "izumo--oda--rail",
+            "oda--iwamiginzan--bus",
+            "iwamiginzan--oda--bus",
+            "oda--hiroshima--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chapterNumber": 4,
+      "name": "広島から山口へ",
+      "from": "hiroshima",
+      "to": "yamaguchi",
+      "branches": [
+        {
+          "id": "10-A",
+          "name": "A｜山陽の高速移動",
+          "kind": "short",
+          "stops": [
+            "hiroshima",
+            "shinyamaguchi",
+            "yamaguchi"
+          ],
+          "routeIds": [
+            "hiroshima--shinyamaguchi--shinkansen",
+            "shinyamaguchi--yamaguchi--rail"
+          ]
+        },
+        {
+          "id": "10-B",
+          "name": "B｜岩国・瀬戸内ルート",
+          "kind": "balanced",
+          "stops": [
+            "hiroshima",
+            "iwakuni",
+            "shinyamaguchi",
+            "yamaguchi"
+          ],
+          "routeIds": [
+            "hiroshima--iwakuni--rail",
+            "iwakuni--shinyamaguchi--rail",
+            "shinyamaguchi--yamaguchi--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chapterNumber": 5,
+      "name": "関門海峡から博多へ",
+      "from": "yamaguchi",
+      "to": "fukuoka",
+      "branches": [
+        {
+          "id": "11-A",
+          "name": "A｜山陽・九州の幹線",
+          "kind": "short",
+          "stops": [
+            "yamaguchi",
+            "shinyamaguchi",
+            "kitakyushu",
+            "fukuoka"
+          ],
+          "routeIds": [
+            "yamaguchi--shinyamaguchi--rail",
+            "shinyamaguchi--kitakyushu--shinkansen",
+            "kitakyushu--fukuoka--shinkansen"
+          ]
+        },
+        {
+          "id": "11-B",
+          "name": "B｜下関・門司の港町",
+          "kind": "scenic",
+          "stops": [
+            "yamaguchi",
+            "shinyamaguchi",
+            "shimonoseki",
+            "kitakyushu",
+            "fukuoka"
+          ],
+          "routeIds": [
+            "yamaguchi--shinyamaguchi--rail",
+            "shinyamaguchi--shimonoseki--rail",
+            "shimonoseki--kitakyushu--rail",
+            "kitakyushu--fukuoka--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chapterNumber": 5,
+      "name": "筑紫平野を西へ",
+      "from": "fukuoka",
+      "to": "saga",
+      "branches": [
+        {
+          "id": "12-A",
+          "name": "A｜長崎本線の特急",
+          "kind": "short",
+          "stops": [
+            "fukuoka",
+            "saga"
+          ],
+          "routeIds": [
+            "fukuoka--saga--express"
+          ]
+        },
+        {
+          "id": "12-B",
+          "name": "B｜玄界灘・唐津経由",
+          "kind": "scenic",
+          "stops": [
+            "fukuoka",
+            "karatsu",
+            "saga"
+          ],
+          "routeIds": [
+            "fukuoka--karatsu--rail",
+            "karatsu--saga--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chapterNumber": 5,
+      "name": "焼き物の里から長崎へ",
+      "from": "saga",
+      "to": "nagasaki",
+      "branches": [
+        {
+          "id": "13-A",
+          "name": "A｜武雄・西九州新幹線",
+          "kind": "short",
+          "stops": [
+            "saga",
+            "takeoonsen",
+            "isahaya",
+            "nagasaki"
+          ],
+          "routeIds": [
+            "saga--takeoonsen--express",
+            "takeoonsen--isahaya--shinkansen",
+            "isahaya--nagasaki--shinkansen"
+          ]
+        },
+        {
+          "id": "13-B",
+          "name": "B｜有田・佐世保の港",
+          "kind": "scenic",
+          "stops": [
+            "saga",
+            "arita",
+            "sasebo",
+            "isahaya",
+            "nagasaki"
+          ],
+          "routeIds": [
+            "saga--arita--express",
+            "arita--sasebo--rail",
+            "sasebo--isahaya--rail",
+            "isahaya--nagasaki--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chapterNumber": 6,
+      "name": "有明海を越える",
+      "from": "nagasaki",
+      "to": "kumamoto",
+      "branches": [
+        {
+          "id": "14-A",
+          "name": "A｜島原フェリー",
+          "kind": "short",
+          "stops": [
+            "nagasaki",
+            "isahaya",
+            "shimabara",
+            "kumamotoport",
+            "kumamoto"
+          ],
+          "routeIds": [
+            "nagasaki--isahaya--rail",
+            "isahaya--shimabara--rail",
+            "shimabara--kumamotoport--ferry",
+            "kumamotoport--kumamoto--bus"
+          ]
+        },
+        {
+          "id": "14-B",
+          "name": "B｜九州幹線の旅",
+          "kind": "balanced",
+          "stops": [
+            "nagasaki",
+            "isahaya",
+            "takeoonsen",
+            "saga",
+            "fukuoka",
+            "kumamoto"
+          ],
+          "routeIds": [
+            "nagasaki--isahaya--shinkansen",
+            "isahaya--takeoonsen--shinkansen",
+            "takeoonsen--saga--express",
+            "saga--fukuoka--express",
+            "fukuoka--kumamoto--shinkansen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chapterNumber": 6,
+      "name": "阿蘇・豊後の山々",
+      "from": "kumamoto",
+      "to": "oita",
+      "branches": [
+        {
+          "id": "15-A",
+          "name": "A｜豊肥本線をたどる",
+          "kind": "short",
+          "stops": [
+            "kumamoto",
+            "aso",
+            "oita"
+          ],
+          "routeIds": [
+            "kumamoto--aso--express",
+            "aso--oita--express"
+          ]
+        },
+        {
+          "id": "15-B",
+          "name": "B｜由布院・別府温泉",
+          "kind": "scenic",
+          "stops": [
+            "kumamoto",
+            "aso",
+            "yufuin",
+            "beppu",
+            "oita"
+          ],
+          "routeIds": [
+            "kumamoto--aso--rail",
+            "aso--yufuin--bus",
+            "yufuin--beppu--bus",
+            "beppu--oita--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chapterNumber": 6,
+      "name": "日向灘を南へ",
+      "from": "oita",
+      "to": "miyazaki",
+      "branches": [
+        {
+          "id": "16-A",
+          "name": "A｜日豊本線の海岸線",
+          "kind": "short",
+          "stops": [
+            "oita",
+            "nobeoka",
+            "miyazaki"
+          ],
+          "routeIds": [
+            "oita--nobeoka--express",
+            "nobeoka--miyazaki--express"
+          ]
+        },
+        {
+          "id": "16-B",
+          "name": "B｜高千穂の峡谷へ",
+          "kind": "scenic",
+          "stops": [
+            "oita",
+            "nobeoka",
+            "takachiho",
+            "nobeoka",
+            "miyazaki"
+          ],
+          "routeIds": [
+            "oita--nobeoka--express",
+            "nobeoka--takachiho--bus",
+            "takachiho--nobeoka--bus",
+            "nobeoka--miyazaki--express"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chapterNumber": 6,
+      "name": "霧島を越え鹿児島へ",
+      "from": "miyazaki",
+      "to": "kagoshima",
+      "branches": [
+        {
+          "id": "17-A",
+          "name": "A｜日豊本線・霧島の道",
+          "kind": "short",
+          "stops": [
+            "miyazaki",
+            "kirishima",
+            "kagoshima"
+          ],
+          "routeIds": [
+            "miyazaki--kirishima--express",
+            "kirishima--kagoshima--express"
+          ]
+        },
+        {
+          "id": "17-B",
+          "name": "B｜人吉の山間バス",
+          "kind": "scenic",
+          "stops": [
+            "miyazaki",
+            "hitoyoshi",
+            "kagoshima"
+          ],
+          "routeIds": [
+            "miyazaki--hitoyoshi--bus",
+            "hitoyoshi--kagoshima--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chapterNumber": 7,
+      "name": "南の島・沖縄へ",
+      "from": "kagoshima",
+      "to": "naha",
+      "branches": [
+        {
+          "id": "18-A",
+          "name": "A｜空の道で沖縄へ",
+          "kind": "short",
+          "stops": [
+            "kagoshima",
+            "kagoshimaairport",
+            "nahaairport",
+            "naha"
+          ],
+          "routeIds": [
+            "kagoshima--kagoshimaairport--bus",
+            "kagoshimaairport--nahaairport--air",
+            "nahaairport--naha--rail"
+          ]
+        },
+        {
+          "id": "18-B",
+          "name": "B｜奄美をたどる船旅",
+          "kind": "scenic",
+          "stops": [
+            "kagoshima",
+            "kagoshimaport",
+            "amami",
+            "nahaport",
+            "naha"
+          ],
+          "routeIds": [
+            "kagoshima--kagoshimaport--bus",
+            "kagoshimaport--amami--ferry",
+            "amami--nahaport--ferry",
+            "nahaport--naha--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chapterNumber": 8,
+      "name": "沖縄から本州へ帰る",
+      "from": "naha",
+      "to": "kanazawa",
+      "branches": [
+        {
+          "id": "19-A",
+          "name": "A｜中部空港・北陸の道",
+          "kind": "short",
+          "stops": [
+            "naha",
+            "nahaairport",
+            "chubuairport",
+            "nagoya",
+            "maibara",
+            "tsuruga",
+            "fukui",
+            "kanazawa"
+          ],
+          "routeIds": [
+            "naha--nahaairport--rail",
+            "nahaairport--chubuairport--air",
+            "chubuairport--nagoya--rail",
+            "nagoya--maibara--shinkansen",
+            "maibara--tsuruga--express",
+            "tsuruga--fukui--shinkansen",
+            "fukui--kanazawa--shinkansen"
+          ]
+        },
+        {
+          "id": "19-B",
+          "name": "B｜飛騨・白川郷の道",
+          "kind": "scenic",
+          "stops": [
+            "naha",
+            "nahaairport",
+            "chubuairport",
+            "nagoya",
+            "gifu",
+            "takayama",
+            "shirakawago",
+            "kanazawa"
+          ],
+          "routeIds": [
+            "naha--nahaairport--rail",
+            "nahaairport--chubuairport--air",
+            "chubuairport--nagoya--rail",
+            "nagoya--gifu--rail",
+            "gifu--takayama--express",
+            "takayama--shirakawago--bus",
+            "shirakawago--kanazawa--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chapterNumber": 8,
+      "name": "加賀から越中へ",
+      "from": "kanazawa",
+      "to": "toyama",
+      "branches": [
+        {
+          "id": "20-A",
+          "name": "A｜北陸新幹線",
+          "kind": "short",
+          "stops": [
+            "kanazawa",
+            "toyama"
+          ],
+          "routeIds": [
+            "kanazawa--toyama--shinkansen"
+          ]
+        },
+        {
+          "id": "20-B",
+          "name": "B｜五箇山の集落を訪ねる",
+          "kind": "scenic",
+          "stops": [
+            "kanazawa",
+            "shirakawago",
+            "gokayama",
+            "toyama"
+          ],
+          "routeIds": [
+            "kanazawa--shirakawago--bus",
+            "shirakawago--gokayama--bus",
+            "gokayama--toyama--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chapterNumber": 8,
+      "name": "北アルプスを巡り信州へ",
+      "from": "toyama",
+      "to": "nagano",
+      "branches": [
+        {
+          "id": "21-A",
+          "name": "A｜糸魚川・北陸新幹線",
+          "kind": "short",
+          "stops": [
+            "toyama",
+            "itoigawa",
+            "joetsu",
+            "nagano"
+          ],
+          "routeIds": [
+            "toyama--itoigawa--shinkansen",
+            "itoigawa--joetsu--shinkansen",
+            "joetsu--nagano--shinkansen"
+          ]
+        },
+        {
+          "id": "21-B",
+          "name": "B｜飛騨・松本の山間路",
+          "kind": "scenic",
+          "stops": [
+            "toyama",
+            "takayama",
+            "matsumoto",
+            "nagano"
+          ],
+          "routeIds": [
+            "toyama--takayama--express",
+            "takayama--matsumoto--bus",
+            "matsumoto--nagano--express"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chapterNumber": 8,
+      "name": "信濃川をたどる",
+      "from": "nagano",
+      "to": "niigata",
+      "branches": [
+        {
+          "id": "22-A",
+          "name": "A｜妙高・越後の道",
+          "kind": "short",
+          "stops": [
+            "nagano",
+            "joetsu",
+            "nagaoka",
+            "niigata"
+          ],
+          "routeIds": [
+            "nagano--joetsu--shinkansen",
+            "joetsu--nagaoka--express",
+            "nagaoka--niigata--shinkansen"
+          ]
+        },
+        {
+          "id": "22-B",
+          "name": "B｜日本海の海岸線",
+          "kind": "scenic",
+          "stops": [
+            "nagano",
+            "joetsu",
+            "itoigawa",
+            "niigata"
+          ],
+          "routeIds": [
+            "nagano--joetsu--shinkansen",
+            "joetsu--itoigawa--shinkansen",
+            "itoigawa--niigata--express"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chapterNumber": 9,
+      "name": "越後から出羽へ",
+      "from": "niigata",
+      "to": "yamagata",
+      "branches": [
+        {
+          "id": "23-A",
+          "name": "A｜米沢を経る山間路",
+          "kind": "short",
+          "stops": [
+            "niigata",
+            "yonezawa",
+            "yamagata"
+          ],
+          "routeIds": [
+            "niigata--yonezawa--bus",
+            "yonezawa--yamagata--rail"
+          ]
+        },
+        {
+          "id": "23-B",
+          "name": "B｜庄内の港と城下町",
+          "kind": "scenic",
+          "stops": [
+            "niigata",
+            "tsuruoka",
+            "sakata",
+            "yamagata"
+          ],
+          "routeIds": [
+            "niigata--tsuruoka--express",
+            "tsuruoka--sakata--rail",
+            "sakata--yamagata--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chapterNumber": 9,
+      "name": "奥羽山脈を越えて仙台へ",
+      "from": "yamagata",
+      "to": "sendai",
+      "branches": [
+        {
+          "id": "24-A",
+          "name": "A｜仙山線の山越え",
+          "kind": "short",
+          "stops": [
+            "yamagata",
+            "sendai"
+          ],
+          "routeIds": [
+            "yamagata--sendai--rail"
+          ]
+        },
+        {
+          "id": "24-B",
+          "name": "B｜庄内から山越えバス",
+          "kind": "scenic",
+          "stops": [
+            "yamagata",
+            "sakata",
+            "sendai"
+          ],
+          "routeIds": [
+            "yamagata--sakata--bus",
+            "sakata--sendai--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chapterNumber": 9,
+      "name": "北上川の文化をたどる",
+      "from": "sendai",
+      "to": "morioka",
+      "branches": [
+        {
+          "id": "25-A",
+          "name": "A｜東北新幹線",
+          "kind": "short",
+          "stops": [
+            "sendai",
+            "morioka"
+          ],
+          "routeIds": [
+            "sendai--morioka--shinkansen"
+          ]
+        },
+        {
+          "id": "25-B",
+          "name": "B｜平泉・北上の道",
+          "kind": "scenic",
+          "stops": [
+            "sendai",
+            "hiraizumi",
+            "kitakami",
+            "morioka"
+          ],
+          "routeIds": [
+            "sendai--hiraizumi--rail",
+            "hiraizumi--kitakami--rail",
+            "kitakami--morioka--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chapterNumber": 9,
+      "name": "津軽へ向かう",
+      "from": "morioka",
+      "to": "aomori",
+      "branches": [
+        {
+          "id": "26-A",
+          "name": "A｜新幹線と青森連絡",
+          "kind": "short",
+          "stops": [
+            "morioka",
+            "shin-aomori",
+            "aomori"
+          ],
+          "routeIds": [
+            "morioka--shin-aomori--shinkansen",
+            "shin-aomori--aomori--rail"
+          ]
+        },
+        {
+          "id": "26-B",
+          "name": "B｜秋田・弘前の道",
+          "kind": "scenic",
+          "stops": [
+            "morioka",
+            "akita",
+            "hirosaki",
+            "aomori"
+          ],
+          "routeIds": [
+            "morioka--akita--shinkansen",
+            "akita--hirosaki--express",
+            "hirosaki--aomori--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chapterNumber": 10,
+      "name": "青函トンネルで北海道へ",
+      "from": "aomori",
+      "to": "hakodate",
+      "branches": [
+        {
+          "id": "27-A",
+          "name": "A｜青函トンネル・新幹線",
+          "kind": "short",
+          "stops": [
+            "aomori",
+            "shin-aomori",
+            "okutsugaru",
+            "kikonai",
+            "shinhakodate",
+            "hakodate"
+          ],
+          "routeIds": [
+            "aomori--shin-aomori--rail",
+            "shin-aomori--okutsugaru--shinkansen",
+            "okutsugaru--kikonai--shinkansen",
+            "kikonai--shinhakodate--shinkansen",
+            "shinhakodate--hakodate--rail"
+          ]
+        },
+        {
+          "id": "27-B",
+          "name": "B｜津軽海峡フェリー",
+          "kind": "scenic",
+          "stops": [
+            "aomori",
+            "hakodate"
+          ],
+          "routeIds": [
+            "aomori--hakodate--ferry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chapterNumber": 10,
+      "name": "道南から札幌へ",
+      "from": "hakodate",
+      "to": "sapporo",
+      "branches": [
+        {
+          "id": "28-A",
+          "name": "A｜内浦湾の特急",
+          "kind": "short",
+          "stops": [
+            "hakodate",
+            "oshambambe",
+            "higashimuroran",
+            "tomakomai",
+            "sapporo"
+          ],
+          "routeIds": [
+            "hakodate--oshambambe--express",
+            "oshambambe--higashimuroran--express",
+            "higashimuroran--tomakomai--express",
+            "tomakomai--sapporo--express"
+          ]
+        },
+        {
+          "id": "28-B",
+          "name": "B｜ニセコ方面・小樽へ",
+          "kind": "scenic",
+          "stops": [
+            "hakodate",
+            "oshambambe",
+            "otaru",
+            "sapporo"
+          ],
+          "routeIds": [
+            "hakodate--oshambambe--express",
+            "oshambambe--otaru--bus",
+            "otaru--sapporo--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chapterNumber": 10,
+      "name": "北海道の内陸を巡る",
+      "from": "sapporo",
+      "to": "asahikawa",
+      "branches": [
+        {
+          "id": "29-A",
+          "name": "A｜石狩平野の特急",
+          "kind": "short",
+          "stops": [
+            "sapporo",
+            "asahikawa"
+          ],
+          "routeIds": [
+            "sapporo--asahikawa--express"
+          ]
+        },
+        {
+          "id": "29-B",
+          "name": "B｜富良野・美瑛の丘",
+          "kind": "scenic",
+          "stops": [
+            "sapporo",
+            "furano",
+            "biei",
+            "asahikawa"
+          ],
+          "routeIds": [
+            "sapporo--furano--bus",
+            "furano--biei--rail",
+            "biei--asahikawa--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chapterNumber": 11,
+      "name": "空路で東北へ南下",
+      "from": "asahikawa",
+      "to": "fukushima",
+      "branches": [
+        {
+          "id": "30-A",
+          "name": "A｜新千歳・仙台空港経由",
+          "kind": "short",
+          "stops": [
+            "asahikawa",
+            "sapporo",
+            "newchitose",
+            "sendaiairport",
+            "sendai",
+            "fukushima"
+          ],
+          "routeIds": [
+            "asahikawa--sapporo--express",
+            "sapporo--newchitose--rail",
+            "newchitose--sendaiairport--air",
+            "sendaiairport--sendai--rail",
+            "sendai--fukushima--shinkansen"
+          ]
+        },
+        {
+          "id": "30-B",
+          "name": "B｜青函トンネルを戻る",
+          "kind": "scenic",
+          "stops": [
+            "asahikawa",
+            "sapporo",
+            "tomakomai",
+            "higashimuroran",
+            "oshambambe",
+            "hakodate",
+            "shinhakodate",
+            "kikonai",
+            "okutsugaru",
+            "shin-aomori",
+            "morioka",
+            "sendai",
+            "fukushima"
+          ],
+          "routeIds": [
+            "asahikawa--sapporo--express",
+            "sapporo--tomakomai--express",
+            "tomakomai--higashimuroran--express",
+            "higashimuroran--oshambambe--express",
+            "oshambambe--hakodate--express",
+            "hakodate--shinhakodate--rail",
+            "shinhakodate--kikonai--shinkansen",
+            "kikonai--okutsugaru--shinkansen",
+            "okutsugaru--shin-aomori--shinkansen",
+            "shin-aomori--morioka--shinkansen",
+            "morioka--sendai--shinkansen",
+            "sendai--fukushima--shinkansen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chapterNumber": 11,
+      "name": "みちのくから関東へ",
+      "from": "fukushima",
+      "to": "utsunomiya",
+      "branches": [
+        {
+          "id": "31-A",
+          "name": "A｜東北新幹線",
+          "kind": "short",
+          "stops": [
+            "fukushima",
+            "koriyama",
+            "utsunomiya"
+          ],
+          "routeIds": [
+            "fukushima--koriyama--shinkansen",
+            "koriyama--utsunomiya--shinkansen"
+          ]
+        },
+        {
+          "id": "31-B",
+          "name": "B｜会津の城下町へ",
+          "kind": "scenic",
+          "stops": [
+            "fukushima",
+            "koriyama",
+            "aizuwakamatsu",
+            "nikko",
+            "utsunomiya"
+          ],
+          "routeIds": [
+            "fukushima--koriyama--rail",
+            "koriyama--aizuwakamatsu--rail",
+            "aizuwakamatsu--nikko--bus",
+            "nikko--utsunomiya--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chapterNumber": 11,
+      "name": "北関東から横浜へ",
+      "from": "utsunomiya",
+      "to": "yokohama",
+      "branches": [
+        {
+          "id": "32-A",
+          "name": "A｜大宮から首都圏外縁へ",
+          "kind": "short",
+          "stops": [
+            "utsunomiya",
+            "saitama",
+            "hachioji",
+            "yokohama"
+          ],
+          "routeIds": [
+            "utsunomiya--saitama--rail",
+            "saitama--hachioji--rail",
+            "hachioji--yokohama--rail"
+          ]
+        },
+        {
+          "id": "32-B",
+          "name": "B｜上州・富岡の産業史",
+          "kind": "scenic",
+          "stops": [
+            "utsunomiya",
+            "maebashi",
+            "takasaki",
+            "tomioka",
+            "takasaki",
+            "saitama",
+            "hachioji",
+            "yokohama"
+          ],
+          "routeIds": [
+            "utsunomiya--maebashi--rail",
+            "maebashi--takasaki--rail",
+            "takasaki--tomioka--rail",
+            "tomioka--takasaki--rail",
+            "takasaki--saitama--shinkansen",
+            "saitama--hachioji--rail",
+            "hachioji--yokohama--rail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chapterNumber": 11,
+      "name": "富士の麓を巡る",
+      "from": "yokohama",
+      "to": "kawaguchiko",
+      "branches": [
+        {
+          "id": "33-A",
+          "name": "A｜八王子・中央線の道",
+          "kind": "short",
+          "stops": [
+            "yokohama",
+            "hachioji",
+            "kawaguchiko"
+          ],
+          "routeIds": [
+            "yokohama--hachioji--rail",
+            "hachioji--kawaguchiko--rail"
+          ]
+        },
+        {
+          "id": "33-B",
+          "name": "B｜箱根・御殿場の山景色",
+          "kind": "scenic",
+          "stops": [
+            "yokohama",
+            "odawara",
+            "hakoneyumoto",
+            "gora",
+            "sounzan",
+            "owakudani",
+            "gotemba",
+            "kawaguchiko"
+          ],
+          "routeIds": [
+            "yokohama--odawara--rail",
+            "odawara--hakoneyumoto--rail",
+            "hakoneyumoto--gora--rail",
+            "gora--sounzan--rail",
+            "sounzan--owakudani--ropeway",
+            "owakudani--gotemba--bus",
+            "gotemba--kawaguchiko--bus"
+          ]
+        },
+        {
+          "id": "33-C",
+          "name": "C｜駿河湾と甲州の道",
+          "kind": "balanced",
+          "stops": [
+            "yokohama",
+            "odawara",
+            "mishima",
+            "shizuoka",
+            "kofu",
+            "kawaguchiko"
+          ],
+          "routeIds": [
+            "yokohama--odawara--rail",
+            "odawara--mishima--shinkansen",
+            "mishima--shizuoka--shinkansen",
+            "shizuoka--kofu--express",
+            "kofu--kawaguchiko--bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chapterNumber": 12,
+      "name": "日本の旅のゴール・東京へ",
+      "from": "kawaguchiko",
+      "to": "tokyo",
+      "branches": [
+        {
+          "id": "34-A",
+          "name": "A｜中央線で東京へ",
+          "kind": "short",
+          "stops": [
+            "kawaguchiko",
+            "hachioji",
+            "shinjuku",
+            "tokyo"
+          ],
+          "routeIds": [
+            "kawaguchiko--hachioji--rail",
+            "hachioji--shinjuku--rail",
+            "shinjuku--tokyo--rail"
+          ]
+        },
+        {
+          "id": "34-B",
+          "name": "B｜甲府・武蔵野の道",
+          "kind": "scenic",
+          "stops": [
+            "kawaguchiko",
+            "kofu",
+            "hachioji",
+            "shinjuku",
+            "tokyo"
+          ],
+          "routeIds": [
+            "kawaguchiko--kofu--bus",
+            "kofu--hachioji--express",
+            "hachioji--shinjuku--rail",
+            "shinjuku--tokyo--rail"
+          ]
+        }
+      ]
+    }
+  ]
+}
