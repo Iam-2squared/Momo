@@ -41,22 +41,33 @@ function shapeFrom(polygon: Polygon) {
 const material = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: .95, ...extra });
 function addMerged(group: THREE.Group, geometries: THREE.BufferGeometry[], mats: THREE.Material | THREE.Material[]) {
   if (!geometries.length) return;
-  const merged = mergeGeometries(geometries, true)!;
-  // Source material indices distinguish the top and the raised coastal cliff.
-  if (Array.isArray(mats)) {
-    merged.clearGroups();
-    let offset = 0;
-    geometries.forEach(geo => {
-      geo.groups.forEach(g => merged.addGroup(offset + g.start, g.count, g.materialIndex));
-      offset += geo.index ? geo.index.count : geo.getAttribute('position').count;
-    });
-  } else merged.clearGroups();
-  const mesh = new THREE.Mesh(merged, mats);
-  mesh.receiveShadow = true;
-  mesh.castShadow = true;
+  // Bake coast/top colors into vertices, then remove per-island material groups.
+  // Keeping those groups after merging would still submit ~218 coastline draws.
+  const prepared = geometries.map(source => {
+    const geo = source.index ? source.toNonIndexed() : source;
+    if (Array.isArray(mats)) {
+      const colors = new Float32Array(geo.getAttribute('position').count * 3);
+      for (const range of geo.groups) {
+        const color = (mats[range.materialIndex ?? 0] as THREE.MeshStandardMaterial).color;
+        for (let i = range.start; i < range.start + range.count; i++) {
+          colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
+        }
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    }
+    geo.clearGroups();
+    return geo;
+  });
+  const merged = mergeGeometries(prepared, false)!;
+  merged.clearGroups();
+  const surface = Array.isArray(mats) ? material('#ffffff', { vertexColors: true }) : mats;
+  const mesh = new THREE.Mesh(merged, surface);
+  mesh.receiveShadow = !surface.transparent;
+  mesh.castShadow = !surface.transparent;
   mesh.name = 'Raised Japanese coastline';
   group.add(mesh);
-  geometries.forEach(g => g.dispose());
+  prepared.forEach(g => g.dispose());
+  geometries.forEach(g => { if (!prepared.includes(g)) g.dispose(); });
 }
 // Real mountain belts simplified to miniature ridges. These are artistic, not a DEM.
 const ridges: { path: Coord[]; width: number; height: number }[] = [
