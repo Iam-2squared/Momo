@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(new URL(`../src/data/${p}.json`,import.meta.url),'utf8'));
+const network=read('network'),heritage=read('heritage'),access=read('attraction-links'),progression=read('progression');
+const places=[...network.places,...heritage.sites,...heritage.landmarks],routes=[...network.routes,...access.routes];
+const counts=(items,key)=>Object.fromEntries([...new Set(items.map(i=>i[key]))].sort().map(value=>[value,items.filter(i=>i[key]===value).length]));
+const stats={places:places.length,cities:places.filter(p=>p.category==='city').length,prefectures:new Set(network.places.filter(p=>p.category==='city').map(p=>p.prefecture)).size,heritage:{total:heritage.sites.length,byCategory:counts(heritage.sites,'category'),checkedAt:heritage.checkedAt},additionalLandmarks:heritage.landmarks.length,routes:routes.length,transport:counts(routes,'mode'),chapters:new Set(progression.chapters.map(c=>c.chapterNumber)).size,stages:progression.chapters.length,branches:progression.chapters.reduce((s,c)=>s+c.branches.length,0),placeCategories:counts(places,'category')};
+const dir=new URL('../docs/inventory/',import.meta.url);fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync(new URL('../docs/DATA-REPORT.json',import.meta.url),JSON.stringify(stats,null,2)+'\n');
+const csv=(rows,keys)=>[keys.join(','),...rows.map(row=>keys.map(k=>'"'+String(typeof row[k]==='object'?JSON.stringify(row[k]):row[k]??'').replaceAll('"','""')+'"').join(','))].join('\n')+'\n';
+fs.writeFileSync(new URL('places.csv',dir),csv(places,['id','name','prefecture','region','category','lat','lon','model','industries','description']));
+fs.writeFileSync(new URL('routes.csv',dir),csv(routes,['id','from','to','mode','name','simplified','coordinates']));
+fs.writeFileSync(new URL('landmarks.csv',dir),csv([...heritage.sites,...heritage.landmarks],['id','name','prefecture','category','unescoId','year','model','description']));
+console.log(JSON.stringify(stats,null,2));

@@ -1,0 +1,38 @@
+{
+  "places": 237,
+  "cities": 120,
+  "prefectures": 47,
+  "heritage": {
+    "total": 27,
+    "byCategory": {
+      "cultural": 22,
+      "natural": 5
+    },
+    "checkedAt": "2026-12-02"
+  },
+  "additionalLandmarks": 36,
+  "routes": 333,
+  "transport": {
+    "air": 4,
+    "bus": 72,
+    "express": 48,
+    "ferry": 16,
+    "rail": 123,
+    "ropeway": 1,
+    "shinkansen": 36,
+    "walk": 33
+  },
+  "chapters": 12,
+  "stages": 34,
+  "branches": 71,
+  "placeCategories": {
+    "airport": 7,
+    "city": 120,
+    "cultural": 22,
+    "landmark": 25,
+    "natural": 5,
+    "nature": 16,
+    "port": 13,
+    "station": 29
+  }
+}
