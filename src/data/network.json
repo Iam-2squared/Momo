@@ -1,0 +1,7411 @@
+{
+  "version": 1,
+  "coordinateSystem": "WGS84",
+  "scope": "Japan",
+  "routeNotice": "全経路は移動プレビュー用のゲーム上の簡略表現です。実在路線の正確な線形・運行・登山可否を示しません。",
+  "places": [
+    {
+      "id": "sapporo",
+      "name": "札幌",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.0687,
+      "lon": 141.3508,
+      "category": "city",
+      "description": "碁盤目の街並みと緑豊かな大通公園。北海道の都市拠点。",
+      "industries": [
+        "食品",
+        "観光",
+        "商業"
+      ],
+      "model": "northern"
+    },
+    {
+      "id": "aomori",
+      "name": "青森",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.8287,
+      "lon": 140.7347,
+      "category": "city",
+      "description": "陸奥湾に面する港町。津軽文化とりんご産業。",
+      "industries": [
+        "農業",
+        "港湾",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "morioka",
+      "name": "盛岡",
+      "prefecture": "岩手県",
+      "region": "東北",
+      "lat": 39.7017,
+      "lon": 141.1366,
+      "category": "city",
+      "description": "岩手山を望む城下町。工芸と北東北の交通結節点。",
+      "industries": [
+        "工芸",
+        "農業",
+        "商業"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "sendai",
+      "name": "仙台",
+      "prefecture": "宮城県",
+      "region": "東北",
+      "lat": 38.2601,
+      "lon": 140.8824,
+      "category": "city",
+      "description": "杜の都。街路樹と東北の商業・研究拠点。",
+      "industries": [
+        "商業",
+        "研究",
+        "観光"
+      ],
+      "model": "green"
+    },
+    {
+      "id": "akita",
+      "name": "秋田",
+      "prefecture": "秋田県",
+      "region": "東北",
+      "lat": 39.7176,
+      "lon": 140.1297,
+      "category": "city",
+      "description": "日本海に開けた米どころの都市。竿燈と雪国の文化。",
+      "industries": [
+        "農業",
+        "食品",
+        "港湾"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "yamagata",
+      "name": "山形",
+      "prefecture": "山形県",
+      "region": "東北",
+      "lat": 38.2483,
+      "lon": 140.3275,
+      "category": "city",
+      "description": "蔵王と盆地の果樹園に囲まれる城下町。",
+      "industries": [
+        "農業",
+        "温泉",
+        "工芸"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "fukushima",
+      "name": "福島",
+      "prefecture": "福島県",
+      "region": "東北",
+      "lat": 37.7541,
+      "lon": 140.4598,
+      "category": "city",
+      "description": "吾妻連峰の麓。果樹園と温泉を結ぶ街。",
+      "industries": [
+        "農業",
+        "温泉",
+        "商業"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "mito",
+      "name": "水戸",
+      "prefecture": "茨城県",
+      "region": "関東",
+      "lat": 36.3707,
+      "lon": 140.4763,
+      "category": "city",
+      "description": "偕楽園と那珂川。歴史と県央の交通拠点。",
+      "industries": [
+        "観光",
+        "農業",
+        "商業"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "utsunomiya",
+      "name": "宇都宮",
+      "prefecture": "栃木県",
+      "region": "関東",
+      "lat": 36.5595,
+      "lon": 139.8987,
+      "category": "city",
+      "description": "日光への玄関口。ものづくりと食文化の街。",
+      "industries": [
+        "工業",
+        "食品",
+        "商業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "maebashi",
+      "name": "前橋",
+      "prefecture": "群馬県",
+      "region": "関東",
+      "lat": 36.3895,
+      "lon": 139.0634,
+      "category": "city",
+      "description": "赤城山と利根川に抱かれた群馬の県都。",
+      "industries": [
+        "農業",
+        "食品",
+        "商業"
+      ],
+      "model": "green"
+    },
+    {
+      "id": "saitama",
+      "name": "さいたま",
+      "prefecture": "埼玉県",
+      "region": "関東",
+      "lat": 35.9064,
+      "lon": 139.6241,
+      "category": "city",
+      "description": "大宮の鉄道拠点と武蔵野の都市圏。",
+      "industries": [
+        "鉄道",
+        "商業",
+        "物流"
+      ],
+      "model": "city"
+    },
+    {
+      "id": "chiba",
+      "name": "千葉",
+      "prefecture": "千葉県",
+      "region": "関東",
+      "lat": 35.6132,
+      "lon": 140.1134,
+      "category": "city",
+      "description": "東京湾岸の工業・港湾と房総への玄関口。",
+      "industries": [
+        "港湾",
+        "工業",
+        "商業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "tokyo",
+      "name": "東京",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.6812,
+      "lon": 139.7671,
+      "category": "city",
+      "description": "日本編の最終ゴール。高層都市と将来の世界編への玄関口。",
+      "industries": [
+        "商業",
+        "金融",
+        "国際交通"
+      ],
+      "model": "metropolis"
+    },
+    {
+      "id": "yokohama",
+      "name": "横浜",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.4659,
+      "lon": 139.6222,
+      "category": "city",
+      "description": "港の景観と国際文化。東京湾の大都市。",
+      "industries": [
+        "港湾",
+        "商業",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "niigata",
+      "name": "新潟",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 37.9122,
+      "lon": 139.0618,
+      "category": "city",
+      "description": "信濃川河口の港町。米づくりと日本海交易。",
+      "industries": [
+        "農業",
+        "港湾",
+        "食品"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "toyama",
+      "name": "富山",
+      "prefecture": "富山県",
+      "region": "北陸・甲信越",
+      "lat": 36.7013,
+      "lon": 137.2137,
+      "category": "city",
+      "description": "立山連峰を望む薬と水の都。",
+      "industries": [
+        "医薬",
+        "工業",
+        "観光"
+      ],
+      "model": "green"
+    },
+    {
+      "id": "kanazawa",
+      "name": "金沢",
+      "prefecture": "石川県",
+      "region": "北陸・甲信越",
+      "lat": 36.5781,
+      "lon": 136.6479,
+      "category": "city",
+      "description": "城下町の街並みと伝統工芸。",
+      "industries": [
+        "工芸",
+        "観光",
+        "食品"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "fukui",
+      "name": "福井",
+      "prefecture": "福井県",
+      "region": "北陸・甲信越",
+      "lat": 36.0619,
+      "lon": 136.2236,
+      "category": "city",
+      "description": "恐竜研究と繊維産業の拠点。鯖江の眼鏡産業にも接続。",
+      "industries": [
+        "眼鏡",
+        "繊維",
+        "観光"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "kofu",
+      "name": "甲府",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.6672,
+      "lon": 138.5686,
+      "category": "city",
+      "description": "南アルプスと果樹園に囲まれる盆地の街。",
+      "industries": [
+        "農業",
+        "宝飾",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "nagano",
+      "name": "長野",
+      "prefecture": "長野県",
+      "region": "北陸・甲信越",
+      "lat": 36.6431,
+      "lon": 138.1885,
+      "category": "city",
+      "description": "善光寺の門前町と信州の山岳への玄関口。",
+      "industries": [
+        "観光",
+        "農業",
+        "工芸"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "gifu",
+      "name": "岐阜",
+      "prefecture": "岐阜県",
+      "region": "東海",
+      "lat": 35.4102,
+      "lon": 136.7568,
+      "category": "city",
+      "description": "長良川と金華山。美濃の工芸・産業。",
+      "industries": [
+        "工芸",
+        "工業",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "shizuoka",
+      "name": "静岡",
+      "prefecture": "静岡県",
+      "region": "東海",
+      "lat": 34.9717,
+      "lon": 138.3888,
+      "category": "city",
+      "description": "駿河湾と茶畑。富士山を望む東海道の街。",
+      "industries": [
+        "茶",
+        "港湾",
+        "工業"
+      ],
+      "model": "green"
+    },
+    {
+      "id": "nagoya",
+      "name": "名古屋",
+      "prefecture": "愛知県",
+      "region": "東海",
+      "lat": 35.1709,
+      "lon": 136.8815,
+      "category": "city",
+      "description": "日本一周の出発点。自動車産業・城下町・ものづくり。",
+      "industries": [
+        "自動車",
+        "工業",
+        "商業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "tsu",
+      "name": "津",
+      "prefecture": "三重県",
+      "region": "東海",
+      "lat": 34.7343,
+      "lon": 136.5103,
+      "category": "city",
+      "description": "伊勢湾沿いの県都。伊勢・志摩への拠点。",
+      "industries": [
+        "工業",
+        "農業",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "otsu",
+      "name": "大津",
+      "prefecture": "滋賀県",
+      "region": "関西",
+      "lat": 35.0029,
+      "lon": 135.8587,
+      "category": "city",
+      "description": "琵琶湖の湖畔と比叡山。水辺の歴史都市。",
+      "industries": [
+        "観光",
+        "物流",
+        "食品"
+      ],
+      "model": "lake"
+    },
+    {
+      "id": "kyoto",
+      "name": "京都",
+      "prefecture": "京都府",
+      "region": "関西",
+      "lat": 34.9858,
+      "lon": 135.7588,
+      "category": "city",
+      "description": "寺社と町家が重なる歴史都市。文化施設を敬意ある表現で収録。",
+      "industries": [
+        "伝統工芸",
+        "観光",
+        "文化"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "osaka",
+      "name": "大阪",
+      "prefecture": "大阪府",
+      "region": "関西",
+      "lat": 34.7025,
+      "lon": 135.4959,
+      "category": "city",
+      "description": "商業・水運・繁華街。大阪城を望む活気ある大都市。",
+      "industries": [
+        "商業",
+        "食品",
+        "工業"
+      ],
+      "model": "metropolis"
+    },
+    {
+      "id": "kobe",
+      "name": "神戸",
+      "prefecture": "兵庫県",
+      "region": "関西",
+      "lat": 34.6944,
+      "lon": 135.195,
+      "category": "city",
+      "description": "六甲山と港。洋風建築と国際貿易。",
+      "industries": [
+        "港湾",
+        "物流",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "nara",
+      "name": "奈良",
+      "prefecture": "奈良県",
+      "region": "関西",
+      "lat": 34.6813,
+      "lon": 135.8187,
+      "category": "city",
+      "description": "古都の寺院と公園。歴史的景観への玄関口。",
+      "industries": [
+        "文化",
+        "観光",
+        "工芸"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "wakayama",
+      "name": "和歌山",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 34.2324,
+      "lon": 135.1908,
+      "category": "city",
+      "description": "紀ノ川河口の城下町。紀伊半島の海山へ。",
+      "industries": [
+        "農業",
+        "港湾",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "tottori",
+      "name": "鳥取",
+      "prefecture": "鳥取県",
+      "region": "中国",
+      "lat": 35.4943,
+      "lon": 134.2257,
+      "category": "city",
+      "description": "日本海の砂丘と山陰の玄関口。",
+      "industries": [
+        "観光",
+        "農業",
+        "食品"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "matsue",
+      "name": "松江",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.4639,
+      "lon": 133.0639,
+      "category": "city",
+      "description": "宍道湖の水辺と城下町。出雲文化につながる街。",
+      "industries": [
+        "観光",
+        "工芸",
+        "農業"
+      ],
+      "model": "lake"
+    },
+    {
+      "id": "okayama",
+      "name": "岡山",
+      "prefecture": "岡山県",
+      "region": "中国",
+      "lat": 34.6664,
+      "lon": 133.9186,
+      "category": "city",
+      "description": "山陽と四国の分岐点。果樹園と後楽園。",
+      "industries": [
+        "農業",
+        "物流",
+        "商業"
+      ],
+      "model": "green"
+    },
+    {
+      "id": "hiroshima",
+      "name": "広島",
+      "prefecture": "広島県",
+      "region": "中国",
+      "lat": 34.3976,
+      "lon": 132.4753,
+      "category": "city",
+      "description": "平和の歴史を伝える都市。瀬戸内海の港と工業。",
+      "industries": [
+        "工業",
+        "港湾",
+        "文化"
+      ],
+      "model": "city"
+    },
+    {
+      "id": "yamaguchi",
+      "name": "山口",
+      "prefecture": "山口県",
+      "region": "中国",
+      "lat": 34.1726,
+      "lon": 131.4805,
+      "category": "city",
+      "description": "山間の盆地に広がる歴史と温泉の街。",
+      "industries": [
+        "観光",
+        "農業",
+        "温泉"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "tokushima",
+      "name": "徳島",
+      "prefecture": "徳島県",
+      "region": "四国",
+      "lat": 34.0744,
+      "lon": 134.5509,
+      "category": "city",
+      "description": "吉野川河口。阿波おどりと藍の文化。",
+      "industries": [
+        "文化",
+        "農業",
+        "食品"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "takamatsu",
+      "name": "高松",
+      "prefecture": "香川県",
+      "region": "四国",
+      "lat": 34.3508,
+      "lon": 134.0467,
+      "category": "city",
+      "description": "瀬戸内海の島々への港。うどんと盆栽。",
+      "industries": [
+        "食品",
+        "港湾",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "matsuyama",
+      "name": "松山",
+      "prefecture": "愛媛県",
+      "region": "四国",
+      "lat": 33.8408,
+      "lon": 132.7517,
+      "category": "city",
+      "description": "城と道後温泉。伊予の文化と柑橘産業。",
+      "industries": [
+        "温泉",
+        "農業",
+        "観光"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "kochi",
+      "name": "高知",
+      "prefecture": "高知県",
+      "region": "四国",
+      "lat": 33.5669,
+      "lon": 133.5436,
+      "category": "city",
+      "description": "太平洋と清流の国。山と海の食文化。",
+      "industries": [
+        "漁業",
+        "農業",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "fukuoka",
+      "name": "福岡",
+      "prefecture": "福岡県",
+      "region": "九州",
+      "lat": 33.5902,
+      "lon": 130.4206,
+      "category": "city",
+      "description": "九州北部の大都市。商業とアジアへ開けた港。",
+      "industries": [
+        "商業",
+        "港湾",
+        "食品"
+      ],
+      "model": "metropolis"
+    },
+    {
+      "id": "saga",
+      "name": "佐賀",
+      "prefecture": "佐賀県",
+      "region": "九州",
+      "lat": 33.2641,
+      "lon": 130.2979,
+      "category": "city",
+      "description": "筑紫平野と有明海。陶磁器産地への玄関口。",
+      "industries": [
+        "農業",
+        "工芸",
+        "食品"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "nagasaki",
+      "name": "長崎",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.7532,
+      "lon": 129.8708,
+      "category": "city",
+      "description": "港と坂の街。造船と国際交流の歴史。",
+      "industries": [
+        "造船",
+        "港湾",
+        "文化"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "kumamoto",
+      "name": "熊本",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.7897,
+      "lon": 130.6886,
+      "category": "city",
+      "description": "城下町と阿蘇への玄関口。農業・半導体産業。",
+      "industries": [
+        "農業",
+        "半導体",
+        "観光"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "oita",
+      "name": "大分",
+      "prefecture": "大分県",
+      "region": "九州",
+      "lat": 33.232,
+      "lon": 131.6061,
+      "category": "city",
+      "description": "別府湾の工業・商業都市。温泉郷を結ぶ。",
+      "industries": [
+        "工業",
+        "温泉",
+        "商業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "miyazaki",
+      "name": "宮崎",
+      "prefecture": "宮崎県",
+      "region": "九州",
+      "lat": 31.9151,
+      "lon": 131.4318,
+      "category": "city",
+      "description": "日向灘の陽光と南国の並木。",
+      "industries": [
+        "農業",
+        "観光",
+        "食品"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "kagoshima",
+      "name": "鹿児島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.583,
+      "lon": 130.5413,
+      "category": "city",
+      "description": "桜島を望む港町。南西諸島への起点。",
+      "industries": [
+        "港湾",
+        "農業",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "naha",
+      "name": "那覇",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.2125,
+      "lon": 127.6792,
+      "category": "city",
+      "description": "琉球文化と亜熱帯の港町。沖縄諸島への交通拠点。",
+      "industries": [
+        "観光",
+        "港湾",
+        "文化"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "ogaki",
+      "name": "大垣",
+      "prefecture": "岐阜県",
+      "region": "東海",
+      "lat": 35.3671,
+      "lon": 136.6178,
+      "category": "city",
+      "description": "東海道本線と美濃の水の都。",
+      "industries": [
+        "工業",
+        "物流"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "maibara",
+      "name": "米原",
+      "prefecture": "滋賀県",
+      "region": "関西",
+      "lat": 35.3147,
+      "lon": 136.2908,
+      "category": "station",
+      "description": "東海道と北陸の鉄道分岐。",
+      "industries": [
+        "鉄道",
+        "物流"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "hikone",
+      "name": "彦根",
+      "prefecture": "滋賀県",
+      "region": "関西",
+      "lat": 35.2726,
+      "lon": 136.2638,
+      "category": "city",
+      "description": "彦根城と琵琶湖畔の城下町。",
+      "industries": [
+        "観光",
+        "工芸"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "yokkaichi",
+      "name": "四日市",
+      "prefecture": "三重県",
+      "region": "東海",
+      "lat": 34.9669,
+      "lon": 136.6186,
+      "category": "city",
+      "description": "伊勢湾沿いの工業都市。",
+      "industries": [
+        "化学",
+        "工業",
+        "港湾"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "ise",
+      "name": "伊勢",
+      "prefecture": "三重県",
+      "region": "東海",
+      "lat": 34.4913,
+      "lon": 136.7094,
+      "category": "city",
+      "description": "伊勢神宮の門前町。信仰と参詣の歴史に配慮。",
+      "industries": [
+        "文化",
+        "観光",
+        "食品"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "kameyama",
+      "name": "亀山",
+      "prefecture": "三重県",
+      "region": "東海",
+      "lat": 34.8557,
+      "lon": 136.4519,
+      "category": "station",
+      "description": "関西本線と伊勢方面の分岐。",
+      "industries": [
+        "物流",
+        "工業"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "iga",
+      "name": "伊賀上野",
+      "prefecture": "三重県",
+      "region": "東海",
+      "lat": 34.7898,
+      "lon": 136.1231,
+      "category": "city",
+      "description": "伊賀の城下町と伝統産業。",
+      "industries": [
+        "観光",
+        "工芸"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "tsuruga",
+      "name": "敦賀",
+      "prefecture": "福井県",
+      "region": "北陸・甲信越",
+      "lat": 35.6451,
+      "lon": 136.077,
+      "category": "city",
+      "description": "北陸の鉄道と日本海の港。",
+      "industries": [
+        "港湾",
+        "物流"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "obama",
+      "name": "小浜",
+      "prefecture": "福井県",
+      "region": "北陸・甲信越",
+      "lat": 35.4927,
+      "lon": 135.7465,
+      "category": "city",
+      "description": "若狭湾の港町と鯖街道。",
+      "industries": [
+        "漁業",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "omiimazu",
+      "name": "近江今津",
+      "prefecture": "滋賀県",
+      "region": "関西",
+      "lat": 35.3999,
+      "lon": 136.0283,
+      "category": "station",
+      "description": "琵琶湖西岸、若狭へ向かうバス接続。",
+      "industries": [
+        "観光",
+        "農業"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "sabae",
+      "name": "鯖江",
+      "prefecture": "福井県",
+      "region": "北陸・甲信越",
+      "lat": 35.9445,
+      "lon": 136.1862,
+      "category": "city",
+      "description": "眼鏡フレームの産業集積。",
+      "industries": [
+        "眼鏡",
+        "工業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "katsuyama",
+      "name": "勝山",
+      "prefecture": "福井県",
+      "region": "北陸・甲信越",
+      "lat": 36.0563,
+      "lon": 136.5003,
+      "category": "city",
+      "description": "恐竜博物館と山間部の玄関口。",
+      "industries": [
+        "観光",
+        "繊維"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "uji",
+      "name": "宇治",
+      "prefecture": "京都府",
+      "region": "関西",
+      "lat": 34.8893,
+      "lon": 135.8,
+      "category": "city",
+      "description": "宇治川の茶と歴史。",
+      "industries": [
+        "茶",
+        "文化"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "himeji",
+      "name": "姫路",
+      "prefecture": "兵庫県",
+      "region": "関西",
+      "lat": 34.8275,
+      "lon": 134.6907,
+      "category": "city",
+      "description": "白鷺城の城下町。山陽と播但の結節点。",
+      "industries": [
+        "観光",
+        "工業"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "akashi",
+      "name": "明石",
+      "prefecture": "兵庫県",
+      "region": "関西",
+      "lat": 34.6483,
+      "lon": 134.9928,
+      "category": "city",
+      "description": "明石海峡の港町。",
+      "industries": [
+        "漁業",
+        "港湾"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "naruto",
+      "name": "鳴門",
+      "prefecture": "徳島県",
+      "region": "四国",
+      "lat": 34.179,
+      "lon": 134.6088,
+      "category": "city",
+      "description": "海峡の渦潮と四国の東玄関。",
+      "industries": [
+        "観光",
+        "漁業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "marugame",
+      "name": "丸亀",
+      "prefecture": "香川県",
+      "region": "四国",
+      "lat": 34.2918,
+      "lon": 133.7934,
+      "category": "city",
+      "description": "城と団扇の産業。",
+      "industries": [
+        "工芸",
+        "観光"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "kotohira",
+      "name": "琴平",
+      "prefecture": "香川県",
+      "region": "四国",
+      "lat": 34.1913,
+      "lon": 133.8191,
+      "category": "city",
+      "description": "金刀比羅宮の門前町。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "oboke",
+      "name": "大歩危",
+      "prefecture": "徳島県",
+      "region": "四国",
+      "lat": 33.8763,
+      "lon": 133.7653,
+      "category": "station",
+      "description": "吉野川の渓谷と祖谷への接続。",
+      "industries": [
+        "自然観光",
+        "温泉"
+      ],
+      "model": "mountain"
+    },
+    {
+      "id": "uwajima",
+      "name": "宇和島",
+      "prefecture": "愛媛県",
+      "region": "四国",
+      "lat": 33.2238,
+      "lon": 132.5688,
+      "category": "city",
+      "description": "リアス海岸の水産と城下町。",
+      "industries": [
+        "漁業",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "imabari",
+      "name": "今治",
+      "prefecture": "愛媛県",
+      "region": "四国",
+      "lat": 34.0632,
+      "lon": 132.9941,
+      "category": "city",
+      "description": "造船とタオル。しまなみの四国側拠点。",
+      "industries": [
+        "造船",
+        "繊維"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "onomichi",
+      "name": "尾道",
+      "prefecture": "広島県",
+      "region": "中国",
+      "lat": 34.4043,
+      "lon": 133.1934,
+      "category": "city",
+      "description": "坂道と瀬戸内の島々。",
+      "industries": [
+        "観光",
+        "造船"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "fukuyama",
+      "name": "福山",
+      "prefecture": "広島県",
+      "region": "中国",
+      "lat": 34.4893,
+      "lon": 133.3614,
+      "category": "city",
+      "description": "備後の繊維・工業と城下町。",
+      "industries": [
+        "繊維",
+        "工業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "kurashiki",
+      "name": "倉敷",
+      "prefecture": "岡山県",
+      "region": "中国",
+      "lat": 34.6016,
+      "lon": 133.7657,
+      "category": "city",
+      "description": "白壁の町並みと水島の工業。",
+      "industries": [
+        "観光",
+        "繊維",
+        "工業"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "iwakuni",
+      "name": "岩国",
+      "prefecture": "山口県",
+      "region": "中国",
+      "lat": 34.1718,
+      "lon": 132.2258,
+      "category": "city",
+      "description": "錦帯橋と瀬戸内の工業。",
+      "industries": [
+        "観光",
+        "工業"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "shinyamaguchi",
+      "name": "新山口",
+      "prefecture": "山口県",
+      "region": "中国",
+      "lat": 34.0932,
+      "lon": 131.3975,
+      "category": "station",
+      "description": "山陽新幹線と山口線の乗換。",
+      "industries": [
+        "鉄道",
+        "物流"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "shimonoseki",
+      "name": "下関",
+      "prefecture": "山口県",
+      "region": "中国",
+      "lat": 33.9507,
+      "lon": 130.9211,
+      "category": "city",
+      "description": "関門海峡の港町。",
+      "industries": [
+        "漁業",
+        "港湾",
+        "物流"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "kitakyushu",
+      "name": "北九州",
+      "prefecture": "福岡県",
+      "region": "九州",
+      "lat": 33.8868,
+      "lon": 130.8827,
+      "category": "city",
+      "description": "関門海峡と鉄鋼・港湾の都市。",
+      "industries": [
+        "鉄鋼",
+        "港湾",
+        "物流"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "karatsu",
+      "name": "唐津",
+      "prefecture": "佐賀県",
+      "region": "九州",
+      "lat": 33.445,
+      "lon": 129.969,
+      "category": "city",
+      "description": "玄界灘の城下町と焼き物。",
+      "industries": [
+        "工芸",
+        "漁業"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "arita",
+      "name": "有田",
+      "prefecture": "佐賀県",
+      "region": "九州",
+      "lat": 33.1834,
+      "lon": 129.8823,
+      "category": "city",
+      "description": "磁器の里。",
+      "industries": [
+        "陶磁器",
+        "工芸"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "takeoonsen",
+      "name": "武雄温泉",
+      "prefecture": "佐賀県",
+      "region": "九州",
+      "lat": 33.1963,
+      "lon": 130.023,
+      "category": "station",
+      "description": "西九州新幹線と温泉。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "sasebo",
+      "name": "佐世保",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 33.1638,
+      "lon": 129.7258,
+      "category": "city",
+      "description": "造船と九十九島の港。",
+      "industries": [
+        "造船",
+        "港湾",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "isahaya",
+      "name": "諫早",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.852,
+      "lon": 130.041,
+      "category": "station",
+      "description": "長崎・島原方面の交通分岐。",
+      "industries": [
+        "農業",
+        "鉄道"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "shimabara",
+      "name": "島原港",
+      "prefecture": "長崎県",
+      "region": "九州",
+      "lat": 32.7663,
+      "lon": 130.3767,
+      "category": "port",
+      "description": "有明海を渡るフェリーの港。",
+      "industries": [
+        "港湾",
+        "温泉"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "kumamotoport",
+      "name": "熊本港",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.764,
+      "lon": 130.587,
+      "category": "port",
+      "description": "島原方面と結ぶ有明海の港。",
+      "industries": [
+        "港湾",
+        "物流"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "aso",
+      "name": "阿蘇",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.9374,
+      "lon": 131.08,
+      "category": "city",
+      "description": "大きなカルデラと草原。火山活動に配慮した展望表現。",
+      "industries": [
+        "自然観光",
+        "畜産"
+      ],
+      "model": "volcano"
+    },
+    {
+      "id": "yufuin",
+      "name": "由布院",
+      "prefecture": "大分県",
+      "region": "九州",
+      "lat": 33.2624,
+      "lon": 131.3555,
+      "category": "city",
+      "description": "由布岳の麓の温泉街。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "mountain"
+    },
+    {
+      "id": "beppu",
+      "name": "別府",
+      "prefecture": "大分県",
+      "region": "九州",
+      "lat": 33.2796,
+      "lon": 131.5012,
+      "category": "city",
+      "description": "湯けむりが立つ温泉都市。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "spa"
+    },
+    {
+      "id": "nobeoka",
+      "name": "延岡",
+      "prefecture": "宮崎県",
+      "region": "九州",
+      "lat": 32.5896,
+      "lon": 131.6726,
+      "category": "city",
+      "description": "日豊本線と高千穂へのバス分岐。",
+      "industries": [
+        "工業",
+        "観光"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "takachiho",
+      "name": "高千穂",
+      "prefecture": "宮崎県",
+      "region": "九州",
+      "lat": 32.7116,
+      "lon": 131.3078,
+      "category": "city",
+      "description": "峡谷と神話・神楽の文化。",
+      "industries": [
+        "文化",
+        "自然観光"
+      ],
+      "model": "mountain"
+    },
+    {
+      "id": "kirishima",
+      "name": "霧島神宮駅",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.8181,
+      "lon": 130.8358,
+      "category": "station",
+      "description": "霧島山麓と温泉への接続。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "mountain"
+    },
+    {
+      "id": "hitoyoshi",
+      "name": "人吉",
+      "prefecture": "熊本県",
+      "region": "九州",
+      "lat": 32.216,
+      "lon": 130.753,
+      "category": "city",
+      "description": "球磨川と山間の城下町。バスで接続。",
+      "industries": [
+        "観光",
+        "食品"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "yakushimaport",
+      "name": "宮之浦港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.4325,
+      "lon": 130.5731,
+      "category": "port",
+      "description": "屋久島北部の船の玄関口。",
+      "industries": [
+        "港湾",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "yakushima",
+      "name": "屋久島",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.383,
+      "lon": 130.665,
+      "category": "city",
+      "description": "島の集落と森の玄関口。",
+      "industries": [
+        "自然観光",
+        "林業"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "arakawa",
+      "name": "荒川登山口",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.3116,
+      "lon": 130.5344,
+      "category": "station",
+      "description": "縄文杉方面の登山道入口。",
+      "industries": [
+        "自然観光"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "jomonsugi",
+      "name": "縄文杉周辺",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.361,
+      "lon": 130.532,
+      "category": "nature",
+      "description": "貴重な屋久杉の森。保全を尊重した徒歩ルート。",
+      "industries": [
+        "自然保全"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "tanegashima",
+      "name": "西之表港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 30.7339,
+      "lon": 130.9948,
+      "category": "port",
+      "description": "種子島の港と農業。",
+      "industries": [
+        "港湾",
+        "農業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "kagoshimaport",
+      "name": "鹿児島本港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.5928,
+      "lon": 130.566,
+      "category": "port",
+      "description": "南西諸島と桜島への港。",
+      "industries": [
+        "港湾",
+        "物流"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "kagoshimaairport",
+      "name": "鹿児島空港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.8034,
+      "lon": 130.7194,
+      "category": "airport",
+      "description": "沖縄・離島へつながる空港。",
+      "industries": [
+        "航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "chubuairport",
+      "name": "中部国際空港",
+      "prefecture": "愛知県",
+      "region": "東海",
+      "lat": 34.8584,
+      "lon": 136.8052,
+      "category": "airport",
+      "description": "伊勢湾の海上空港。沖縄から本州へ戻る接続点。",
+      "industries": [
+        "国際航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "nahaairport",
+      "name": "那覇空港",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.2063,
+      "lon": 127.6465,
+      "category": "airport",
+      "description": "沖縄本島と本州・離島を結ぶ空港。",
+      "industries": [
+        "航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "nahaport",
+      "name": "那覇港",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.2136,
+      "lon": 127.666,
+      "category": "port",
+      "description": "南西諸島を結ぶ海の玄関口。",
+      "industries": [
+        "港湾",
+        "物流"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "amami",
+      "name": "奄美大島・名瀬港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 28.3831,
+      "lon": 129.4938,
+      "category": "port",
+      "description": "亜熱帯の森と島の文化。",
+      "industries": [
+        "自然観光",
+        "織物"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "motobu",
+      "name": "本部",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.6599,
+      "lon": 127.883,
+      "category": "city",
+      "description": "沖縄本島北部の海と集落。",
+      "industries": [
+        "観光",
+        "漁業"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "yanbaru",
+      "name": "やんばるの森",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 26.7564,
+      "lon": 128.24,
+      "category": "nature",
+      "description": "沖縄本島北部の亜熱帯森林。",
+      "industries": [
+        "自然保全"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "ishigaki",
+      "name": "石垣島",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 24.3407,
+      "lon": 124.1567,
+      "category": "city",
+      "description": "八重山の空と海の交通拠点。",
+      "industries": [
+        "航空",
+        "港湾",
+        "観光"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "iriomote",
+      "name": "西表島・大原港",
+      "prefecture": "沖縄県",
+      "region": "沖縄",
+      "lat": 24.2725,
+      "lon": 123.8976,
+      "category": "port",
+      "description": "西表島の森とマングローブ。",
+      "industries": [
+        "自然観光",
+        "保全"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "takayama",
+      "name": "高山",
+      "prefecture": "岐阜県",
+      "region": "東海",
+      "lat": 36.1406,
+      "lon": 137.2516,
+      "category": "city",
+      "description": "飛騨の木造町並みと木工。",
+      "industries": [
+        "工芸",
+        "観光"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "shirakawago",
+      "name": "白川郷",
+      "prefecture": "岐阜県",
+      "region": "東海",
+      "lat": 36.2579,
+      "lon": 136.9065,
+      "category": "city",
+      "description": "合掌造り集落。周辺都市からバスで到着。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "village"
+    },
+    {
+      "id": "gokayama",
+      "name": "五箇山",
+      "prefecture": "富山県",
+      "region": "北陸・甲信越",
+      "lat": 36.4297,
+      "lon": 136.9353,
+      "category": "city",
+      "description": "山間の合掌造り集落。",
+      "industries": [
+        "文化",
+        "工芸"
+      ],
+      "model": "village"
+    },
+    {
+      "id": "matsumoto",
+      "name": "松本",
+      "prefecture": "長野県",
+      "region": "北陸・甲信越",
+      "lat": 36.2303,
+      "lon": 137.964,
+      "category": "city",
+      "description": "城と日本アルプスの玄関口。",
+      "industries": [
+        "観光",
+        "工業"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "itoigawa",
+      "name": "糸魚川",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 37.0435,
+      "lon": 137.8629,
+      "category": "station",
+      "description": "日本海と山岳の境界。",
+      "industries": [
+        "工業",
+        "自然観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "joetsu",
+      "name": "上越妙高",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 37.0815,
+      "lon": 138.2485,
+      "category": "station",
+      "description": "北陸と信越の分岐。",
+      "industries": [
+        "鉄道",
+        "観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "nagaoka",
+      "name": "長岡",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 37.4476,
+      "lon": 138.8538,
+      "category": "city",
+      "description": "信濃川とものづくり。",
+      "industries": [
+        "工業",
+        "農業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "sadoryotsu",
+      "name": "佐渡・両津港",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 38.0785,
+      "lon": 138.437,
+      "category": "port",
+      "description": "佐渡島へのフェリー港。",
+      "industries": [
+        "港湾",
+        "漁業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "sadoaikawa",
+      "name": "佐渡・相川",
+      "prefecture": "新潟県",
+      "region": "北陸・甲信越",
+      "lat": 38.0391,
+      "lon": 138.2511,
+      "category": "city",
+      "description": "佐渡金銀山の歴史と鉱業景観。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "mine"
+    },
+    {
+      "id": "sakata",
+      "name": "酒田",
+      "prefecture": "山形県",
+      "region": "東北",
+      "lat": 38.9225,
+      "lon": 139.8451,
+      "category": "city",
+      "description": "庄内平野と北前船の港。",
+      "industries": [
+        "港湾",
+        "農業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "tsuruoka",
+      "name": "鶴岡",
+      "prefecture": "山形県",
+      "region": "東北",
+      "lat": 38.7402,
+      "lon": 139.8364,
+      "category": "city",
+      "description": "庄内の城下町と出羽の山々。",
+      "industries": [
+        "農業",
+        "食品"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "yonezawa",
+      "name": "米沢",
+      "prefecture": "山形県",
+      "region": "東北",
+      "lat": 37.9101,
+      "lon": 140.1276,
+      "category": "city",
+      "description": "置賜の城下町と繊維・食品。",
+      "industries": [
+        "繊維",
+        "食品"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "aizuwakamatsu",
+      "name": "会津若松",
+      "prefecture": "福島県",
+      "region": "東北",
+      "lat": 37.5087,
+      "lon": 139.9301,
+      "category": "city",
+      "description": "会津の城と伝統工芸。",
+      "industries": [
+        "工芸",
+        "観光"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "koriyama",
+      "name": "郡山",
+      "prefecture": "福島県",
+      "region": "東北",
+      "lat": 37.398,
+      "lon": 140.3881,
+      "category": "city",
+      "description": "東北南部の鉄道分岐。",
+      "industries": [
+        "工業",
+        "商業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "hiraizumi",
+      "name": "平泉",
+      "prefecture": "岩手県",
+      "region": "東北",
+      "lat": 38.9885,
+      "lon": 141.1141,
+      "category": "city",
+      "description": "浄土思想を伝える寺院・庭園。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "kitakami",
+      "name": "北上",
+      "prefecture": "岩手県",
+      "region": "東北",
+      "lat": 39.2817,
+      "lon": 141.1222,
+      "category": "station",
+      "description": "北上川流域とものづくり。",
+      "industries": [
+        "工業",
+        "農業"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "hirosaki",
+      "name": "弘前",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.5992,
+      "lon": 140.4855,
+      "category": "city",
+      "description": "城とりんご畑。",
+      "industries": [
+        "農業",
+        "観光"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "shirakami",
+      "name": "白神・西目屋",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.567,
+      "lon": 140.296,
+      "category": "nature",
+      "description": "白神山地の入口。ブナ林保全を尊重。",
+      "industries": [
+        "自然保全"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "shin-aomori",
+      "name": "新青森",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 40.827,
+      "lon": 140.6934,
+      "category": "station",
+      "description": "北海道新幹線への乗換。",
+      "industries": [
+        "鉄道"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "okutsugaru",
+      "name": "奥津軽いまべつ",
+      "prefecture": "青森県",
+      "region": "東北",
+      "lat": 41.1456,
+      "lon": 140.5154,
+      "category": "station",
+      "description": "青函トンネル南側の駅。",
+      "industries": [
+        "鉄道"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "kikonai",
+      "name": "木古内",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 41.6778,
+      "lon": 140.4346,
+      "category": "station",
+      "description": "青函トンネル北側、道南の駅。",
+      "industries": [
+        "鉄道"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "hakodate",
+      "name": "函館",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 41.7737,
+      "lon": 140.7264,
+      "category": "city",
+      "description": "港と坂、歴史的街並みが広がる道南の都市。",
+      "industries": [
+        "港湾",
+        "観光",
+        "食品"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "shinhakodate",
+      "name": "新函館北斗",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 41.9047,
+      "lon": 140.6484,
+      "category": "station",
+      "description": "新幹線と在来線の乗換。",
+      "industries": [
+        "鉄道"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "oshambambe",
+      "name": "長万部",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 42.5135,
+      "lon": 140.3743,
+      "category": "station",
+      "description": "内浦湾の鉄道分岐。",
+      "industries": [
+        "鉄道",
+        "漁業"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "higashimuroran",
+      "name": "東室蘭",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 42.3498,
+      "lon": 141.0257,
+      "category": "station",
+      "description": "室蘭工業地域の鉄道拠点。",
+      "industries": [
+        "鉄鋼",
+        "工業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "tomakomai",
+      "name": "苫小牧",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 42.6395,
+      "lon": 141.5967,
+      "category": "city",
+      "description": "太平洋側の港湾・工業都市。",
+      "industries": [
+        "港湾",
+        "工業"
+      ],
+      "model": "industrial"
+    },
+    {
+      "id": "otaru",
+      "name": "小樽",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.1972,
+      "lon": 140.9937,
+      "category": "city",
+      "description": "運河と歴史的倉庫が残る港町。",
+      "industries": [
+        "港湾",
+        "工芸",
+        "観光"
+      ],
+      "model": "historic"
+    },
+    {
+      "id": "asahikawa",
+      "name": "旭川",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.7634,
+      "lon": 142.358,
+      "category": "city",
+      "description": "大雪山を望む北海道内陸の都市。",
+      "industries": [
+        "家具",
+        "農業",
+        "観光"
+      ],
+      "model": "northern"
+    },
+    {
+      "id": "biei",
+      "name": "美瑛",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.5912,
+      "lon": 142.4616,
+      "category": "city",
+      "description": "丘陵と畑が織りなす景観。",
+      "industries": [
+        "農業",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "furano",
+      "name": "富良野",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.347,
+      "lon": 142.3914,
+      "category": "city",
+      "description": "花畑と農業の盆地。",
+      "industries": [
+        "農業",
+        "観光"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "abashiri",
+      "name": "網走",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 44.0196,
+      "lon": 144.2541,
+      "category": "city",
+      "description": "オホーツク海と流氷の街。",
+      "industries": [
+        "漁業",
+        "観光"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "shari",
+      "name": "知床斜里",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 43.9107,
+      "lon": 144.6615,
+      "category": "station",
+      "description": "知床半島への鉄道・バス分岐。",
+      "industries": [
+        "農業",
+        "自然観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "utoro",
+      "name": "ウトロ・知床",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 44.0697,
+      "lon": 144.9951,
+      "category": "city",
+      "description": "知床の自然と海の玄関口。",
+      "industries": [
+        "自然保全",
+        "観光"
+      ],
+      "model": "forest"
+    },
+    {
+      "id": "newchitose",
+      "name": "新千歳空港",
+      "prefecture": "北海道",
+      "region": "北海道",
+      "lat": 42.787,
+      "lon": 141.6809,
+      "category": "airport",
+      "description": "北海道の空の玄関口。南下時の航空接続。",
+      "industries": [
+        "航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "sendaiairport",
+      "name": "仙台空港",
+      "prefecture": "宮城県",
+      "region": "東北",
+      "lat": 38.1383,
+      "lon": 140.9291,
+      "category": "airport",
+      "description": "北海道から東北へ戻る空路の接続点。",
+      "industries": [
+        "航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "nikko",
+      "name": "日光",
+      "prefecture": "栃木県",
+      "region": "関東",
+      "lat": 36.7479,
+      "lon": 139.622,
+      "category": "city",
+      "description": "山と社寺の歴史景観。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "tomioka",
+      "name": "富岡",
+      "prefecture": "群馬県",
+      "region": "関東",
+      "lat": 36.255,
+      "lon": 138.8891,
+      "category": "city",
+      "description": "製糸の歴史を伝える街。",
+      "industries": [
+        "文化",
+        "工業"
+      ],
+      "model": "factory"
+    },
+    {
+      "id": "takasaki",
+      "name": "高崎",
+      "prefecture": "群馬県",
+      "region": "関東",
+      "lat": 36.3223,
+      "lon": 139.0126,
+      "category": "station",
+      "description": "上越・北陸方面の分岐。",
+      "industries": [
+        "鉄道",
+        "商業"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "odawara",
+      "name": "小田原",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.2564,
+      "lon": 139.1551,
+      "category": "city",
+      "description": "城と箱根への玄関口。",
+      "industries": [
+        "観光",
+        "食品"
+      ],
+      "model": "castle"
+    },
+    {
+      "id": "hakoneyumoto",
+      "name": "箱根湯本",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.232,
+      "lon": 139.1034,
+      "category": "station",
+      "description": "箱根の山岳交通への接続。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "spa"
+    },
+    {
+      "id": "gora",
+      "name": "強羅",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.2509,
+      "lon": 139.0472,
+      "category": "station",
+      "description": "登山電車から山上へ。",
+      "industries": [
+        "温泉",
+        "観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "sounzan",
+      "name": "早雲山",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.245,
+      "lon": 139.0367,
+      "category": "station",
+      "description": "ロープウェイへの接続。",
+      "industries": [
+        "観光"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "owakudani",
+      "name": "大涌谷",
+      "prefecture": "神奈川県",
+      "region": "関東",
+      "lat": 35.245,
+      "lon": 139.0203,
+      "category": "nature",
+      "description": "箱根の火山地形を望む地点。",
+      "industries": [
+        "自然観光"
+      ],
+      "model": "volcano"
+    },
+    {
+      "id": "mishima",
+      "name": "三島",
+      "prefecture": "静岡県",
+      "region": "東海",
+      "lat": 35.1272,
+      "lon": 138.911,
+      "category": "city",
+      "description": "伊豆と富士南麓への分岐。",
+      "industries": [
+        "観光",
+        "食品"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "gotemba",
+      "name": "御殿場",
+      "prefecture": "静岡県",
+      "region": "東海",
+      "lat": 35.3004,
+      "lon": 138.9342,
+      "category": "city",
+      "description": "富士東麓の交通拠点。",
+      "industries": [
+        "観光",
+        "物流"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "kawaguchiko",
+      "name": "河口湖",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.4983,
+      "lon": 138.7688,
+      "category": "station",
+      "description": "富士北麓の駅と湖畔。",
+      "industries": [
+        "観光",
+        "宿泊"
+      ],
+      "model": "lake"
+    },
+    {
+      "id": "fujibus",
+      "name": "富士山五合目バス乗場",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.4862,
+      "lon": 138.7732,
+      "category": "station",
+      "description": "登山口へのバス接続。",
+      "industries": [
+        "観光交通"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "fuji5",
+      "name": "富士スバルライン五合目",
+      "prefecture": "山梨県",
+      "region": "中部",
+      "lat": 35.3943,
+      "lon": 138.7336,
+      "category": "station",
+      "description": "登山の出発点。季節・規制を簡略化した確認用経路。",
+      "industries": [
+        "自然観光"
+      ],
+      "model": "mountain"
+    },
+    {
+      "id": "fujisummit",
+      "name": "富士山頂",
+      "prefecture": "山梨県・静岡県",
+      "region": "中部",
+      "lat": 35.3606,
+      "lon": 138.7274,
+      "category": "nature",
+      "description": "日本最高峰。信仰と自然の景観。",
+      "industries": [
+        "文化",
+        "自然観光"
+      ],
+      "model": "fuji"
+    },
+    {
+      "id": "hachioji",
+      "name": "八王子",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.6554,
+      "lon": 139.3389,
+      "category": "city",
+      "description": "中央線と横浜線の結節点。",
+      "industries": [
+        "商業",
+        "工業"
+      ],
+      "model": "city"
+    },
+    {
+      "id": "shinjuku",
+      "name": "新宿",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.6909,
+      "lon": 139.7003,
+      "category": "station",
+      "description": "東京西側の大規模交通拠点。",
+      "industries": [
+        "商業",
+        "交通"
+      ],
+      "model": "metropolis"
+    },
+    {
+      "id": "haneda",
+      "name": "羽田空港",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.5494,
+      "lon": 139.7798,
+      "category": "airport",
+      "description": "日本編の先に続く国際交通候補。",
+      "industries": [
+        "国際航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "narita",
+      "name": "成田空港",
+      "prefecture": "千葉県",
+      "region": "関東",
+      "lat": 35.772,
+      "lon": 140.3929,
+      "category": "airport",
+      "description": "国際空路への玄関口候補。",
+      "industries": [
+        "国際航空",
+        "物流"
+      ],
+      "model": "airport"
+    },
+    {
+      "id": "takeshiba",
+      "name": "竹芝客船ターミナル",
+      "prefecture": "東京都",
+      "region": "関東",
+      "lat": 35.6523,
+      "lon": 139.763,
+      "category": "port",
+      "description": "伊豆・小笠原への船の玄関口。",
+      "industries": [
+        "港湾",
+        "旅客"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "chichijima",
+      "name": "小笠原・父島",
+      "prefecture": "東京都",
+      "region": "離島",
+      "lat": 27.0942,
+      "lon": 142.1945,
+      "category": "port",
+      "description": "本州から船でつながる海洋島。",
+      "industries": [
+        "自然保全",
+        "観光"
+      ],
+      "model": "tropical"
+    },
+    {
+      "id": "oshima",
+      "name": "伊豆大島・元町港",
+      "prefecture": "東京都",
+      "region": "離島",
+      "lat": 34.7504,
+      "lon": 139.3564,
+      "category": "port",
+      "description": "伊豆諸島の火山島と港。",
+      "industries": [
+        "自然観光",
+        "漁業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "izumo",
+      "name": "出雲市",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.3605,
+      "lon": 132.7567,
+      "category": "city",
+      "description": "出雲大社へつながる山陰の街。",
+      "industries": [
+        "文化",
+        "農業"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "oda",
+      "name": "大田市",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.2007,
+      "lon": 132.4876,
+      "category": "city",
+      "description": "石見銀山へのバス接続。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "mine"
+    },
+    {
+      "id": "iwamiginzan",
+      "name": "石見銀山・大森",
+      "prefecture": "島根県",
+      "region": "中国",
+      "lat": 35.1131,
+      "lon": 132.4448,
+      "category": "city",
+      "description": "鉱山と町並みの歴史景観。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "mine"
+    },
+    {
+      "id": "yonago",
+      "name": "米子",
+      "prefecture": "鳥取県",
+      "region": "中国",
+      "lat": 35.423,
+      "lon": 133.3365,
+      "category": "city",
+      "description": "伯備線と山陰の分岐。",
+      "industries": [
+        "商業",
+        "物流"
+      ],
+      "model": "city"
+    },
+    {
+      "id": "koyasan",
+      "name": "高野山",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 34.2131,
+      "lon": 135.5862,
+      "category": "city",
+      "description": "山上の宗教文化を尊重した観光地点。",
+      "industries": [
+        "文化",
+        "宿泊"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "gokurakubashi",
+      "name": "極楽橋",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 34.2197,
+      "lon": 135.5977,
+      "category": "station",
+      "description": "山上交通への乗換。",
+      "industries": [
+        "観光交通"
+      ],
+      "model": "station"
+    },
+    {
+      "id": "hashimoto",
+      "name": "橋本",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 34.3189,
+      "lon": 135.6147,
+      "category": "city",
+      "description": "紀ノ川沿いの鉄道分岐。",
+      "industries": [
+        "鉄道",
+        "商業"
+      ],
+      "model": "rural"
+    },
+    {
+      "id": "kumanohongu",
+      "name": "熊野本宮",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 33.8409,
+      "lon": 135.773,
+      "category": "city",
+      "description": "熊野参詣の山間の拠点。",
+      "industries": [
+        "文化",
+        "観光"
+      ],
+      "model": "temple"
+    },
+    {
+      "id": "shingu",
+      "name": "新宮",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 33.725,
+      "lon": 135.9933,
+      "category": "city",
+      "description": "熊野川河口と紀伊東岸の駅。",
+      "industries": [
+        "文化",
+        "林業"
+      ],
+      "model": "port"
+    },
+    {
+      "id": "sakurajima",
+      "name": "桜島港",
+      "prefecture": "鹿児島県",
+      "region": "九州",
+      "lat": 31.591,
+      "lon": 130.5984,
+      "category": "port",
+      "description": "錦江湾を渡り火山の島へ。",
+      "industries": [
+        "自然観光"
+      ],
+      "model": "volcano"
+    }
+  ],
+  "routes": [
+    {
+      "id": "nagoya--ogaki--rail",
+      "from": "nagoya",
+      "to": "ogaki",
+      "mode": "rail",
+      "name": "名古屋〜大垣 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8815,
+          35.1709
+        ],
+        [
+          136.6178,
+          35.3671
+        ]
+      ]
+    },
+    {
+      "id": "ogaki--maibara--rail",
+      "from": "ogaki",
+      "to": "maibara",
+      "mode": "rail",
+      "name": "大垣〜米原 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.6178,
+          35.3671
+        ],
+        [
+          136.2908,
+          35.3147
+        ]
+      ]
+    },
+    {
+      "id": "maibara--hikone--rail",
+      "from": "maibara",
+      "to": "hikone",
+      "mode": "rail",
+      "name": "米原〜彦根 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2908,
+          35.3147
+        ],
+        [
+          136.2638,
+          35.2726
+        ]
+      ]
+    },
+    {
+      "id": "hikone--otsu--rail",
+      "from": "hikone",
+      "to": "otsu",
+      "mode": "rail",
+      "name": "彦根〜大津 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2638,
+          35.2726
+        ],
+        [
+          135.8587,
+          35.0029
+        ]
+      ]
+    },
+    {
+      "id": "otsu--kyoto--rail",
+      "from": "otsu",
+      "to": "kyoto",
+      "mode": "rail",
+      "name": "大津〜京都 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8587,
+          35.0029
+        ],
+        [
+          135.7588,
+          34.9858
+        ]
+      ]
+    },
+    {
+      "id": "nagoya--yokkaichi--rail",
+      "from": "nagoya",
+      "to": "yokkaichi",
+      "mode": "rail",
+      "name": "名古屋〜四日市 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8815,
+          35.1709
+        ],
+        [
+          136.6186,
+          34.9669
+        ]
+      ]
+    },
+    {
+      "id": "yokkaichi--tsu--rail",
+      "from": "yokkaichi",
+      "to": "tsu",
+      "mode": "rail",
+      "name": "四日市〜津 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.6186,
+          34.9669
+        ],
+        [
+          136.5103,
+          34.7343
+        ]
+      ]
+    },
+    {
+      "id": "tsu--ise--rail",
+      "from": "tsu",
+      "to": "ise",
+      "mode": "rail",
+      "name": "津〜伊勢 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.5103,
+          34.7343
+        ],
+        [
+          136.7094,
+          34.4913
+        ]
+      ]
+    },
+    {
+      "id": "ise--tsu--rail",
+      "from": "ise",
+      "to": "tsu",
+      "mode": "rail",
+      "name": "伊勢〜津 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.7094,
+          34.4913
+        ],
+        [
+          136.5103,
+          34.7343
+        ]
+      ]
+    },
+    {
+      "id": "tsu--kameyama--rail",
+      "from": "tsu",
+      "to": "kameyama",
+      "mode": "rail",
+      "name": "津〜亀山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.5103,
+          34.7343
+        ],
+        [
+          136.4519,
+          34.8557
+        ]
+      ]
+    },
+    {
+      "id": "kameyama--iga--rail",
+      "from": "kameyama",
+      "to": "iga",
+      "mode": "rail",
+      "name": "亀山〜伊賀上野 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.4519,
+          34.8557
+        ],
+        [
+          136.1231,
+          34.7898
+        ]
+      ]
+    },
+    {
+      "id": "iga--nara--rail",
+      "from": "iga",
+      "to": "nara",
+      "mode": "rail",
+      "name": "伊賀上野〜奈良 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.1231,
+          34.7898
+        ],
+        [
+          135.8187,
+          34.6813
+        ]
+      ]
+    },
+    {
+      "id": "nara--uji--rail",
+      "from": "nara",
+      "to": "uji",
+      "mode": "rail",
+      "name": "奈良〜宇治 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.8,
+          34.8893
+        ]
+      ]
+    },
+    {
+      "id": "uji--kyoto--rail",
+      "from": "uji",
+      "to": "kyoto",
+      "mode": "rail",
+      "name": "宇治〜京都 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8,
+          34.8893
+        ],
+        [
+          135.7588,
+          34.9858
+        ]
+      ]
+    },
+    {
+      "id": "nagoya--gifu--rail",
+      "from": "nagoya",
+      "to": "gifu",
+      "mode": "rail",
+      "name": "名古屋〜岐阜 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8815,
+          35.1709
+        ],
+        [
+          136.7568,
+          35.4102
+        ]
+      ]
+    },
+    {
+      "id": "gifu--ogaki--rail",
+      "from": "gifu",
+      "to": "ogaki",
+      "mode": "rail",
+      "name": "岐阜〜大垣 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.7568,
+          35.4102
+        ],
+        [
+          136.6178,
+          35.3671
+        ]
+      ]
+    },
+    {
+      "id": "maibara--tsuruga--express",
+      "from": "maibara",
+      "to": "tsuruga",
+      "mode": "express",
+      "name": "米原〜敦賀 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2908,
+          35.3147
+        ],
+        [
+          136.077,
+          35.6451
+        ]
+      ]
+    },
+    {
+      "id": "tsuruga--sabae--rail",
+      "from": "tsuruga",
+      "to": "sabae",
+      "mode": "rail",
+      "name": "敦賀〜鯖江 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.077,
+          35.6451
+        ],
+        [
+          136.1862,
+          35.9445
+        ]
+      ]
+    },
+    {
+      "id": "sabae--fukui--rail",
+      "from": "sabae",
+      "to": "fukui",
+      "mode": "rail",
+      "name": "鯖江〜福井 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.1862,
+          35.9445
+        ],
+        [
+          136.2236,
+          36.0619
+        ]
+      ]
+    },
+    {
+      "id": "fukui--sabae--rail",
+      "from": "fukui",
+      "to": "sabae",
+      "mode": "rail",
+      "name": "福井〜鯖江 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2236,
+          36.0619
+        ],
+        [
+          136.1862,
+          35.9445
+        ]
+      ]
+    },
+    {
+      "id": "sabae--tsuruga--rail",
+      "from": "sabae",
+      "to": "tsuruga",
+      "mode": "rail",
+      "name": "鯖江〜敦賀 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.1862,
+          35.9445
+        ],
+        [
+          136.077,
+          35.6451
+        ]
+      ]
+    },
+    {
+      "id": "tsuruga--obama--rail",
+      "from": "tsuruga",
+      "to": "obama",
+      "mode": "rail",
+      "name": "敦賀〜小浜 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.077,
+          35.6451
+        ],
+        [
+          135.7465,
+          35.4927
+        ]
+      ]
+    },
+    {
+      "id": "obama--omiimazu--bus",
+      "from": "obama",
+      "to": "omiimazu",
+      "mode": "bus",
+      "name": "小浜〜近江今津 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.7465,
+          35.4927
+        ],
+        [
+          136.0283,
+          35.3999
+        ]
+      ]
+    },
+    {
+      "id": "omiimazu--otsu--rail",
+      "from": "omiimazu",
+      "to": "otsu",
+      "mode": "rail",
+      "name": "近江今津〜大津 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.0283,
+          35.3999
+        ],
+        [
+          135.8587,
+          35.0029
+        ]
+      ]
+    },
+    {
+      "id": "kyoto--osaka--rail",
+      "from": "kyoto",
+      "to": "osaka",
+      "mode": "rail",
+      "name": "京都〜大阪 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.7588,
+          34.9858
+        ],
+        [
+          135.4959,
+          34.7025
+        ]
+      ]
+    },
+    {
+      "id": "kyoto--uji--rail",
+      "from": "kyoto",
+      "to": "uji",
+      "mode": "rail",
+      "name": "京都〜宇治 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.7588,
+          34.9858
+        ],
+        [
+          135.8,
+          34.8893
+        ]
+      ]
+    },
+    {
+      "id": "uji--nara--rail",
+      "from": "uji",
+      "to": "nara",
+      "mode": "rail",
+      "name": "宇治〜奈良 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8,
+          34.8893
+        ],
+        [
+          135.8187,
+          34.6813
+        ]
+      ]
+    },
+    {
+      "id": "nara--osaka--rail",
+      "from": "nara",
+      "to": "osaka",
+      "mode": "rail",
+      "name": "奈良〜大阪 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.4959,
+          34.7025
+        ]
+      ]
+    },
+    {
+      "id": "osaka--kobe--rail",
+      "from": "osaka",
+      "to": "kobe",
+      "mode": "rail",
+      "name": "大阪〜神戸 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.4959,
+          34.7025
+        ],
+        [
+          135.195,
+          34.6944
+        ]
+      ]
+    },
+    {
+      "id": "osaka--hashimoto--rail",
+      "from": "osaka",
+      "to": "hashimoto",
+      "mode": "rail",
+      "name": "大阪〜橋本 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.4959,
+          34.7025
+        ],
+        [
+          135.6147,
+          34.3189
+        ]
+      ]
+    },
+    {
+      "id": "hashimoto--gokurakubashi--rail",
+      "from": "hashimoto",
+      "to": "gokurakubashi",
+      "mode": "rail",
+      "name": "橋本〜極楽橋 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.6147,
+          34.3189
+        ],
+        [
+          135.5977,
+          34.2197
+        ]
+      ]
+    },
+    {
+      "id": "gokurakubashi--koyasan--ropeway",
+      "from": "gokurakubashi",
+      "to": "koyasan",
+      "mode": "ropeway",
+      "name": "極楽橋〜高野山 ロープウェイ",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.5977,
+          34.2197
+        ],
+        [
+          135.5862,
+          34.2131
+        ]
+      ]
+    },
+    {
+      "id": "koyasan--gokurakubashi--ropeway",
+      "from": "koyasan",
+      "to": "gokurakubashi",
+      "mode": "ropeway",
+      "name": "高野山〜極楽橋 ロープウェイ",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.5862,
+          34.2131
+        ],
+        [
+          135.5977,
+          34.2197
+        ]
+      ]
+    },
+    {
+      "id": "gokurakubashi--hashimoto--rail",
+      "from": "gokurakubashi",
+      "to": "hashimoto",
+      "mode": "rail",
+      "name": "極楽橋〜橋本 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.5977,
+          34.2197
+        ],
+        [
+          135.6147,
+          34.3189
+        ]
+      ]
+    },
+    {
+      "id": "hashimoto--wakayama--rail",
+      "from": "hashimoto",
+      "to": "wakayama",
+      "mode": "rail",
+      "name": "橋本〜和歌山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.6147,
+          34.3189
+        ],
+        [
+          135.1908,
+          34.2324
+        ]
+      ]
+    },
+    {
+      "id": "wakayama--osaka--express",
+      "from": "wakayama",
+      "to": "osaka",
+      "mode": "express",
+      "name": "和歌山〜大阪 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.1908,
+          34.2324
+        ],
+        [
+          135.4959,
+          34.7025
+        ]
+      ]
+    },
+    {
+      "id": "kobe--naruto--bus",
+      "from": "kobe",
+      "to": "naruto",
+      "mode": "bus",
+      "name": "神戸〜鳴門 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.195,
+          34.6944
+        ],
+        [
+          135.02,
+          34.62
+        ],
+        [
+          134.82,
+          34.52
+        ],
+        [
+          134.7,
+          34.29
+        ],
+        [
+          134.6088,
+          34.179
+        ]
+      ]
+    },
+    {
+      "id": "naruto--tokushima--rail",
+      "from": "naruto",
+      "to": "tokushima",
+      "mode": "rail",
+      "name": "鳴門〜徳島 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.6088,
+          34.179
+        ],
+        [
+          134.5509,
+          34.0744
+        ]
+      ]
+    },
+    {
+      "id": "kobe--osaka--rail",
+      "from": "kobe",
+      "to": "osaka",
+      "mode": "rail",
+      "name": "神戸〜大阪 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.195,
+          34.6944
+        ],
+        [
+          135.4959,
+          34.7025
+        ]
+      ]
+    },
+    {
+      "id": "osaka--wakayama--express",
+      "from": "osaka",
+      "to": "wakayama",
+      "mode": "express",
+      "name": "大阪〜和歌山 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.4959,
+          34.7025
+        ],
+        [
+          135.1908,
+          34.2324
+        ]
+      ]
+    },
+    {
+      "id": "wakayama--tokushima--ferry",
+      "from": "wakayama",
+      "to": "tokushima",
+      "mode": "ferry",
+      "name": "和歌山〜徳島 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.1908,
+          34.2324
+        ],
+        [
+          134.5509,
+          34.0744
+        ]
+      ]
+    },
+    {
+      "id": "tokushima--takamatsu--express",
+      "from": "tokushima",
+      "to": "takamatsu",
+      "mode": "express",
+      "name": "徳島〜高松 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.5509,
+          34.0744
+        ],
+        [
+          134.0467,
+          34.3508
+        ]
+      ]
+    },
+    {
+      "id": "tokushima--naruto--rail",
+      "from": "tokushima",
+      "to": "naruto",
+      "mode": "rail",
+      "name": "徳島〜鳴門 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.5509,
+          34.0744
+        ],
+        [
+          134.6088,
+          34.179
+        ]
+      ]
+    },
+    {
+      "id": "naruto--takamatsu--bus",
+      "from": "naruto",
+      "to": "takamatsu",
+      "mode": "bus",
+      "name": "鳴門〜高松 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.6088,
+          34.179
+        ],
+        [
+          134.0467,
+          34.3508
+        ]
+      ]
+    },
+    {
+      "id": "takamatsu--kotohira--express",
+      "from": "takamatsu",
+      "to": "kotohira",
+      "mode": "express",
+      "name": "高松〜琴平 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.0467,
+          34.3508
+        ],
+        [
+          133.8191,
+          34.1913
+        ]
+      ]
+    },
+    {
+      "id": "kotohira--oboke--express",
+      "from": "kotohira",
+      "to": "oboke",
+      "mode": "express",
+      "name": "琴平〜大歩危 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.8191,
+          34.1913
+        ],
+        [
+          133.7653,
+          33.8763
+        ]
+      ]
+    },
+    {
+      "id": "oboke--kochi--express",
+      "from": "oboke",
+      "to": "kochi",
+      "mode": "express",
+      "name": "大歩危〜高知 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.7653,
+          33.8763
+        ],
+        [
+          133.5436,
+          33.5669
+        ]
+      ]
+    },
+    {
+      "id": "takamatsu--marugame--rail",
+      "from": "takamatsu",
+      "to": "marugame",
+      "mode": "rail",
+      "name": "高松〜丸亀 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.0467,
+          34.3508
+        ],
+        [
+          133.7934,
+          34.2918
+        ]
+      ]
+    },
+    {
+      "id": "marugame--kotohira--rail",
+      "from": "marugame",
+      "to": "kotohira",
+      "mode": "rail",
+      "name": "丸亀〜琴平 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.7934,
+          34.2918
+        ],
+        [
+          133.8191,
+          34.1913
+        ]
+      ]
+    },
+    {
+      "id": "kotohira--oboke--rail",
+      "from": "kotohira",
+      "to": "oboke",
+      "mode": "rail",
+      "name": "琴平〜大歩危 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.8191,
+          34.1913
+        ],
+        [
+          133.7653,
+          33.8763
+        ]
+      ]
+    },
+    {
+      "id": "kochi--matsuyama--bus",
+      "from": "kochi",
+      "to": "matsuyama",
+      "mode": "bus",
+      "name": "高知〜松山 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.5436,
+          33.5669
+        ],
+        [
+          132.7517,
+          33.8408
+        ]
+      ]
+    },
+    {
+      "id": "kochi--uwajima--bus",
+      "from": "kochi",
+      "to": "uwajima",
+      "mode": "bus",
+      "name": "高知〜宇和島 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.5436,
+          33.5669
+        ],
+        [
+          132.5688,
+          33.2238
+        ]
+      ]
+    },
+    {
+      "id": "uwajima--matsuyama--express",
+      "from": "uwajima",
+      "to": "matsuyama",
+      "mode": "express",
+      "name": "宇和島〜松山 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.5688,
+          33.2238
+        ],
+        [
+          132.7517,
+          33.8408
+        ]
+      ]
+    },
+    {
+      "id": "matsuyama--imabari--express",
+      "from": "matsuyama",
+      "to": "imabari",
+      "mode": "express",
+      "name": "松山〜今治 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.7517,
+          33.8408
+        ],
+        [
+          132.9941,
+          34.0632
+        ]
+      ]
+    },
+    {
+      "id": "imabari--takamatsu--express",
+      "from": "imabari",
+      "to": "takamatsu",
+      "mode": "express",
+      "name": "今治〜高松 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.9941,
+          34.0632
+        ],
+        [
+          134.0467,
+          34.3508
+        ]
+      ]
+    },
+    {
+      "id": "takamatsu--okayama--rail",
+      "from": "takamatsu",
+      "to": "okayama",
+      "mode": "rail",
+      "name": "高松〜岡山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.0467,
+          34.3508
+        ],
+        [
+          133.85,
+          34.31
+        ],
+        [
+          133.82,
+          34.42
+        ],
+        [
+          133.8,
+          34.58
+        ],
+        [
+          133.9186,
+          34.6664
+        ]
+      ]
+    },
+    {
+      "id": "matsuyama--imabari--rail",
+      "from": "matsuyama",
+      "to": "imabari",
+      "mode": "rail",
+      "name": "松山〜今治 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.7517,
+          33.8408
+        ],
+        [
+          132.9941,
+          34.0632
+        ]
+      ]
+    },
+    {
+      "id": "imabari--onomichi--bus",
+      "from": "imabari",
+      "to": "onomichi",
+      "mode": "bus",
+      "name": "今治〜尾道 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.9941,
+          34.0632
+        ],
+        [
+          133.04,
+          34.14
+        ],
+        [
+          133.1,
+          34.22
+        ],
+        [
+          133.13,
+          34.31
+        ],
+        [
+          133.1934,
+          34.4043
+        ]
+      ]
+    },
+    {
+      "id": "onomichi--fukuyama--rail",
+      "from": "onomichi",
+      "to": "fukuyama",
+      "mode": "rail",
+      "name": "尾道〜福山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.1934,
+          34.4043
+        ],
+        [
+          133.3614,
+          34.4893
+        ]
+      ]
+    },
+    {
+      "id": "fukuyama--kurashiki--rail",
+      "from": "fukuyama",
+      "to": "kurashiki",
+      "mode": "rail",
+      "name": "福山〜倉敷 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.3614,
+          34.4893
+        ],
+        [
+          133.7657,
+          34.6016
+        ]
+      ]
+    },
+    {
+      "id": "kurashiki--okayama--rail",
+      "from": "kurashiki",
+      "to": "okayama",
+      "mode": "rail",
+      "name": "倉敷〜岡山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.7657,
+          34.6016
+        ],
+        [
+          133.9186,
+          34.6664
+        ]
+      ]
+    },
+    {
+      "id": "okayama--hiroshima--shinkansen",
+      "from": "okayama",
+      "to": "hiroshima",
+      "mode": "shinkansen",
+      "name": "岡山〜広島 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.9186,
+          34.6664
+        ],
+        [
+          132.4753,
+          34.3976
+        ]
+      ]
+    },
+    {
+      "id": "okayama--kurashiki--rail",
+      "from": "okayama",
+      "to": "kurashiki",
+      "mode": "rail",
+      "name": "岡山〜倉敷 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.9186,
+          34.6664
+        ],
+        [
+          133.7657,
+          34.6016
+        ]
+      ]
+    },
+    {
+      "id": "kurashiki--fukuyama--rail",
+      "from": "kurashiki",
+      "to": "fukuyama",
+      "mode": "rail",
+      "name": "倉敷〜福山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.7657,
+          34.6016
+        ],
+        [
+          133.3614,
+          34.4893
+        ]
+      ]
+    },
+    {
+      "id": "fukuyama--onomichi--rail",
+      "from": "fukuyama",
+      "to": "onomichi",
+      "mode": "rail",
+      "name": "福山〜尾道 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.3614,
+          34.4893
+        ],
+        [
+          133.1934,
+          34.4043
+        ]
+      ]
+    },
+    {
+      "id": "onomichi--hiroshima--rail",
+      "from": "onomichi",
+      "to": "hiroshima",
+      "mode": "rail",
+      "name": "尾道〜広島 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.1934,
+          34.4043
+        ],
+        [
+          132.4753,
+          34.3976
+        ]
+      ]
+    },
+    {
+      "id": "okayama--yonago--express",
+      "from": "okayama",
+      "to": "yonago",
+      "mode": "express",
+      "name": "岡山〜米子 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.9186,
+          34.6664
+        ],
+        [
+          133.3365,
+          35.423
+        ]
+      ]
+    },
+    {
+      "id": "yonago--tottori--express",
+      "from": "yonago",
+      "to": "tottori",
+      "mode": "express",
+      "name": "米子〜鳥取 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.3365,
+          35.423
+        ],
+        [
+          134.2257,
+          35.4943
+        ]
+      ]
+    },
+    {
+      "id": "tottori--yonago--express",
+      "from": "tottori",
+      "to": "yonago",
+      "mode": "express",
+      "name": "鳥取〜米子 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.2257,
+          35.4943
+        ],
+        [
+          133.3365,
+          35.423
+        ]
+      ]
+    },
+    {
+      "id": "yonago--matsue--rail",
+      "from": "yonago",
+      "to": "matsue",
+      "mode": "rail",
+      "name": "米子〜松江 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.3365,
+          35.423
+        ],
+        [
+          133.0639,
+          35.4639
+        ]
+      ]
+    },
+    {
+      "id": "matsue--izumo--rail",
+      "from": "matsue",
+      "to": "izumo",
+      "mode": "rail",
+      "name": "松江〜出雲市 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          133.0639,
+          35.4639
+        ],
+        [
+          132.7567,
+          35.3605
+        ]
+      ]
+    },
+    {
+      "id": "izumo--oda--rail",
+      "from": "izumo",
+      "to": "oda",
+      "mode": "rail",
+      "name": "出雲市〜大田市 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.7567,
+          35.3605
+        ],
+        [
+          132.4876,
+          35.2007
+        ]
+      ]
+    },
+    {
+      "id": "oda--iwamiginzan--bus",
+      "from": "oda",
+      "to": "iwamiginzan",
+      "mode": "bus",
+      "name": "大田市〜石見銀山・大森 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4876,
+          35.2007
+        ],
+        [
+          132.4448,
+          35.1131
+        ]
+      ]
+    },
+    {
+      "id": "iwamiginzan--oda--bus",
+      "from": "iwamiginzan",
+      "to": "oda",
+      "mode": "bus",
+      "name": "石見銀山・大森〜大田市 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4448,
+          35.1131
+        ],
+        [
+          132.4876,
+          35.2007
+        ]
+      ]
+    },
+    {
+      "id": "oda--hiroshima--bus",
+      "from": "oda",
+      "to": "hiroshima",
+      "mode": "bus",
+      "name": "大田市〜広島 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4876,
+          35.2007
+        ],
+        [
+          132.4753,
+          34.3976
+        ]
+      ]
+    },
+    {
+      "id": "hiroshima--shinyamaguchi--shinkansen",
+      "from": "hiroshima",
+      "to": "shinyamaguchi",
+      "mode": "shinkansen",
+      "name": "広島〜新山口 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4753,
+          34.3976
+        ],
+        [
+          131.3975,
+          34.0932
+        ]
+      ]
+    },
+    {
+      "id": "shinyamaguchi--yamaguchi--rail",
+      "from": "shinyamaguchi",
+      "to": "yamaguchi",
+      "mode": "rail",
+      "name": "新山口〜山口 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.3975,
+          34.0932
+        ],
+        [
+          131.4805,
+          34.1726
+        ]
+      ]
+    },
+    {
+      "id": "hiroshima--iwakuni--rail",
+      "from": "hiroshima",
+      "to": "iwakuni",
+      "mode": "rail",
+      "name": "広島〜岩国 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.4753,
+          34.3976
+        ],
+        [
+          132.2258,
+          34.1718
+        ]
+      ]
+    },
+    {
+      "id": "iwakuni--shinyamaguchi--rail",
+      "from": "iwakuni",
+      "to": "shinyamaguchi",
+      "mode": "rail",
+      "name": "岩国〜新山口 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          132.2258,
+          34.1718
+        ],
+        [
+          131.3975,
+          34.0932
+        ]
+      ]
+    },
+    {
+      "id": "yamaguchi--shinyamaguchi--rail",
+      "from": "yamaguchi",
+      "to": "shinyamaguchi",
+      "mode": "rail",
+      "name": "山口〜新山口 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.4805,
+          34.1726
+        ],
+        [
+          131.3975,
+          34.0932
+        ]
+      ]
+    },
+    {
+      "id": "shinyamaguchi--kitakyushu--shinkansen",
+      "from": "shinyamaguchi",
+      "to": "kitakyushu",
+      "mode": "shinkansen",
+      "name": "新山口〜北九州 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.3975,
+          34.0932
+        ],
+        [
+          130.8827,
+          33.8868
+        ]
+      ]
+    },
+    {
+      "id": "kitakyushu--fukuoka--shinkansen",
+      "from": "kitakyushu",
+      "to": "fukuoka",
+      "mode": "shinkansen",
+      "name": "北九州〜福岡 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.8827,
+          33.8868
+        ],
+        [
+          130.4206,
+          33.5902
+        ]
+      ]
+    },
+    {
+      "id": "shinyamaguchi--shimonoseki--rail",
+      "from": "shinyamaguchi",
+      "to": "shimonoseki",
+      "mode": "rail",
+      "name": "新山口〜下関 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.3975,
+          34.0932
+        ],
+        [
+          130.9211,
+          33.9507
+        ]
+      ]
+    },
+    {
+      "id": "shimonoseki--kitakyushu--rail",
+      "from": "shimonoseki",
+      "to": "kitakyushu",
+      "mode": "rail",
+      "name": "下関〜北九州 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.9211,
+          33.9507
+        ],
+        [
+          130.96,
+          33.95
+        ],
+        [
+          130.8827,
+          33.8868
+        ]
+      ]
+    },
+    {
+      "id": "kitakyushu--fukuoka--rail",
+      "from": "kitakyushu",
+      "to": "fukuoka",
+      "mode": "rail",
+      "name": "北九州〜福岡 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.8827,
+          33.8868
+        ],
+        [
+          130.4206,
+          33.5902
+        ]
+      ]
+    },
+    {
+      "id": "fukuoka--saga--express",
+      "from": "fukuoka",
+      "to": "saga",
+      "mode": "express",
+      "name": "福岡〜佐賀 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.4206,
+          33.5902
+        ],
+        [
+          130.2979,
+          33.2641
+        ]
+      ]
+    },
+    {
+      "id": "fukuoka--karatsu--rail",
+      "from": "fukuoka",
+      "to": "karatsu",
+      "mode": "rail",
+      "name": "福岡〜唐津 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.4206,
+          33.5902
+        ],
+        [
+          129.969,
+          33.445
+        ]
+      ]
+    },
+    {
+      "id": "karatsu--saga--bus",
+      "from": "karatsu",
+      "to": "saga",
+      "mode": "bus",
+      "name": "唐津〜佐賀 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.969,
+          33.445
+        ],
+        [
+          130.2979,
+          33.2641
+        ]
+      ]
+    },
+    {
+      "id": "saga--takeoonsen--express",
+      "from": "saga",
+      "to": "takeoonsen",
+      "mode": "express",
+      "name": "佐賀〜武雄温泉 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.2979,
+          33.2641
+        ],
+        [
+          130.023,
+          33.1963
+        ]
+      ]
+    },
+    {
+      "id": "takeoonsen--isahaya--shinkansen",
+      "from": "takeoonsen",
+      "to": "isahaya",
+      "mode": "shinkansen",
+      "name": "武雄温泉〜諫早 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.023,
+          33.1963
+        ],
+        [
+          130.041,
+          32.852
+        ]
+      ]
+    },
+    {
+      "id": "isahaya--nagasaki--shinkansen",
+      "from": "isahaya",
+      "to": "nagasaki",
+      "mode": "shinkansen",
+      "name": "諫早〜長崎 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.041,
+          32.852
+        ],
+        [
+          129.8708,
+          32.7532
+        ]
+      ]
+    },
+    {
+      "id": "saga--arita--express",
+      "from": "saga",
+      "to": "arita",
+      "mode": "express",
+      "name": "佐賀〜有田 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.2979,
+          33.2641
+        ],
+        [
+          129.8823,
+          33.1834
+        ]
+      ]
+    },
+    {
+      "id": "arita--sasebo--rail",
+      "from": "arita",
+      "to": "sasebo",
+      "mode": "rail",
+      "name": "有田〜佐世保 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.8823,
+          33.1834
+        ],
+        [
+          129.7258,
+          33.1638
+        ]
+      ]
+    },
+    {
+      "id": "sasebo--isahaya--rail",
+      "from": "sasebo",
+      "to": "isahaya",
+      "mode": "rail",
+      "name": "佐世保〜諫早 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.7258,
+          33.1638
+        ],
+        [
+          130.041,
+          32.852
+        ]
+      ]
+    },
+    {
+      "id": "isahaya--nagasaki--rail",
+      "from": "isahaya",
+      "to": "nagasaki",
+      "mode": "rail",
+      "name": "諫早〜長崎 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.041,
+          32.852
+        ],
+        [
+          129.8708,
+          32.7532
+        ]
+      ]
+    },
+    {
+      "id": "nagasaki--isahaya--rail",
+      "from": "nagasaki",
+      "to": "isahaya",
+      "mode": "rail",
+      "name": "長崎〜諫早 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.8708,
+          32.7532
+        ],
+        [
+          130.041,
+          32.852
+        ]
+      ]
+    },
+    {
+      "id": "isahaya--shimabara--rail",
+      "from": "isahaya",
+      "to": "shimabara",
+      "mode": "rail",
+      "name": "諫早〜島原港 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.041,
+          32.852
+        ],
+        [
+          130.3767,
+          32.7663
+        ]
+      ]
+    },
+    {
+      "id": "shimabara--kumamotoport--ferry",
+      "from": "shimabara",
+      "to": "kumamotoport",
+      "mode": "ferry",
+      "name": "島原港〜熊本港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.3767,
+          32.7663
+        ],
+        [
+          130.587,
+          32.764
+        ]
+      ]
+    },
+    {
+      "id": "kumamotoport--kumamoto--bus",
+      "from": "kumamotoport",
+      "to": "kumamoto",
+      "mode": "bus",
+      "name": "熊本港〜熊本 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.587,
+          32.764
+        ],
+        [
+          130.6886,
+          32.7897
+        ]
+      ]
+    },
+    {
+      "id": "nagasaki--isahaya--shinkansen",
+      "from": "nagasaki",
+      "to": "isahaya",
+      "mode": "shinkansen",
+      "name": "長崎〜諫早 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.8708,
+          32.7532
+        ],
+        [
+          130.041,
+          32.852
+        ]
+      ]
+    },
+    {
+      "id": "isahaya--takeoonsen--shinkansen",
+      "from": "isahaya",
+      "to": "takeoonsen",
+      "mode": "shinkansen",
+      "name": "諫早〜武雄温泉 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.041,
+          32.852
+        ],
+        [
+          130.023,
+          33.1963
+        ]
+      ]
+    },
+    {
+      "id": "takeoonsen--saga--express",
+      "from": "takeoonsen",
+      "to": "saga",
+      "mode": "express",
+      "name": "武雄温泉〜佐賀 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.023,
+          33.1963
+        ],
+        [
+          130.2979,
+          33.2641
+        ]
+      ]
+    },
+    {
+      "id": "saga--fukuoka--express",
+      "from": "saga",
+      "to": "fukuoka",
+      "mode": "express",
+      "name": "佐賀〜福岡 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.2979,
+          33.2641
+        ],
+        [
+          130.4206,
+          33.5902
+        ]
+      ]
+    },
+    {
+      "id": "fukuoka--kumamoto--shinkansen",
+      "from": "fukuoka",
+      "to": "kumamoto",
+      "mode": "shinkansen",
+      "name": "福岡〜熊本 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.4206,
+          33.5902
+        ],
+        [
+          130.6886,
+          32.7897
+        ]
+      ]
+    },
+    {
+      "id": "kumamoto--aso--express",
+      "from": "kumamoto",
+      "to": "aso",
+      "mode": "express",
+      "name": "熊本〜阿蘇 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.6886,
+          32.7897
+        ],
+        [
+          131.08,
+          32.9374
+        ]
+      ]
+    },
+    {
+      "id": "aso--oita--express",
+      "from": "aso",
+      "to": "oita",
+      "mode": "express",
+      "name": "阿蘇〜大分 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.08,
+          32.9374
+        ],
+        [
+          131.6061,
+          33.232
+        ]
+      ]
+    },
+    {
+      "id": "kumamoto--aso--rail",
+      "from": "kumamoto",
+      "to": "aso",
+      "mode": "rail",
+      "name": "熊本〜阿蘇 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.6886,
+          32.7897
+        ],
+        [
+          131.08,
+          32.9374
+        ]
+      ]
+    },
+    {
+      "id": "aso--yufuin--bus",
+      "from": "aso",
+      "to": "yufuin",
+      "mode": "bus",
+      "name": "阿蘇〜由布院 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.08,
+          32.9374
+        ],
+        [
+          131.3555,
+          33.2624
+        ]
+      ]
+    },
+    {
+      "id": "yufuin--beppu--bus",
+      "from": "yufuin",
+      "to": "beppu",
+      "mode": "bus",
+      "name": "由布院〜別府 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.3555,
+          33.2624
+        ],
+        [
+          131.5012,
+          33.2796
+        ]
+      ]
+    },
+    {
+      "id": "beppu--oita--rail",
+      "from": "beppu",
+      "to": "oita",
+      "mode": "rail",
+      "name": "別府〜大分 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.5012,
+          33.2796
+        ],
+        [
+          131.6061,
+          33.232
+        ]
+      ]
+    },
+    {
+      "id": "oita--nobeoka--express",
+      "from": "oita",
+      "to": "nobeoka",
+      "mode": "express",
+      "name": "大分〜延岡 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.6061,
+          33.232
+        ],
+        [
+          131.6726,
+          32.5896
+        ]
+      ]
+    },
+    {
+      "id": "nobeoka--miyazaki--express",
+      "from": "nobeoka",
+      "to": "miyazaki",
+      "mode": "express",
+      "name": "延岡〜宮崎 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.6726,
+          32.5896
+        ],
+        [
+          131.4318,
+          31.9151
+        ]
+      ]
+    },
+    {
+      "id": "nobeoka--takachiho--bus",
+      "from": "nobeoka",
+      "to": "takachiho",
+      "mode": "bus",
+      "name": "延岡〜高千穂 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.6726,
+          32.5896
+        ],
+        [
+          131.3078,
+          32.7116
+        ]
+      ]
+    },
+    {
+      "id": "takachiho--nobeoka--bus",
+      "from": "takachiho",
+      "to": "nobeoka",
+      "mode": "bus",
+      "name": "高千穂〜延岡 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.3078,
+          32.7116
+        ],
+        [
+          131.6726,
+          32.5896
+        ]
+      ]
+    },
+    {
+      "id": "miyazaki--kirishima--express",
+      "from": "miyazaki",
+      "to": "kirishima",
+      "mode": "express",
+      "name": "宮崎〜霧島神宮駅 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.4318,
+          31.9151
+        ],
+        [
+          130.8358,
+          31.8181
+        ]
+      ]
+    },
+    {
+      "id": "kirishima--kagoshima--express",
+      "from": "kirishima",
+      "to": "kagoshima",
+      "mode": "express",
+      "name": "霧島神宮駅〜鹿児島 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.8358,
+          31.8181
+        ],
+        [
+          130.5413,
+          31.583
+        ]
+      ]
+    },
+    {
+      "id": "miyazaki--hitoyoshi--bus",
+      "from": "miyazaki",
+      "to": "hitoyoshi",
+      "mode": "bus",
+      "name": "宮崎〜人吉 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          131.4318,
+          31.9151
+        ],
+        [
+          130.753,
+          32.216
+        ]
+      ]
+    },
+    {
+      "id": "hitoyoshi--kagoshima--bus",
+      "from": "hitoyoshi",
+      "to": "kagoshima",
+      "mode": "bus",
+      "name": "人吉〜鹿児島 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.753,
+          32.216
+        ],
+        [
+          130.5413,
+          31.583
+        ]
+      ]
+    },
+    {
+      "id": "kagoshima--kagoshimaairport--bus",
+      "from": "kagoshima",
+      "to": "kagoshimaairport",
+      "mode": "bus",
+      "name": "鹿児島〜鹿児島空港 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5413,
+          31.583
+        ],
+        [
+          130.7194,
+          31.8034
+        ]
+      ]
+    },
+    {
+      "id": "kagoshimaairport--nahaairport--air",
+      "from": "kagoshimaairport",
+      "to": "nahaairport",
+      "mode": "air",
+      "name": "鹿児島空港〜那覇空港 航空",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.7194,
+          31.8034
+        ],
+        [
+          127.6465,
+          26.2063
+        ]
+      ]
+    },
+    {
+      "id": "nahaairport--naha--rail",
+      "from": "nahaairport",
+      "to": "naha",
+      "mode": "rail",
+      "name": "那覇空港〜那覇 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6465,
+          26.2063
+        ],
+        [
+          127.6792,
+          26.2125
+        ]
+      ]
+    },
+    {
+      "id": "kagoshima--kagoshimaport--bus",
+      "from": "kagoshima",
+      "to": "kagoshimaport",
+      "mode": "bus",
+      "name": "鹿児島〜鹿児島本港 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5413,
+          31.583
+        ],
+        [
+          130.566,
+          31.5928
+        ]
+      ]
+    },
+    {
+      "id": "kagoshimaport--amami--ferry",
+      "from": "kagoshimaport",
+      "to": "amami",
+      "mode": "ferry",
+      "name": "鹿児島本港〜奄美大島・名瀬港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.566,
+          31.5928
+        ],
+        [
+          129.4938,
+          28.3831
+        ]
+      ]
+    },
+    {
+      "id": "amami--nahaport--ferry",
+      "from": "amami",
+      "to": "nahaport",
+      "mode": "ferry",
+      "name": "奄美大島・名瀬港〜那覇港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          129.4938,
+          28.3831
+        ],
+        [
+          127.666,
+          26.2136
+        ]
+      ]
+    },
+    {
+      "id": "nahaport--naha--bus",
+      "from": "nahaport",
+      "to": "naha",
+      "mode": "bus",
+      "name": "那覇港〜那覇 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.666,
+          26.2136
+        ],
+        [
+          127.6792,
+          26.2125
+        ]
+      ]
+    },
+    {
+      "id": "naha--nahaairport--rail",
+      "from": "naha",
+      "to": "nahaairport",
+      "mode": "rail",
+      "name": "那覇〜那覇空港 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6792,
+          26.2125
+        ],
+        [
+          127.6465,
+          26.2063
+        ]
+      ]
+    },
+    {
+      "id": "nahaairport--chubuairport--air",
+      "from": "nahaairport",
+      "to": "chubuairport",
+      "mode": "air",
+      "name": "那覇空港〜中部国際空港 航空",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6465,
+          26.2063
+        ],
+        [
+          136.8052,
+          34.8584
+        ]
+      ]
+    },
+    {
+      "id": "chubuairport--nagoya--rail",
+      "from": "chubuairport",
+      "to": "nagoya",
+      "mode": "rail",
+      "name": "中部国際空港〜名古屋 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8052,
+          34.8584
+        ],
+        [
+          136.8815,
+          35.1709
+        ]
+      ]
+    },
+    {
+      "id": "nagoya--maibara--shinkansen",
+      "from": "nagoya",
+      "to": "maibara",
+      "mode": "shinkansen",
+      "name": "名古屋〜米原 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.8815,
+          35.1709
+        ],
+        [
+          136.2908,
+          35.3147
+        ]
+      ]
+    },
+    {
+      "id": "tsuruga--fukui--shinkansen",
+      "from": "tsuruga",
+      "to": "fukui",
+      "mode": "shinkansen",
+      "name": "敦賀〜福井 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.077,
+          35.6451
+        ],
+        [
+          136.2236,
+          36.0619
+        ]
+      ]
+    },
+    {
+      "id": "fukui--kanazawa--shinkansen",
+      "from": "fukui",
+      "to": "kanazawa",
+      "mode": "shinkansen",
+      "name": "福井〜金沢 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2236,
+          36.0619
+        ],
+        [
+          136.6479,
+          36.5781
+        ]
+      ]
+    },
+    {
+      "id": "gifu--takayama--express",
+      "from": "gifu",
+      "to": "takayama",
+      "mode": "express",
+      "name": "岐阜〜高山 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.7568,
+          35.4102
+        ],
+        [
+          137.2516,
+          36.1406
+        ]
+      ]
+    },
+    {
+      "id": "takayama--shirakawago--bus",
+      "from": "takayama",
+      "to": "shirakawago",
+      "mode": "bus",
+      "name": "高山〜白川郷 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.2516,
+          36.1406
+        ],
+        [
+          136.9065,
+          36.2579
+        ]
+      ]
+    },
+    {
+      "id": "shirakawago--kanazawa--bus",
+      "from": "shirakawago",
+      "to": "kanazawa",
+      "mode": "bus",
+      "name": "白川郷〜金沢 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.9065,
+          36.2579
+        ],
+        [
+          136.6479,
+          36.5781
+        ]
+      ]
+    },
+    {
+      "id": "kanazawa--toyama--shinkansen",
+      "from": "kanazawa",
+      "to": "toyama",
+      "mode": "shinkansen",
+      "name": "金沢〜富山 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.6479,
+          36.5781
+        ],
+        [
+          137.2137,
+          36.7013
+        ]
+      ]
+    },
+    {
+      "id": "kanazawa--shirakawago--bus",
+      "from": "kanazawa",
+      "to": "shirakawago",
+      "mode": "bus",
+      "name": "金沢〜白川郷 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.6479,
+          36.5781
+        ],
+        [
+          136.9065,
+          36.2579
+        ]
+      ]
+    },
+    {
+      "id": "shirakawago--gokayama--bus",
+      "from": "shirakawago",
+      "to": "gokayama",
+      "mode": "bus",
+      "name": "白川郷〜五箇山 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.9065,
+          36.2579
+        ],
+        [
+          136.9353,
+          36.4297
+        ]
+      ]
+    },
+    {
+      "id": "gokayama--toyama--bus",
+      "from": "gokayama",
+      "to": "toyama",
+      "mode": "bus",
+      "name": "五箇山〜富山 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.9353,
+          36.4297
+        ],
+        [
+          137.2137,
+          36.7013
+        ]
+      ]
+    },
+    {
+      "id": "toyama--itoigawa--shinkansen",
+      "from": "toyama",
+      "to": "itoigawa",
+      "mode": "shinkansen",
+      "name": "富山〜糸魚川 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.2137,
+          36.7013
+        ],
+        [
+          137.8629,
+          37.0435
+        ]
+      ]
+    },
+    {
+      "id": "itoigawa--joetsu--shinkansen",
+      "from": "itoigawa",
+      "to": "joetsu",
+      "mode": "shinkansen",
+      "name": "糸魚川〜上越妙高 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.8629,
+          37.0435
+        ],
+        [
+          138.2485,
+          37.0815
+        ]
+      ]
+    },
+    {
+      "id": "joetsu--nagano--shinkansen",
+      "from": "joetsu",
+      "to": "nagano",
+      "mode": "shinkansen",
+      "name": "上越妙高〜長野 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.2485,
+          37.0815
+        ],
+        [
+          138.1885,
+          36.6431
+        ]
+      ]
+    },
+    {
+      "id": "toyama--takayama--express",
+      "from": "toyama",
+      "to": "takayama",
+      "mode": "express",
+      "name": "富山〜高山 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.2137,
+          36.7013
+        ],
+        [
+          137.2516,
+          36.1406
+        ]
+      ]
+    },
+    {
+      "id": "takayama--matsumoto--bus",
+      "from": "takayama",
+      "to": "matsumoto",
+      "mode": "bus",
+      "name": "高山〜松本 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.2516,
+          36.1406
+        ],
+        [
+          137.964,
+          36.2303
+        ]
+      ]
+    },
+    {
+      "id": "matsumoto--nagano--express",
+      "from": "matsumoto",
+      "to": "nagano",
+      "mode": "express",
+      "name": "松本〜長野 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.964,
+          36.2303
+        ],
+        [
+          138.1885,
+          36.6431
+        ]
+      ]
+    },
+    {
+      "id": "nagano--joetsu--shinkansen",
+      "from": "nagano",
+      "to": "joetsu",
+      "mode": "shinkansen",
+      "name": "長野〜上越妙高 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.1885,
+          36.6431
+        ],
+        [
+          138.2485,
+          37.0815
+        ]
+      ]
+    },
+    {
+      "id": "joetsu--nagaoka--express",
+      "from": "joetsu",
+      "to": "nagaoka",
+      "mode": "express",
+      "name": "上越妙高〜長岡 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.2485,
+          37.0815
+        ],
+        [
+          138.8538,
+          37.4476
+        ]
+      ]
+    },
+    {
+      "id": "nagaoka--niigata--shinkansen",
+      "from": "nagaoka",
+      "to": "niigata",
+      "mode": "shinkansen",
+      "name": "長岡〜新潟 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.8538,
+          37.4476
+        ],
+        [
+          139.0618,
+          37.9122
+        ]
+      ]
+    },
+    {
+      "id": "joetsu--itoigawa--shinkansen",
+      "from": "joetsu",
+      "to": "itoigawa",
+      "mode": "shinkansen",
+      "name": "上越妙高〜糸魚川 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.2485,
+          37.0815
+        ],
+        [
+          137.8629,
+          37.0435
+        ]
+      ]
+    },
+    {
+      "id": "itoigawa--niigata--express",
+      "from": "itoigawa",
+      "to": "niigata",
+      "mode": "express",
+      "name": "糸魚川〜新潟 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          137.8629,
+          37.0435
+        ],
+        [
+          139.0618,
+          37.9122
+        ]
+      ]
+    },
+    {
+      "id": "niigata--yonezawa--bus",
+      "from": "niigata",
+      "to": "yonezawa",
+      "mode": "bus",
+      "name": "新潟〜米沢 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0618,
+          37.9122
+        ],
+        [
+          140.1276,
+          37.9101
+        ]
+      ]
+    },
+    {
+      "id": "yonezawa--yamagata--rail",
+      "from": "yonezawa",
+      "to": "yamagata",
+      "mode": "rail",
+      "name": "米沢〜山形 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.1276,
+          37.9101
+        ],
+        [
+          140.3275,
+          38.2483
+        ]
+      ]
+    },
+    {
+      "id": "niigata--tsuruoka--express",
+      "from": "niigata",
+      "to": "tsuruoka",
+      "mode": "express",
+      "name": "新潟〜鶴岡 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0618,
+          37.9122
+        ],
+        [
+          139.8364,
+          38.7402
+        ]
+      ]
+    },
+    {
+      "id": "tsuruoka--sakata--rail",
+      "from": "tsuruoka",
+      "to": "sakata",
+      "mode": "rail",
+      "name": "鶴岡〜酒田 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8364,
+          38.7402
+        ],
+        [
+          139.8451,
+          38.9225
+        ]
+      ]
+    },
+    {
+      "id": "sakata--yamagata--bus",
+      "from": "sakata",
+      "to": "yamagata",
+      "mode": "bus",
+      "name": "酒田〜山形 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8451,
+          38.9225
+        ],
+        [
+          140.3275,
+          38.2483
+        ]
+      ]
+    },
+    {
+      "id": "yamagata--sendai--rail",
+      "from": "yamagata",
+      "to": "sendai",
+      "mode": "rail",
+      "name": "山形〜仙台 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3275,
+          38.2483
+        ],
+        [
+          140.8824,
+          38.2601
+        ]
+      ]
+    },
+    {
+      "id": "yamagata--sakata--bus",
+      "from": "yamagata",
+      "to": "sakata",
+      "mode": "bus",
+      "name": "山形〜酒田 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3275,
+          38.2483
+        ],
+        [
+          139.8451,
+          38.9225
+        ]
+      ]
+    },
+    {
+      "id": "sakata--sendai--bus",
+      "from": "sakata",
+      "to": "sendai",
+      "mode": "bus",
+      "name": "酒田〜仙台 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8451,
+          38.9225
+        ],
+        [
+          140.8824,
+          38.2601
+        ]
+      ]
+    },
+    {
+      "id": "sendai--morioka--shinkansen",
+      "from": "sendai",
+      "to": "morioka",
+      "mode": "shinkansen",
+      "name": "仙台〜盛岡 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.8824,
+          38.2601
+        ],
+        [
+          141.1366,
+          39.7017
+        ]
+      ]
+    },
+    {
+      "id": "sendai--hiraizumi--rail",
+      "from": "sendai",
+      "to": "hiraizumi",
+      "mode": "rail",
+      "name": "仙台〜平泉 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.8824,
+          38.2601
+        ],
+        [
+          141.1141,
+          38.9885
+        ]
+      ]
+    },
+    {
+      "id": "hiraizumi--kitakami--rail",
+      "from": "hiraizumi",
+      "to": "kitakami",
+      "mode": "rail",
+      "name": "平泉〜北上 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1141,
+          38.9885
+        ],
+        [
+          141.1222,
+          39.2817
+        ]
+      ]
+    },
+    {
+      "id": "kitakami--morioka--rail",
+      "from": "kitakami",
+      "to": "morioka",
+      "mode": "rail",
+      "name": "北上〜盛岡 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1222,
+          39.2817
+        ],
+        [
+          141.1366,
+          39.7017
+        ]
+      ]
+    },
+    {
+      "id": "morioka--shin-aomori--shinkansen",
+      "from": "morioka",
+      "to": "shin-aomori",
+      "mode": "shinkansen",
+      "name": "盛岡〜新青森 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1366,
+          39.7017
+        ],
+        [
+          140.6934,
+          40.827
+        ]
+      ]
+    },
+    {
+      "id": "shin-aomori--aomori--rail",
+      "from": "shin-aomori",
+      "to": "aomori",
+      "mode": "rail",
+      "name": "新青森〜青森 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6934,
+          40.827
+        ],
+        [
+          140.7347,
+          40.8287
+        ]
+      ]
+    },
+    {
+      "id": "morioka--akita--shinkansen",
+      "from": "morioka",
+      "to": "akita",
+      "mode": "shinkansen",
+      "name": "盛岡〜秋田 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1366,
+          39.7017
+        ],
+        [
+          140.1297,
+          39.7176
+        ]
+      ]
+    },
+    {
+      "id": "akita--hirosaki--express",
+      "from": "akita",
+      "to": "hirosaki",
+      "mode": "express",
+      "name": "秋田〜弘前 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.1297,
+          39.7176
+        ],
+        [
+          140.4855,
+          40.5992
+        ]
+      ]
+    },
+    {
+      "id": "hirosaki--aomori--rail",
+      "from": "hirosaki",
+      "to": "aomori",
+      "mode": "rail",
+      "name": "弘前〜青森 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4855,
+          40.5992
+        ],
+        [
+          140.7347,
+          40.8287
+        ]
+      ]
+    },
+    {
+      "id": "aomori--shin-aomori--rail",
+      "from": "aomori",
+      "to": "shin-aomori",
+      "mode": "rail",
+      "name": "青森〜新青森 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.7347,
+          40.8287
+        ],
+        [
+          140.6934,
+          40.827
+        ]
+      ]
+    },
+    {
+      "id": "shin-aomori--okutsugaru--shinkansen",
+      "from": "shin-aomori",
+      "to": "okutsugaru",
+      "mode": "shinkansen",
+      "name": "新青森〜奥津軽いまべつ 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6934,
+          40.827
+        ],
+        [
+          140.5154,
+          41.1456
+        ]
+      ]
+    },
+    {
+      "id": "okutsugaru--kikonai--shinkansen",
+      "from": "okutsugaru",
+      "to": "kikonai",
+      "mode": "shinkansen",
+      "name": "奥津軽いまべつ〜木古内 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.5154,
+          41.1456
+        ],
+        [
+          140.35,
+          41.26
+        ],
+        [
+          140.35,
+          41.45
+        ],
+        [
+          140.4346,
+          41.6778
+        ]
+      ]
+    },
+    {
+      "id": "kikonai--shinhakodate--shinkansen",
+      "from": "kikonai",
+      "to": "shinhakodate",
+      "mode": "shinkansen",
+      "name": "木古内〜新函館北斗 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4346,
+          41.6778
+        ],
+        [
+          140.6484,
+          41.9047
+        ]
+      ]
+    },
+    {
+      "id": "shinhakodate--hakodate--rail",
+      "from": "shinhakodate",
+      "to": "hakodate",
+      "mode": "rail",
+      "name": "新函館北斗〜函館 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6484,
+          41.9047
+        ],
+        [
+          140.7264,
+          41.7737
+        ]
+      ]
+    },
+    {
+      "id": "aomori--hakodate--ferry",
+      "from": "aomori",
+      "to": "hakodate",
+      "mode": "ferry",
+      "name": "青森〜函館 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.7347,
+          40.8287
+        ],
+        [
+          140.7264,
+          41.7737
+        ]
+      ]
+    },
+    {
+      "id": "hakodate--oshambambe--express",
+      "from": "hakodate",
+      "to": "oshambambe",
+      "mode": "express",
+      "name": "函館〜長万部 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.7264,
+          41.7737
+        ],
+        [
+          140.3743,
+          42.5135
+        ]
+      ]
+    },
+    {
+      "id": "oshambambe--higashimuroran--express",
+      "from": "oshambambe",
+      "to": "higashimuroran",
+      "mode": "express",
+      "name": "長万部〜東室蘭 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3743,
+          42.5135
+        ],
+        [
+          141.0257,
+          42.3498
+        ]
+      ]
+    },
+    {
+      "id": "higashimuroran--tomakomai--express",
+      "from": "higashimuroran",
+      "to": "tomakomai",
+      "mode": "express",
+      "name": "東室蘭〜苫小牧 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.0257,
+          42.3498
+        ],
+        [
+          141.5967,
+          42.6395
+        ]
+      ]
+    },
+    {
+      "id": "tomakomai--sapporo--express",
+      "from": "tomakomai",
+      "to": "sapporo",
+      "mode": "express",
+      "name": "苫小牧〜札幌 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.5967,
+          42.6395
+        ],
+        [
+          141.3508,
+          43.0687
+        ]
+      ]
+    },
+    {
+      "id": "oshambambe--otaru--bus",
+      "from": "oshambambe",
+      "to": "otaru",
+      "mode": "bus",
+      "name": "長万部〜小樽 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3743,
+          42.5135
+        ],
+        [
+          140.9937,
+          43.1972
+        ]
+      ]
+    },
+    {
+      "id": "otaru--sapporo--rail",
+      "from": "otaru",
+      "to": "sapporo",
+      "mode": "rail",
+      "name": "小樽〜札幌 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.9937,
+          43.1972
+        ],
+        [
+          141.3508,
+          43.0687
+        ]
+      ]
+    },
+    {
+      "id": "sapporo--asahikawa--express",
+      "from": "sapporo",
+      "to": "asahikawa",
+      "mode": "express",
+      "name": "札幌〜旭川 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.3508,
+          43.0687
+        ],
+        [
+          142.358,
+          43.7634
+        ]
+      ]
+    },
+    {
+      "id": "sapporo--furano--bus",
+      "from": "sapporo",
+      "to": "furano",
+      "mode": "bus",
+      "name": "札幌〜富良野 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.3508,
+          43.0687
+        ],
+        [
+          142.3914,
+          43.347
+        ]
+      ]
+    },
+    {
+      "id": "furano--biei--rail",
+      "from": "furano",
+      "to": "biei",
+      "mode": "rail",
+      "name": "富良野〜美瑛 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          142.3914,
+          43.347
+        ],
+        [
+          142.4616,
+          43.5912
+        ]
+      ]
+    },
+    {
+      "id": "biei--asahikawa--rail",
+      "from": "biei",
+      "to": "asahikawa",
+      "mode": "rail",
+      "name": "美瑛〜旭川 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          142.4616,
+          43.5912
+        ],
+        [
+          142.358,
+          43.7634
+        ]
+      ]
+    },
+    {
+      "id": "asahikawa--sapporo--express",
+      "from": "asahikawa",
+      "to": "sapporo",
+      "mode": "express",
+      "name": "旭川〜札幌 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          142.358,
+          43.7634
+        ],
+        [
+          141.3508,
+          43.0687
+        ]
+      ]
+    },
+    {
+      "id": "sapporo--newchitose--rail",
+      "from": "sapporo",
+      "to": "newchitose",
+      "mode": "rail",
+      "name": "札幌〜新千歳空港 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.3508,
+          43.0687
+        ],
+        [
+          141.6809,
+          42.787
+        ]
+      ]
+    },
+    {
+      "id": "newchitose--sendaiairport--air",
+      "from": "newchitose",
+      "to": "sendaiairport",
+      "mode": "air",
+      "name": "新千歳空港〜仙台空港 航空",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.6809,
+          42.787
+        ],
+        [
+          140.9291,
+          38.1383
+        ]
+      ]
+    },
+    {
+      "id": "sendaiairport--sendai--rail",
+      "from": "sendaiairport",
+      "to": "sendai",
+      "mode": "rail",
+      "name": "仙台空港〜仙台 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.9291,
+          38.1383
+        ],
+        [
+          140.8824,
+          38.2601
+        ]
+      ]
+    },
+    {
+      "id": "sendai--fukushima--shinkansen",
+      "from": "sendai",
+      "to": "fukushima",
+      "mode": "shinkansen",
+      "name": "仙台〜福島 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.8824,
+          38.2601
+        ],
+        [
+          140.4598,
+          37.7541
+        ]
+      ]
+    },
+    {
+      "id": "sapporo--tomakomai--express",
+      "from": "sapporo",
+      "to": "tomakomai",
+      "mode": "express",
+      "name": "札幌〜苫小牧 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.3508,
+          43.0687
+        ],
+        [
+          141.5967,
+          42.6395
+        ]
+      ]
+    },
+    {
+      "id": "tomakomai--higashimuroran--express",
+      "from": "tomakomai",
+      "to": "higashimuroran",
+      "mode": "express",
+      "name": "苫小牧〜東室蘭 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.5967,
+          42.6395
+        ],
+        [
+          141.0257,
+          42.3498
+        ]
+      ]
+    },
+    {
+      "id": "higashimuroran--oshambambe--express",
+      "from": "higashimuroran",
+      "to": "oshambambe",
+      "mode": "express",
+      "name": "東室蘭〜長万部 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.0257,
+          42.3498
+        ],
+        [
+          140.3743,
+          42.5135
+        ]
+      ]
+    },
+    {
+      "id": "oshambambe--hakodate--express",
+      "from": "oshambambe",
+      "to": "hakodate",
+      "mode": "express",
+      "name": "長万部〜函館 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3743,
+          42.5135
+        ],
+        [
+          140.7264,
+          41.7737
+        ]
+      ]
+    },
+    {
+      "id": "hakodate--shinhakodate--rail",
+      "from": "hakodate",
+      "to": "shinhakodate",
+      "mode": "rail",
+      "name": "函館〜新函館北斗 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.7264,
+          41.7737
+        ],
+        [
+          140.6484,
+          41.9047
+        ]
+      ]
+    },
+    {
+      "id": "shinhakodate--kikonai--shinkansen",
+      "from": "shinhakodate",
+      "to": "kikonai",
+      "mode": "shinkansen",
+      "name": "新函館北斗〜木古内 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6484,
+          41.9047
+        ],
+        [
+          140.4346,
+          41.6778
+        ]
+      ]
+    },
+    {
+      "id": "kikonai--okutsugaru--shinkansen",
+      "from": "kikonai",
+      "to": "okutsugaru",
+      "mode": "shinkansen",
+      "name": "木古内〜奥津軽いまべつ 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4346,
+          41.6778
+        ],
+        [
+          140.35,
+          41.26
+        ],
+        [
+          140.35,
+          41.45
+        ],
+        [
+          140.5154,
+          41.1456
+        ]
+      ]
+    },
+    {
+      "id": "okutsugaru--shin-aomori--shinkansen",
+      "from": "okutsugaru",
+      "to": "shin-aomori",
+      "mode": "shinkansen",
+      "name": "奥津軽いまべつ〜新青森 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.5154,
+          41.1456
+        ],
+        [
+          140.6934,
+          40.827
+        ]
+      ]
+    },
+    {
+      "id": "shin-aomori--morioka--shinkansen",
+      "from": "shin-aomori",
+      "to": "morioka",
+      "mode": "shinkansen",
+      "name": "新青森〜盛岡 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.6934,
+          40.827
+        ],
+        [
+          141.1366,
+          39.7017
+        ]
+      ]
+    },
+    {
+      "id": "morioka--sendai--shinkansen",
+      "from": "morioka",
+      "to": "sendai",
+      "mode": "shinkansen",
+      "name": "盛岡〜仙台 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          141.1366,
+          39.7017
+        ],
+        [
+          140.8824,
+          38.2601
+        ]
+      ]
+    },
+    {
+      "id": "fukushima--koriyama--shinkansen",
+      "from": "fukushima",
+      "to": "koriyama",
+      "mode": "shinkansen",
+      "name": "福島〜郡山 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4598,
+          37.7541
+        ],
+        [
+          140.3881,
+          37.398
+        ]
+      ]
+    },
+    {
+      "id": "koriyama--utsunomiya--shinkansen",
+      "from": "koriyama",
+      "to": "utsunomiya",
+      "mode": "shinkansen",
+      "name": "郡山〜宇都宮 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3881,
+          37.398
+        ],
+        [
+          139.8987,
+          36.5595
+        ]
+      ]
+    },
+    {
+      "id": "fukushima--koriyama--rail",
+      "from": "fukushima",
+      "to": "koriyama",
+      "mode": "rail",
+      "name": "福島〜郡山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4598,
+          37.7541
+        ],
+        [
+          140.3881,
+          37.398
+        ]
+      ]
+    },
+    {
+      "id": "koriyama--aizuwakamatsu--rail",
+      "from": "koriyama",
+      "to": "aizuwakamatsu",
+      "mode": "rail",
+      "name": "郡山〜会津若松 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.3881,
+          37.398
+        ],
+        [
+          139.9301,
+          37.5087
+        ]
+      ]
+    },
+    {
+      "id": "aizuwakamatsu--nikko--bus",
+      "from": "aizuwakamatsu",
+      "to": "nikko",
+      "mode": "bus",
+      "name": "会津若松〜日光 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.9301,
+          37.5087
+        ],
+        [
+          139.622,
+          36.7479
+        ]
+      ]
+    },
+    {
+      "id": "nikko--utsunomiya--rail",
+      "from": "nikko",
+      "to": "utsunomiya",
+      "mode": "rail",
+      "name": "日光〜宇都宮 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.622,
+          36.7479
+        ],
+        [
+          139.8987,
+          36.5595
+        ]
+      ]
+    },
+    {
+      "id": "utsunomiya--saitama--rail",
+      "from": "utsunomiya",
+      "to": "saitama",
+      "mode": "rail",
+      "name": "宇都宮〜さいたま 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8987,
+          36.5595
+        ],
+        [
+          139.6241,
+          35.9064
+        ]
+      ]
+    },
+    {
+      "id": "saitama--hachioji--rail",
+      "from": "saitama",
+      "to": "hachioji",
+      "mode": "rail",
+      "name": "さいたま〜八王子 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.6241,
+          35.9064
+        ],
+        [
+          139.3389,
+          35.6554
+        ]
+      ]
+    },
+    {
+      "id": "hachioji--yokohama--rail",
+      "from": "hachioji",
+      "to": "yokohama",
+      "mode": "rail",
+      "name": "八王子〜横浜 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.3389,
+          35.6554
+        ],
+        [
+          139.6222,
+          35.4659
+        ]
+      ]
+    },
+    {
+      "id": "utsunomiya--maebashi--rail",
+      "from": "utsunomiya",
+      "to": "maebashi",
+      "mode": "rail",
+      "name": "宇都宮〜前橋 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8987,
+          36.5595
+        ],
+        [
+          139.0634,
+          36.3895
+        ]
+      ]
+    },
+    {
+      "id": "maebashi--takasaki--rail",
+      "from": "maebashi",
+      "to": "takasaki",
+      "mode": "rail",
+      "name": "前橋〜高崎 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0634,
+          36.3895
+        ],
+        [
+          139.0126,
+          36.3223
+        ]
+      ]
+    },
+    {
+      "id": "takasaki--tomioka--rail",
+      "from": "takasaki",
+      "to": "tomioka",
+      "mode": "rail",
+      "name": "高崎〜富岡 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0126,
+          36.3223
+        ],
+        [
+          138.8891,
+          36.255
+        ]
+      ]
+    },
+    {
+      "id": "tomioka--takasaki--rail",
+      "from": "tomioka",
+      "to": "takasaki",
+      "mode": "rail",
+      "name": "富岡〜高崎 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.8891,
+          36.255
+        ],
+        [
+          139.0126,
+          36.3223
+        ]
+      ]
+    },
+    {
+      "id": "takasaki--saitama--shinkansen",
+      "from": "takasaki",
+      "to": "saitama",
+      "mode": "shinkansen",
+      "name": "高崎〜さいたま 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0126,
+          36.3223
+        ],
+        [
+          139.6241,
+          35.9064
+        ]
+      ]
+    },
+    {
+      "id": "yokohama--hachioji--rail",
+      "from": "yokohama",
+      "to": "hachioji",
+      "mode": "rail",
+      "name": "横浜〜八王子 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.6222,
+          35.4659
+        ],
+        [
+          139.3389,
+          35.6554
+        ]
+      ]
+    },
+    {
+      "id": "hachioji--kawaguchiko--rail",
+      "from": "hachioji",
+      "to": "kawaguchiko",
+      "mode": "rail",
+      "name": "八王子〜河口湖 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.3389,
+          35.6554
+        ],
+        [
+          138.7688,
+          35.4983
+        ]
+      ]
+    },
+    {
+      "id": "yokohama--odawara--rail",
+      "from": "yokohama",
+      "to": "odawara",
+      "mode": "rail",
+      "name": "横浜〜小田原 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.6222,
+          35.4659
+        ],
+        [
+          139.1551,
+          35.2564
+        ]
+      ]
+    },
+    {
+      "id": "odawara--hakoneyumoto--rail",
+      "from": "odawara",
+      "to": "hakoneyumoto",
+      "mode": "rail",
+      "name": "小田原〜箱根湯本 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.1551,
+          35.2564
+        ],
+        [
+          139.1034,
+          35.232
+        ]
+      ]
+    },
+    {
+      "id": "hakoneyumoto--gora--rail",
+      "from": "hakoneyumoto",
+      "to": "gora",
+      "mode": "rail",
+      "name": "箱根湯本〜強羅 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.1034,
+          35.232
+        ],
+        [
+          139.0472,
+          35.2509
+        ]
+      ]
+    },
+    {
+      "id": "gora--sounzan--ropeway",
+      "from": "gora",
+      "to": "sounzan",
+      "mode": "ropeway",
+      "name": "強羅〜早雲山 ロープウェイ",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0472,
+          35.2509
+        ],
+        [
+          139.0367,
+          35.245
+        ]
+      ]
+    },
+    {
+      "id": "sounzan--owakudani--ropeway",
+      "from": "sounzan",
+      "to": "owakudani",
+      "mode": "ropeway",
+      "name": "早雲山〜大涌谷 ロープウェイ",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0367,
+          35.245
+        ],
+        [
+          139.0203,
+          35.245
+        ]
+      ]
+    },
+    {
+      "id": "owakudani--gotemba--bus",
+      "from": "owakudani",
+      "to": "gotemba",
+      "mode": "bus",
+      "name": "大涌谷〜御殿場 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0203,
+          35.245
+        ],
+        [
+          138.9342,
+          35.3004
+        ]
+      ]
+    },
+    {
+      "id": "gotemba--kawaguchiko--bus",
+      "from": "gotemba",
+      "to": "kawaguchiko",
+      "mode": "bus",
+      "name": "御殿場〜河口湖 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.9342,
+          35.3004
+        ],
+        [
+          138.7688,
+          35.4983
+        ]
+      ]
+    },
+    {
+      "id": "odawara--mishima--shinkansen",
+      "from": "odawara",
+      "to": "mishima",
+      "mode": "shinkansen",
+      "name": "小田原〜三島 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.1551,
+          35.2564
+        ],
+        [
+          138.911,
+          35.1272
+        ]
+      ]
+    },
+    {
+      "id": "mishima--shizuoka--shinkansen",
+      "from": "mishima",
+      "to": "shizuoka",
+      "mode": "shinkansen",
+      "name": "三島〜静岡 新幹線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.911,
+          35.1272
+        ],
+        [
+          138.3888,
+          34.9717
+        ]
+      ]
+    },
+    {
+      "id": "shizuoka--kofu--express",
+      "from": "shizuoka",
+      "to": "kofu",
+      "mode": "express",
+      "name": "静岡〜甲府 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.3888,
+          34.9717
+        ],
+        [
+          138.5686,
+          35.6672
+        ]
+      ]
+    },
+    {
+      "id": "kofu--kawaguchiko--bus",
+      "from": "kofu",
+      "to": "kawaguchiko",
+      "mode": "bus",
+      "name": "甲府〜河口湖 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.5686,
+          35.6672
+        ],
+        [
+          138.7688,
+          35.4983
+        ]
+      ]
+    },
+    {
+      "id": "kawaguchiko--hachioji--rail",
+      "from": "kawaguchiko",
+      "to": "hachioji",
+      "mode": "rail",
+      "name": "河口湖〜八王子 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7688,
+          35.4983
+        ],
+        [
+          139.3389,
+          35.6554
+        ]
+      ]
+    },
+    {
+      "id": "hachioji--shinjuku--rail",
+      "from": "hachioji",
+      "to": "shinjuku",
+      "mode": "rail",
+      "name": "八王子〜新宿 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.3389,
+          35.6554
+        ],
+        [
+          139.7003,
+          35.6909
+        ]
+      ]
+    },
+    {
+      "id": "shinjuku--tokyo--rail",
+      "from": "shinjuku",
+      "to": "tokyo",
+      "mode": "rail",
+      "name": "新宿〜東京 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7003,
+          35.6909
+        ],
+        [
+          139.7671,
+          35.6812
+        ]
+      ]
+    },
+    {
+      "id": "kawaguchiko--kofu--bus",
+      "from": "kawaguchiko",
+      "to": "kofu",
+      "mode": "bus",
+      "name": "河口湖〜甲府 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7688,
+          35.4983
+        ],
+        [
+          138.5686,
+          35.6672
+        ]
+      ]
+    },
+    {
+      "id": "kofu--hachioji--express",
+      "from": "kofu",
+      "to": "hachioji",
+      "mode": "express",
+      "name": "甲府〜八王子 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.5686,
+          35.6672
+        ],
+        [
+          139.3389,
+          35.6554
+        ]
+      ]
+    },
+    {
+      "id": "kagoshimaport--yakushimaport--ferry",
+      "from": "kagoshimaport",
+      "to": "yakushimaport",
+      "mode": "ferry",
+      "name": "鹿児島本港〜宮之浦港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.566,
+          31.5928
+        ],
+        [
+          130.5731,
+          30.4325
+        ]
+      ]
+    },
+    {
+      "id": "yakushimaport--yakushima--bus",
+      "from": "yakushimaport",
+      "to": "yakushima",
+      "mode": "bus",
+      "name": "宮之浦港〜屋久島 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5731,
+          30.4325
+        ],
+        [
+          130.665,
+          30.383
+        ]
+      ]
+    },
+    {
+      "id": "yakushima--arakawa--bus",
+      "from": "yakushima",
+      "to": "arakawa",
+      "mode": "bus",
+      "name": "屋久島〜荒川登山口 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.665,
+          30.383
+        ],
+        [
+          130.5344,
+          30.3116
+        ]
+      ]
+    },
+    {
+      "id": "arakawa--jomonsugi--walk",
+      "from": "arakawa",
+      "to": "jomonsugi",
+      "mode": "walk",
+      "name": "荒川登山口〜縄文杉周辺 徒歩",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.5344,
+          30.3116
+        ],
+        [
+          130.532,
+          30.361
+        ]
+      ]
+    },
+    {
+      "id": "kagoshimaport--tanegashima--ferry",
+      "from": "kagoshimaport",
+      "to": "tanegashima",
+      "mode": "ferry",
+      "name": "鹿児島本港〜西之表港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.566,
+          31.5928
+        ],
+        [
+          130.9948,
+          30.7339
+        ]
+      ]
+    },
+    {
+      "id": "kagoshimaport--sakurajima--ferry",
+      "from": "kagoshimaport",
+      "to": "sakurajima",
+      "mode": "ferry",
+      "name": "鹿児島本港〜桜島港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          130.566,
+          31.5928
+        ],
+        [
+          130.5984,
+          31.591
+        ]
+      ]
+    },
+    {
+      "id": "naha--motobu--bus",
+      "from": "naha",
+      "to": "motobu",
+      "mode": "bus",
+      "name": "那覇〜本部 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6792,
+          26.2125
+        ],
+        [
+          127.883,
+          26.6599
+        ]
+      ]
+    },
+    {
+      "id": "motobu--yanbaru--bus",
+      "from": "motobu",
+      "to": "yanbaru",
+      "mode": "bus",
+      "name": "本部〜やんばるの森 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.883,
+          26.6599
+        ],
+        [
+          128.24,
+          26.7564
+        ]
+      ]
+    },
+    {
+      "id": "nahaairport--ishigaki--air",
+      "from": "nahaairport",
+      "to": "ishigaki",
+      "mode": "air",
+      "name": "那覇空港〜石垣島 航空",
+      "simplified": true,
+      "coordinates": [
+        [
+          127.6465,
+          26.2063
+        ],
+        [
+          124.1567,
+          24.3407
+        ]
+      ]
+    },
+    {
+      "id": "ishigaki--iriomote--ferry",
+      "from": "ishigaki",
+      "to": "iriomote",
+      "mode": "ferry",
+      "name": "石垣島〜西表島・大原港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          124.1567,
+          24.3407
+        ],
+        [
+          123.8976,
+          24.2725
+        ]
+      ]
+    },
+    {
+      "id": "niigata--sadoryotsu--ferry",
+      "from": "niigata",
+      "to": "sadoryotsu",
+      "mode": "ferry",
+      "name": "新潟〜佐渡・両津港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.0618,
+          37.9122
+        ],
+        [
+          138.437,
+          38.0785
+        ]
+      ]
+    },
+    {
+      "id": "sadoryotsu--sadoaikawa--bus",
+      "from": "sadoryotsu",
+      "to": "sadoaikawa",
+      "mode": "bus",
+      "name": "佐渡・両津港〜佐渡・相川 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.437,
+          38.0785
+        ],
+        [
+          138.2511,
+          38.0391
+        ]
+      ]
+    },
+    {
+      "id": "hirosaki--shirakami--bus",
+      "from": "hirosaki",
+      "to": "shirakami",
+      "mode": "bus",
+      "name": "弘前〜白神・西目屋 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4855,
+          40.5992
+        ],
+        [
+          140.296,
+          40.567
+        ]
+      ]
+    },
+    {
+      "id": "asahikawa--abashiri--express",
+      "from": "asahikawa",
+      "to": "abashiri",
+      "mode": "express",
+      "name": "旭川〜網走 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          142.358,
+          43.7634
+        ],
+        [
+          144.2541,
+          44.0196
+        ]
+      ]
+    },
+    {
+      "id": "abashiri--shari--rail",
+      "from": "abashiri",
+      "to": "shari",
+      "mode": "rail",
+      "name": "網走〜知床斜里 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          144.2541,
+          44.0196
+        ],
+        [
+          144.6615,
+          43.9107
+        ]
+      ]
+    },
+    {
+      "id": "shari--utoro--bus",
+      "from": "shari",
+      "to": "utoro",
+      "mode": "bus",
+      "name": "知床斜里〜ウトロ・知床 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          144.6615,
+          43.9107
+        ],
+        [
+          144.9951,
+          44.0697
+        ]
+      ]
+    },
+    {
+      "id": "utsunomiya--nikko--rail",
+      "from": "utsunomiya",
+      "to": "nikko",
+      "mode": "rail",
+      "name": "宇都宮〜日光 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8987,
+          36.5595
+        ],
+        [
+          139.622,
+          36.7479
+        ]
+      ]
+    },
+    {
+      "id": "kawaguchiko--fujibus--walk",
+      "from": "kawaguchiko",
+      "to": "fujibus",
+      "mode": "walk",
+      "name": "河口湖〜富士山五合目バス乗場 徒歩",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7688,
+          35.4983
+        ],
+        [
+          138.7732,
+          35.4862
+        ]
+      ]
+    },
+    {
+      "id": "fujibus--fuji5--bus",
+      "from": "fujibus",
+      "to": "fuji5",
+      "mode": "bus",
+      "name": "富士山五合目バス乗場〜富士スバルライン五合目 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7732,
+          35.4862
+        ],
+        [
+          138.7336,
+          35.3943
+        ]
+      ]
+    },
+    {
+      "id": "fuji5--fujisummit--walk",
+      "from": "fuji5",
+      "to": "fujisummit",
+      "mode": "walk",
+      "name": "富士スバルライン五合目〜富士山頂 徒歩",
+      "simplified": true,
+      "coordinates": [
+        [
+          138.7336,
+          35.3943
+        ],
+        [
+          138.7274,
+          35.3606
+        ]
+      ]
+    },
+    {
+      "id": "nara--shingu--express",
+      "from": "nara",
+      "to": "shingu",
+      "mode": "express",
+      "name": "奈良〜新宮 特急",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.8187,
+          34.6813
+        ],
+        [
+          135.9933,
+          33.725
+        ]
+      ]
+    },
+    {
+      "id": "shingu--kumanohongu--bus",
+      "from": "shingu",
+      "to": "kumanohongu",
+      "mode": "bus",
+      "name": "新宮〜熊野本宮 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.9933,
+          33.725
+        ],
+        [
+          135.773,
+          33.8409
+        ]
+      ]
+    },
+    {
+      "id": "kumanohongu--wakayama--bus",
+      "from": "kumanohongu",
+      "to": "wakayama",
+      "mode": "bus",
+      "name": "熊野本宮〜和歌山 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.773,
+          33.8409
+        ],
+        [
+          135.1908,
+          34.2324
+        ]
+      ]
+    },
+    {
+      "id": "tokyo--chiba--rail",
+      "from": "tokyo",
+      "to": "chiba",
+      "mode": "rail",
+      "name": "東京〜千葉 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          140.1134,
+          35.6132
+        ]
+      ]
+    },
+    {
+      "id": "chiba--narita--rail",
+      "from": "chiba",
+      "to": "narita",
+      "mode": "rail",
+      "name": "千葉〜成田空港 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.1134,
+          35.6132
+        ],
+        [
+          140.3929,
+          35.772
+        ]
+      ]
+    },
+    {
+      "id": "utsunomiya--mito--rail",
+      "from": "utsunomiya",
+      "to": "mito",
+      "mode": "rail",
+      "name": "宇都宮〜水戸 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.8987,
+          36.5595
+        ],
+        [
+          140.4763,
+          36.3707
+        ]
+      ]
+    },
+    {
+      "id": "mito--chiba--rail",
+      "from": "mito",
+      "to": "chiba",
+      "mode": "rail",
+      "name": "水戸〜千葉 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          140.4763,
+          36.3707
+        ],
+        [
+          140.1134,
+          35.6132
+        ]
+      ]
+    },
+    {
+      "id": "tokyo--haneda--rail",
+      "from": "tokyo",
+      "to": "haneda",
+      "mode": "rail",
+      "name": "東京〜羽田空港 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          139.7798,
+          35.5494
+        ]
+      ]
+    },
+    {
+      "id": "tokyo--takeshiba--rail",
+      "from": "tokyo",
+      "to": "takeshiba",
+      "mode": "rail",
+      "name": "東京〜竹芝客船ターミナル 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.7671,
+          35.6812
+        ],
+        [
+          139.763,
+          35.6523
+        ]
+      ]
+    },
+    {
+      "id": "takeshiba--chichijima--ferry",
+      "from": "takeshiba",
+      "to": "chichijima",
+      "mode": "ferry",
+      "name": "竹芝客船ターミナル〜小笠原・父島 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.763,
+          35.6523
+        ],
+        [
+          142.1945,
+          27.0942
+        ]
+      ]
+    },
+    {
+      "id": "takeshiba--oshima--ferry",
+      "from": "takeshiba",
+      "to": "oshima",
+      "mode": "ferry",
+      "name": "竹芝客船ターミナル〜伊豆大島・元町港 船・フェリー",
+      "simplified": true,
+      "coordinates": [
+        [
+          139.763,
+          35.6523
+        ],
+        [
+          139.3564,
+          34.7504
+        ]
+      ]
+    },
+    {
+      "id": "fukui--katsuyama--rail",
+      "from": "fukui",
+      "to": "katsuyama",
+      "mode": "rail",
+      "name": "福井〜勝山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          136.2236,
+          36.0619
+        ],
+        [
+          136.5003,
+          36.0563
+        ]
+      ]
+    },
+    {
+      "id": "kobe--akashi--rail",
+      "from": "kobe",
+      "to": "akashi",
+      "mode": "rail",
+      "name": "神戸〜明石 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.195,
+          34.6944
+        ],
+        [
+          134.9928,
+          34.6483
+        ]
+      ]
+    },
+    {
+      "id": "akashi--himeji--rail",
+      "from": "akashi",
+      "to": "himeji",
+      "mode": "rail",
+      "name": "明石〜姫路 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.9928,
+          34.6483
+        ],
+        [
+          134.6907,
+          34.8275
+        ]
+      ]
+    },
+    {
+      "id": "himeji--okayama--rail",
+      "from": "himeji",
+      "to": "okayama",
+      "mode": "rail",
+      "name": "姫路〜岡山 在来線",
+      "simplified": true,
+      "coordinates": [
+        [
+          134.6907,
+          34.8275
+        ],
+        [
+          133.9186,
+          34.6664
+        ]
+      ]
+    }
+  ]
+}
