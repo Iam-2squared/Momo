@@ -146,7 +146,7 @@ export function createTerrain(quality: 'low' | 'high' = 'high') {
   const treePoints: {lon:number;lat:number;h:number}[] = [];
   const step=quality==='low'?.18:.13;
   let seed=0;
-  for(let lat=24;lat<45.5;lat+=step) for(let lon=129.3;lon<145.8;lon+=step) {
+  for(let lat=24;lat<45.5;lat+=step) for(let lon=122.9;lon<145.8;lon+=step) {
     seed++;
     const x=lon+(random(seed)-.5)*step*.55, z=lat+(random(seed+1)-.5)*step*.55;
     if(!isJapanLand(x,z)) continue;
@@ -170,13 +170,21 @@ export function createTerrain(quality: 'low' | 'high' = 'high') {
   });
   hills.castShadow=true;hills.receiveShadow=true; hills.name='Japanese mountain ranges';snow.castShadow=true;
   group.add(hills,snow);
-  const trees = new THREE.InstancedMesh(new THREE.ConeGeometry(.14,.5,5),material('#467f64',{flatShading:true}),treePoints.length);
-  treePoints.forEach((p,i)=>{
+  const temperatePoints = treePoints.filter(p => p.lat >= 30);
+  const tropicalPoints = treePoints.filter(p => p.lat < 30);
+  const trees = new THREE.InstancedMesh(new THREE.ConeGeometry(.14,.5,5),material('#467f64',{flatShading:true}),temperatePoints.length);
+  temperatePoints.forEach((p,i)=>{
     const pos=project(p.lon,p.lat); const s=.6+random(i)*.8;
     transform.position.set(pos.x,.85+p.h,pos.z);transform.scale.set(s,s,s);transform.rotation.y=random(i+3)*6;transform.updateMatrix();trees.setMatrixAt(i,transform.matrix);
     color.set(p.lat>41?'#497c61':p.lat<31?'#267a60':'#548e67');trees.setColorAt(i,color);
   });
   trees.castShadow=true;trees.name='Instanced regional forests';group.add(trees);
+  const subtropicalTrees = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.22,0),material('#3d8b64',{flatShading:true}),tropicalPoints.length);
+  tropicalPoints.forEach((p,i)=>{
+    const pos=project(p.lon,p.lat);const s=.7+random(i)*.6;
+    transform.position.set(pos.x,.82+p.h,pos.z);transform.scale.set(s,s*1.2,s);transform.rotation.y=random(i)*6;transform.updateMatrix();subtropicalTrees.setMatrixAt(i,transform.matrix);
+  });
+  subtropicalTrees.castShadow=true;subtropicalTrees.name='Ryukyu and Ogasawara broadleaf woods';group.add(subtropicalTrees);
   // Muted rice-field mosaics in actual plains; hill regions retain forest and rock.
   const fields: {lon:number;lat:number}[] = [];
   const plains: {center:Coord;radius:number}[] = [
