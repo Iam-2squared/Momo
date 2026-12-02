@@ -2510,6 +2510,20 @@
       "model": "city"
     },
     {
+      "id": "koyasanstation",
+      "name": "高野山駅",
+      "prefecture": "和歌山県",
+      "region": "関西",
+      "lat": 34.227,
+      "lon": 135.59,
+      "category": "station",
+      "description": "山上のケーブル駅から寺院街へバスで接続。",
+      "industries": [
+        "観光交通"
+      ],
+      "model": "station"
+    },
+    {
       "id": "koyasan",
       "name": "高野山",
       "prefecture": "和歌山県",
@@ -3158,16 +3172,34 @@
       ]
     },
     {
-      "id": "gokurakubashi--koyasan--ropeway",
+      "id": "gokurakubashi--koyasanstation--rail",
       "from": "gokurakubashi",
-      "to": "koyasan",
-      "mode": "ropeway",
-      "name": "極楽橋〜高野山 ロープウェイ",
+      "to": "koyasanstation",
+      "mode": "rail",
+      "name": "高野山ケーブル（ゲーム簡略）",
       "simplified": true,
       "coordinates": [
         [
           135.5977,
           34.2197
+        ],
+        [
+          135.59,
+          34.227
+        ]
+      ]
+    },
+    {
+      "id": "koyasanstation--koyasan--bus",
+      "from": "koyasanstation",
+      "to": "koyasan",
+      "mode": "bus",
+      "name": "高野山駅〜高野山 バス",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.59,
+          34.227
         ],
         [
           135.5862,
@@ -3176,16 +3208,34 @@
       ]
     },
     {
-      "id": "koyasan--gokurakubashi--ropeway",
+      "id": "koyasan--koyasanstation--bus",
       "from": "koyasan",
-      "to": "gokurakubashi",
-      "mode": "ropeway",
-      "name": "高野山〜極楽橋 ロープウェイ",
+      "to": "koyasanstation",
+      "mode": "bus",
+      "name": "高野山〜高野山駅 バス",
       "simplified": true,
       "coordinates": [
         [
           135.5862,
           34.2131
+        ],
+        [
+          135.59,
+          34.227
+        ]
+      ]
+    },
+    {
+      "id": "koyasanstation--gokurakubashi--rail",
+      "from": "koyasanstation",
+      "to": "gokurakubashi",
+      "mode": "rail",
+      "name": "高野山ケーブル（ゲーム簡略）",
+      "simplified": true,
+      "coordinates": [
+        [
+          135.59,
+          34.227
         ],
         [
           135.5977,
@@ -6544,11 +6594,11 @@
       ]
     },
     {
-      "id": "gora--sounzan--ropeway",
+      "id": "gora--sounzan--rail",
       "from": "gora",
       "to": "sounzan",
-      "mode": "ropeway",
-      "name": "強羅〜早雲山 ロープウェイ",
+      "mode": "rail",
+      "name": "箱根登山ケーブル（ゲーム簡略）",
       "simplified": true,
       "coordinates": [
         [
