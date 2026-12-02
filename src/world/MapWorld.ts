@@ -28,6 +28,7 @@ export class MapWorld {
   private ring:THREE.Mesh;
   private destination:THREE.Vector3|null=null;
   private targetSpan=0;
+  private backgroundRoutes=new Map<Mode,THREE.LineSegments>();
   private quality: 'low'|'high';
   private activeModes = new Set<string>(Object.keys(modeColors));
   private activeRouteIds = new Set<string>();
@@ -57,7 +58,7 @@ export class MapWorld {
     container.prepend(this.renderer.domElement);
     this.controls=new OrbitControls(this.camera,this.renderer.domElement);
     this.controls.enableRotate=false;this.controls.enableDamping=true;this.controls.dampingFactor=.12;
-    this.controls.screenSpacePanning=false;this.controls.minZoom=.7;this.controls.maxZoom=24;
+    this.controls.screenSpacePanning=false;this.controls.minZoom=.28;this.controls.maxZoom=24;
     this.controls.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
     this.controls.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
     this.controls.addEventListener('start',()=>{this.destination=null;});
@@ -90,15 +91,18 @@ export class MapWorld {
       const position=project(p.lon,p.lat);position.y=.72;
       const group=new THREE.Group();group.position.copy(position);group.userData.placeId=p.id;
       const isLandmark=!!p.model && p.category!=='city' && landmarkKinds.has(p.model);
-      if(isLandmark){const model=createLandmark(p.model!);model.scale.setScalar(p.model==='mountain'?1.2:.65);group.add(model);sights.push(position.clone());}
-      else if(p.category==='city'){const city=createCityStyle(p.id, this.hash(p.id));city.scale.setScalar(.65);group.add(city);cities.push(position.clone());}
+      if(isLandmark){group.userData.createDetail=()=>{const model=createLandmark(p.model!);model.scale.setScalar(p.model==='mountain'?1.2:.65);group.add(model);};sights.push(position.clone());}
+      else if(p.category==='city'){group.userData.createDetail=()=>{const city=createCityStyle(p.id, this.hash(p.id));city.scale.setScalar(.65);group.add(city);};cities.push(position.clone());}
       else {const dot=new THREE.Mesh(markerGeo,markerMat);dot.position.y=.2;group.add(dot);if(p.category==='airport'||p.category==='port'){const v=createVehicle(p.category==='airport'?'air':'ferry');v.scale.setScalar(.5);v.position.y=.2;group.add(v);}}
-      group.userData.detailed=isLandmark||p.category==='city';
+      group.userData.detailed=isLandmark||p.category==='city';group.userData.landmark=isLandmark;
       this.scene.add(group);this.models.set(p.id,group);this.pickables.push(group);
       const label=document.createElement('button');label.type='button';label.className=`map-label ${isLandmark?'landmark-label':''} ${major.has(p.id)?'major-label':''}`;
       label.dataset.place=p.id;label.innerHTML=`${p.id==='nagoya'?'<i class="start-dot"></i>':''}${p.id==='tokyo'?'<i class="goal-dot"></i>':''}<span></span>`;label.querySelector('span')!.textContent=p.name;
       label.addEventListener('click',()=>this.onSelect(p.id));this.container.append(label);this.labels.push({place:p,el:label});
     }
+    const occupied=this.places.filter(p=>p.category==='city').map(p=>this.models.get(p.id)!.position.clone());
+    for(const p of this.places){const g=this.models.get(p.id)!;if(!g.userData.landmark)continue;const base=g.position.clone();let candidate=base.clone();for(let attempt=0;attempt<20&&occupied.some(v=>v.distanceTo(candidate)<1.25);attempt++){const angle=attempt*2.399;const radius=.65+attempt*.09;candidate=base.clone().add(new THREE.Vector3(Math.cos(angle)*radius,0,Math.sin(angle)*radius));}g.position.copy(candidate);occupied.push(candidate);}
+    for(const l of this.labels)l.el.dataset.landmark=String(!!this.models.get(l.place.id)!.userData.landmark);
     this.farCities=this.makeFarModels(cities,new THREE.BoxGeometry(.4,.46,.4),'#e2c394');
     this.farSights=this.makeFarModels(sights,new THREE.ConeGeometry(.4,.8,5),'#587a53');
   }
@@ -107,39 +111,47 @@ export class MapWorld {
     const dummy=new THREE.Object3D();positions.forEach((p,i)=>{dummy.position.copy(p);dummy.position.y+=.23;dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});this.scene.add(mesh);return mesh;
   }
   private addRoutes(){
+    const batches=new Map<Mode,{positions:number[];distances:number[]}>();
     for(const route of this.routes){
       const from=this.places.find(p=>p.id===route.from),to=this.places.find(p=>p.id===route.to);if(!from||!to)continue;
       const coords=route.coordinates?.length?route.coordinates:[[from.lon,from.lat],[to.lon,to.lat]];
       const pts=coords.map((c,i)=>{const v=project(c[0],c[1]);v.y=route.mode==='air'?1.5+Math.sin(i/(coords.length-1)*Math.PI)*5:1.02;return v;});
       if(route.mode==='air'&&pts.length===2){const mid=pts[0].clone().lerp(pts[1],.5);mid.y=Math.min(16,pts[0].distanceTo(pts[1])*.16);pts.splice(1,0,mid);}
+      const startPosition=this.models.get(route.from)?.position,endPosition=this.models.get(route.to)?.position;if(startPosition){pts[0].x=startPosition.x;pts[0].z=startPosition.z;}if(endPosition){pts[pts.length-1].x=endPosition.x;pts[pts.length-1].z=endPosition.z;}
       const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');this.curves.set(route.id,curve);
       const group=new THREE.Group();
       const dashed=['air','ferry','walk','ropeway'].includes(route.mode);
       const material = dashed?new THREE.LineDashedMaterial({color:modeColors[route.mode],dashSize:route.mode==='air'?.8:.3,gapSize:route.mode==='air'?.5:.18,transparent:true,opacity:.7}):new THREE.LineBasicMaterial({color:modeColors[route.mode],transparent:true,opacity:.55});
-      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(Math.max(12,pts.length*6))),material);line.computeLineDistances();group.add(line);
-      group.userData.mode=route.mode;this.routeObjects.set(route.id,group);this.scene.add(group);
+      const sampled=curve.getPoints(Math.max(12,pts.length*6));
+      const batch=batches.get(route.mode)||{positions:[],distances:[]};let distance=0;for(let i=1;i<sampled.length;i++){batch.positions.push(...sampled[i-1].toArray(),...sampled[i].toArray());const length=sampled[i].distanceTo(sampled[i-1]);batch.distances.push(distance,distance+length);distance+=length;}batches.set(route.mode,batch);
+      const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(sampled),material);line.computeLineDistances();group.add(line);
+      group.userData.mode=route.mode;this.routeObjects.set(route.id,group);this.scene.add(group);group.visible=false;
     }
+    for(const [mode,batch] of batches){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));geometry.setAttribute('lineDistance',new THREE.Float32BufferAttribute(batch.distances,1));const material=['air','ferry','walk','ropeway'].includes(mode)?new THREE.LineDashedMaterial({color:modeColors[mode],transparent:true,opacity:.55,dashSize:mode==='air'?.8:.3,gapSize:mode==='air'?.5:.18}):new THREE.LineBasicMaterial({color:modeColors[mode],transparent:true,opacity:.55});const lines=new THREE.LineSegments(geometry,material);this.scene.add(lines);this.backgroundRoutes.set(mode,lines);}
   }
   private hash(s:string){return [...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;}
-  select(id:string){this.selected=id;const p=this.places.find(p=>p.id===id);if(!p)return;this.ring?.position.copy(project(p.lon,p.lat)).setY(1.12);for(const l of this.labels)l.el.classList.toggle('selected',l.place.id===id);}
+  select(id:string){this.selected=id;const p=this.places.find(p=>p.id===id);if(!p)return;this.ring?.position.copy(this.models.get(id)!.position).setY(1.12);for(const l of this.labels)l.el.classList.toggle('selected',l.place.id===id);}
   fitRoute(ids:string[]){
     const points=ids.flatMap(id=>this.curves.get(id)?.getPoints(10)||[]);if(!points.length)return;
     const box=new THREE.Box3().setFromPoints(points),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());center.y=0;
     this.destination=center;const aspect=this.container.clientWidth/this.container.clientHeight;
     this.targetSpan=Math.max(6,size.z*.58+size.y*.5+5,(size.x+7)/Math.max(.5,aspect)/2);
   }
-  focus(id:string){const p=this.places.find(p=>p.id===id);if(!p)return;this.destination=project(p.lon,p.lat);this.targetSpan=4.6;}
+  focus(id:string){const p=this.places.find(p=>p.id===id);if(!p)return;this.destination=this.models.get(id)!.position.clone().setY(0);this.targetSpan=4.6;}
+  focusRegion(id:string){
+    const views:Record<string,[number,number,number]>={sapporo:[142.2,43.3,22],sendai:[140.6,39.2,18],tokyo:[139.5,36.3,15],nagoya:[137.7,35.8,20],kanazawa:[137.3,37.1,16],kyoto:[135.4,34.6,13],hiroshima:[133.1,34.8,17],matsuyama:[133.5,33.8,11],fukuoka:[130.8,32.4,20],naha:[126.8,26.4,25]};const v=views[id];if(!v){this.focus(id);return;}this.destination=project(v[0],v[1]);this.targetSpan=Math.max(v[2],v[2]/(this.container.clientWidth/this.container.clientHeight));
+  }
   overview(smooth=true){this.destination=project(138.5,33.4);this.targetSpan=Math.max(90,112/(this.container.clientWidth/this.container.clientHeight));if(!smooth){const delta=this.destination.clone().sub(this.controls.target);this.camera.position.add(delta);this.controls.target.copy(this.destination);this.camera.zoom=95/this.targetSpan;this.destination=null;this.controls.update();}}
-  zoom(factor:number){this.destination=null;this.camera.zoom=THREE.MathUtils.clamp(this.camera.zoom*factor,.7,24);this.camera.updateProjectionMatrix();}
+  zoom(factor:number){this.destination=null;this.camera.zoom=THREE.MathUtils.clamp(this.camera.zoom*factor,.28,24);this.camera.updateProjectionMatrix();}
   setLabels(value:boolean){this.labelsOn=value;}
   setLandmarks(value:boolean){this.landmarksOn=value;for(const p of this.places)if(p.model&&p.category!=='city')this.models.get(p.id)!.visible=value;}
   setModes(modes:string[]){this.activeModes=new Set(modes);this.updateRoutes();}
   highlight(ids:string[]){this.activeRouteIds=new Set(ids);this.updateRoutes();}
-  private updateRoutes(){for(const [id,group] of this.routeObjects){group.visible=this.activeModes.has(group.userData.mode);const selected=this.activeRouteIds.has(id);const line=group.children[0] as THREE.Line;const mat=line.material as THREE.LineBasicMaterial;mat.opacity=selected?1:this.activeRouteIds.size?.18:.55;mat.color.set(selected?'#ef6c58':modeColors[group.userData.mode as Mode]);if(group.children.length>1){const old=group.children.pop()!;if(old instanceof THREE.Mesh){old.geometry.dispose();(old.material as THREE.Material).dispose();}}if(selected){const c=this.curves.get(id)!;const tube=new THREE.Mesh(new THREE.TubeGeometry(c,40,.085,5,false),new THREE.MeshBasicMaterial({color:'#ef7059'}));group.add(tube);}}}
+  private updateRoutes(){for(const [mode,line] of this.backgroundRoutes){line.visible=this.activeModes.has(mode);(line.material as THREE.LineBasicMaterial).opacity=this.activeRouteIds.size?.25:.65;}for(const [id,group] of this.routeObjects){const selected=this.activeRouteIds.has(id);group.visible=selected&&this.activeModes.has(group.userData.mode);const line=group.children[0] as THREE.Line;const mat=line.material as THREE.LineBasicMaterial;mat.opacity=selected?1:this.activeRouteIds.size?.18:.55;mat.color.set(selected?'#ef6c58':modeColors[group.userData.mode as Mode]);if(group.children.length>1){const old=group.children.pop()!;if(old instanceof THREE.Mesh){old.geometry.dispose();(old.material as THREE.Material).dispose();}}if(selected){const c=this.curves.get(id)!;const tube=new THREE.Mesh(new THREE.TubeGeometry(c,40,.035,5,false),new THREE.MeshBasicMaterial({color:'#ef7059'}));group.add(tube);}}}
   preview(ids:string[]){this.stop();if(!ids.length)return;this.journey={ids:ids.filter(id=>this.curves.has(id)),index:0,t:0};if(!this.journey.ids.length){this.stop();return;}this.highlight(ids);this.makeVehicle();}
   private makeVehicle(){if(this.vehicle)this.scene.remove(this.vehicle);const route=this.routes.find(r=>r.id===this.journey!.ids[this.journey!.index])!;this.vehicle=createVehicle(route.mode);this.vehicle.scale.setScalar(1.3);this.scene.add(this.vehicle);}
   stop(){this.journey=null;if(this.vehicle){this.scene.remove(this.vehicle);this.vehicle.traverse(ob=>{if(ob instanceof THREE.Mesh){/* Shared model resources live with the scene. */}});this.vehicle=null;}}
-  getState(){return {selected:this.selected,zoom:this.camera.zoom,previewing:!!this.journey,modes:[...this.activeModes],drawCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,quality:this.quality};}
+  getState(){return {selected:this.selected,highlightedRoutes:[...this.activeRouteIds],zoom:this.camera.zoom,previewing:!!this.journey,modes:[...this.activeModes],drawCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,quality:this.quality};}
   private resize(){const w=this.container.clientWidth,h=this.container.clientHeight;this.camera.left=-95*w/h;this.camera.right=95*w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h);}
   private loop=()=>{
     if(this.disposed)return;this.anim=requestAnimationFrame(this.loop);
@@ -149,9 +161,9 @@ export class MapWorld {
     this.ring.scale.setScalar(1+Math.sin(time*2)*.09);
     if(this.journey&&this.vehicle){const j=this.journey;const curve=this.curves.get(j.ids[j.index])!;j.t+=dt/3.5;const v=curve.getPoint(Math.min(1,j.t));this.vehicle.position.copy(v).add(new THREE.Vector3(0,.45,0));const tangent=curve.getTangent(Math.min(1,j.t));this.vehicle.rotation.y=Math.atan2(tangent.x,tangent.z);if(j.t>=1){j.index++;j.t=0;if(j.index>=j.ids.length){this.stop();this.onPreviewEnd();}else this.makeVehicle();}}
     const w=this.container.clientWidth,h=this.container.clientHeight;const zoom=this.camera.zoom;
-    for(const [id,model] of this.models){const p=this.places.find(p=>p.id===id)!;const v=model.position.clone().project(this.camera);const visible=Math.abs(v.x)<1.12&&Math.abs(v.y)<1.15;model.visible=visible&&(!model.userData.detailed||zoom>=2.5||id===this.selected)&&(!(p.model&&p.category!=='city')||this.landmarksOn);}
+    for(const [id,model] of this.models){const p=this.places.find(p=>p.id===id)!;const v=model.position.clone().project(this.camera);const visible=Math.abs(v.x)<1.12&&Math.abs(v.y)<1.15;model.visible=visible&&(!model.userData.detailed||zoom>=2.5||id===this.selected)&&(!model.userData.landmark||this.landmarksOn);if(model.visible&&model.userData.createDetail){model.userData.createDetail();delete model.userData.createDetail;}}
     if(this.farCities)this.farCities.visible=zoom<2.5;if(this.farSights)this.farSights.visible=zoom<2.5&&this.landmarksOn;
-    const candidates=this.labels.map(l=>{const p=project(l.place.lon,l.place.lat);p.y=2;const v=p.project(this.camera);return {...l,x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,z:v.z,rank:l.place.id===this.selected?0:major.has(l.place.id)?1:l.place.model?2:3};}).sort((a,b)=>a.rank-b.rank);
+    const candidates=this.labels.map(l=>{const p=this.models.get(l.place.id)!.position.clone();p.y=2;const v=p.project(this.camera);return {...l,x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,z:v.z,rank:l.place.id===this.selected?0:major.has(l.place.id)?1:l.place.model?2:3};}).sort((a,b)=>a.rank-b.rank);
     const occupied:{x:number;y:number;width:number}[]=[];
     for(const l of candidates){const eligible=this.labelsOn&&l.x>15&&l.x<w-15&&l.y>15&&l.y<h-15&&l.z>-1&&l.z<1&&(l.rank<2||zoom>3)&&(l.rank<3||zoom>6);const width=l.place.name.length*12+20;const overlaps=occupied.some(o=>Math.abs(o.x-l.x)<(o.width+width)*.5&&Math.abs(o.y-l.y)<25);const show=eligible&&(!overlaps||l.rank===0);l.el.hidden=!show;if(show){l.el.style.transform=`translate(${l.x}px,${l.y}px) translate(-50%, -125%)`;occupied.push({x:l.x,y:l.y,width});}}
     this.renderer.render(this.scene,this.camera);
