@@ -140,8 +140,9 @@ function drawNodes(){if(!showRoutes)return;const s=scale();ctx.save();for(const 
  if(major&&w>12){ctx.fillStyle='#faf0d7';ctx.fillRect(x-w*.25,y-hh*.13,w*.50,hh*.35);ctx.fillStyle='#364c62';ctx.fillRect(x-w*.08,y+hh*.01,w*.16,hh*.20);ctx.fillStyle='#d4c6ed';ctx.fillRect(x-w*.33,y-hh*.25,w*.66,hh*.14)}
  }ctx.restore()}
 const gamePointIds=new Set(gamePoints.map(p=>p[0]));
+function roofHip(x,y,z,w,d,raise,color){const a=xy(x,y,z),b=xy(x+w,y,z),c=xy(x+w,y+d,z),e=xy(x,y+d,z),u=xy(x+w*.25,y+d*.5,z+raise),v=xy(x+w*.75,y+d*.5,z+raise);poly([a,b,v,u],shade(color,1));poly([b,c,v],shade(color,.80));poly([c,e,u,v],shade(color,.91));poly([e,a,u],shade(color,.67));ctx.strokeStyle=shade(color,.66);ctx.lineWidth=Math.max(.7,scale()*.06);ctx.beginPath();ctx.moveTo(...u);ctx.lineTo(...v);ctx.stroke()}
 function drawModel(p){const s=scale();if(s<.7||!visible(p.x,p.y,p.z,Math.max(65,s*10)))return;const size=(p.kind==='cultural'||p.kind==='natural')?2.1:1.85,x=p.x-1*size,y=p.y-1*size,z=p.z+.03,B=(dx,dy,dz,h,c,w=1,d=1)=>block(x+dx*size,y+dy*size,z+dz*size,h*size,c,w*size,d*size);const m=p.model;
-if(m==='castle'){B(0,0,0,.5,'#7d8580',2.7,2.4);for(let i=0;i<3;i++){const o=i*.36,w=2.4-i*.7;B(.15+o,.1+o,.5+i*.85,.6,'#f3e9ce',w,w*.85);B(o,o,.99+i*.85,.27,'#3c696b',w+.3,w*.85+.3)}}
+if(m==='castle'){B(0,0,0,.5,'#8e9290',2.7,2.4);for(let i=0;i<3;i++){const o=i*.36,w=2.4-i*.7,l=.5+i*.98;B(.15+o,.1+o,l,.65,'#f4eed8',w,w*.85);for(let k=0;k<3-i;k++){B(.36+o+k*w/(3-i),.1+o+w*.85-.022,l+.22,.20,'#41534f',.12,.032)}roofHip(x+o*size,y+o*size,z+(l+.65)*size,(w+.3)*size,(w*.85+.3)*size,.42*size,'#3d6866')}B(1.29,.97,3.15,.18,'#cbb160',.15,.15)}
 else if(m==='temple'||m==='onsen'){B(0,0,0,.25,'#9c8b72',2.6,2.2);B(.2,.25,.25,1,'#ad6243',2.2,1.6);B(0,0,1.25,.30,'#40575b',2.6,2.1);B(.3,.3,1.55,.30,'#40575b',2,1.5);B(.6,.55,1.85,.2,'#607575',1.4,1)}
 else if(m==='torii'){B(.1,.5,0,2,'#c34f37',.36,.36);B(1.9,.5,0,2,'#c34f37',.36,.36);B(0,.4,1.45,.25,'#cd5a39',2.4,.45);B(-.15,.25,2,.3,'#713c30',2.7,.7)}
 else if(m==='mountain'){for(let i=0;i<4;i++)B(i*.35,i*.35,i*.65,.65,i===3?'#f5efe1':'#809481',3-i*.7,3-i*.7)}
@@ -185,11 +186,11 @@ function drawTree(c,s){const [x,y]=xy(c.x+.5,c.y+.5,.4),r=s*.48;ctx.fillStyle='#
 function draw(){queued=false;const s=scale(),depth=.65,shear=.24;ctx.fillStyle='#4b9eaf';ctx.fillRect(0,0,width,heightPx);
  ctx.fillStyle='#a6d8d65c';for(let y=8;y<heightPx;y+=16)for(let x=(y%32?8:20);x<width;x+=31)if(noise(x,y,9)>.45)ctx.fillRect(x,y,Math.max(2,Math.min(8,s*.48)),1);
  const [ox,oy]=xy(0,0,.4);ctx.save();ctx.setTransform(s,0,s*shear,s*depth,ox,oy+Math.max(1,s*.22));ctx.imageSmoothingEnabled=true;ctx.globalAlpha=.34;ctx.drawImage(groundCanvas,0,0);ctx.restore();
- ctx.save();ctx.setTransform(s,0,s*shear,s*depth,ox,oy);ctx.imageSmoothingEnabled=true;ctx.drawImage(groundCanvas,0,0);ctx.restore();ctx.imageSmoothingEnabled=false;
+ ctx.save();ctx.setTransform(s,0,s*shear,s*depth,ox,oy);outline(ctx);ctx.save();ctx.clip('evenodd');ctx.fillStyle='#8abf65';ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.drawImage(groundCanvas,0,0);ctx.restore();if(s>1.8){ctx.strokeStyle='#c5d6a0';ctx.lineWidth=.32;ctx.stroke()}ctx.restore();ctx.imageSmoothingEnabled=false;
  if(s>.65)for(const p of hills)drawHill(p,s);
  if(s>2.8){const minY=Math.max(0,Math.floor((centerY+(-heightPx/2-panY)/s)/depth)-3),maxY=Math.min(H,Math.ceil((centerY+(heightPx/2-panY)/s)/depth)+20);
  for(let y=minY;y<maxY;y++){const xmin=centerX+(-width/2-panX)/s-y*shear-5,xmax=centerX+(width/2-panX)/s-y*shear+5;for(const c of cellRows[y]){if(c.x<xmin||c.x>xmax)continue;const key=y*W+c.x;if(sceneryBlocked.has(key))continue;
- if(s>3.2&&c.city&&c.x%2===0&&y%2===0&&noise(c.x,y,42)>.37&&at(c.x+1,y)&&at(c.x,y+1))drawMiniHouse(c,s);
+ if(s>3.2&&c.city&&(c.x+y)%2===0&&noise(c.x,y,42)>.30&&at(c.x+1,y)&&at(c.x,y+1))drawMiniHouse(c,s);
  else if(c.tree||(!c.city&&noise(c.x,y,49)>.975))drawTree(c,s)
  }}}
  drawRoutes();drawNodes();for(const p of decorations)drawModel(p);renderLabels();
@@ -218,6 +219,6 @@ document.getElementById('branch-close').onclick=()=>{panel.hidden=true;document.
 document.getElementById('branch-clear').onclick=()=>{activeBranch=null;redraw()};
 document.getElementById('place-close').onclick=()=>document.getElementById('place-info').hidden=true;
 canvas.addEventListener('keydown',e=>{const delta={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(delta){panX+=delta[0]*canvasRatio;panY+=delta[1]*canvasRatio;redraw()}else if(e.key==='Home')jumpTo('名古屋');else if(e.key==='+'||e.key==='=')zoomAt(1.25);else if(e.key==='-')zoomAt(.8);else return;e.preventDefault()});
-focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-14',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0),railStyle:'sleepers-and-stations',heritageScale:2.1,terrainStyle:'storybook-board',coastVertices:1342};
+focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-14.1',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0),railStyle:'sleepers-and-stations',heritageScale:2.1,terrainStyle:'storybook-board',coastVertices:1342};
 })();
 </script></body></html>
