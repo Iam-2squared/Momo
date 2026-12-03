@@ -151,10 +151,17 @@ else if(m==='dome'){B(0,0,0,.9,'#b5a28b',2.4,1.8);B(.75,.3,.9,.6,'#aa9a84',.9,1)
 else if(m==='church'){B(0,.3,0,1,'#e5ddd0',2.1,1.7);B(.2,.2,1,.3,'#80564d',1.8,1.9);B(.8,.1,1.3,.9,'#d9c7ac',.5,.6)}
 else{B(0,0,0,.85,'#d7c7ad',2.5,2);B(-.05,-.05,.85,.25,'#697b80',2.6,2.1);B(1.7,.4,1.1,.7,'#aaa69a',.4,.4)}}
 function showPlace(p){document.getElementById('place-title').textContent=p.name;document.getElementById('place-kind').textContent=mandatory.has(p.id)?'必須チェックポイント':p.kind==='cultural'?'世界文化遺産':p.kind==='natural'?'世界自然遺産':p.model?'ランドマーク':(p.pref||'チェックポイント');document.getElementById('place-info').hidden=false}
+// Sparse miniature buildings stay clear of board spaces, track corridors and monuments.
+const sceneryBlocked=new Set();
+function blockScenery(x,y,r){x=Math.floor(x);y=Math.floor(y);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)sceneryBlocked.add((y+j)*W+x+i)}
+for(const r of routeLines)if(r.mode!=='air'&&r.mode!=='ferry')for(const p of r.pts)blockScenery(p[0],p[1],3);
+for(const p of pointById.values())blockScenery(p.x,p.y,4);
+for(const p of decorations)blockScenery(p.x,p.y,5);
+function drawMiniHouse(c,s){const x=c.x+.12,y=c.y+.12,z=c.z,w=.72,d=.71,r=noise(c.x,c.y,44),tall=r>.78,hh=tall?1.3:.43+r*.42;const wall=tall?'#c9d3d4':r>.42?'#f1e5c9':'#ded8c9';block(x,y,z,hh,wall,w,d);if(tall){block(x+.07,y+.07,z+hh,.12,'#6d8588',w-.14,d-.14);for(let i=0;i<3;i++){const a=xy(x+.12,y+d,z+.24+i*.32),b=xy(x+w-.12,y+d,z+.24+i*.32);ctx.strokeStyle='#77939e';ctx.lineWidth=Math.max(.6,s*.075);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}}else{const roof=r>.42?'#a35f4d':'#687e83',a=xy(x-.05,y-.05,z+hh),b=xy(x+w+.05,y-.05,z+hh),d0=xy(x-.05,y+d+.05,z+hh),e=xy(x+w+.05,y+d+.05,z+hh),u=xy(x+w*.5,y-.05,z+hh+.27),v=xy(x+w*.5,y+d+.05,z+hh+.27);poly([a,u,v,d0],roof);poly([u,b,e,v],shade(roof,.82));poly([d0,v,e],shade(wall,.82))}}
 function draw(){queued=false;ctx.imageSmoothingEnabled=false;ctx.fillStyle='#438e9e';ctx.fillRect(0,0,width,heightPx);const s=scale();ctx.fillStyle='#6aabba55';for(let y=8;y<heightPx;y+=17)for(let x=(y%34?9:23);x<width;x+=34){if(noise(x,y,9)>.28)ctx.fillRect(x,y,Math.max(2,Math.min(9,Math.round(s*.65))),1)}
 const depth=topDown?1:.65,step=s>=1.25?1:Math.min(32,2**Math.ceil(Math.log2(1.25/s))),drawRows=lodRows(step);
 const ys=Math.max(0,Math.floor((centerY+(-heightPx/2-panY)/s)/depth/step)-2),ye=Math.min(drawRows.length,Math.ceil(((centerY+(heightPx/2-panY)/s)/depth+34)/step));
-const lodHeight=step===1?null:lodHeightCache.get(step);
+const lodHeight=step===1?null:lodHeightCache.get(step),houses=[];
 function neighborHeight(x,y){if(x<0||y<0||x>=W||y>=H)return 0;return step===1?height(x,y):(lodHeight.get(y*W+x)||0)}
 // With x right, y down-right and z up, the visible faces are WEST and SOUTH.
 // Paint east-to-west within each row, then north-to-south, so near surfaces cover far ones.
@@ -167,10 +174,11 @@ for(let row=ys;row<ye;row++){const entries=drawRows[row];const worldY=row*step,s
  if(!topDown){if(!at(x-1,y))poly([a,d,xy(x,y+1,0),xy(x,y,0)],shade(color,.83),true);if(!at(x,y+1))poly([d,e,xy(x+1,y+1,0),xy(x,y+1,0)],shade(color,.75),true)}
  const slope=(zb+ze-za-zd)*.035+(za+zb-zd-ze)*.045,light=Math.round(Math.max(.82,Math.min(1,1+slope))*20)/20;
  poly([a,b,e,d],light===1?color:shade(color,light),true);
+ if(s>4&&c.city&&x%2===0&&y%2===0&&noise(x,y,42)>.53&&!sceneryBlocked.has(y*W+x)&&at(x+1,y)&&at(x,y+1))houses.push(c);
  if(s>3&&c.tree){const [tx,ty]=xy(x+.5,y+.5,z);ctx.fillStyle='#38543a38';ctx.beginPath();ctx.ellipse(tx+s*.18,ty+s*.03,s*.42,s*.21,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#826f4a';ctx.fillRect(tx-s*.055,ty-s*.4,s*.11,s*.45);for(const [dx,dy,r,col] of [[-.19,-.49,.29,'#4d8047'],[.17,-.50,.32,'#598d4b'],[0,-.76,.30,'#73a65a']]){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(tx+s*dx,ty+s*dy,s*r,s*r*.84,0,0,Math.PI*2);ctx.fill()}}
  }else{const a=xy(x,y,z),b=xy(x+step,y,z),d=xy(x,y+step,z),e=xy(x+step,y+step,z);poly([a,b,e,d],color,true)}
 }}
-drawRoutes();drawNodes();for(const p of decorations)drawModel(p);renderLabels();
+for(const c of houses)drawMiniHouse(c,s);drawRoutes();drawNodes();for(const p of decorations)drawModel(p);renderLabels();
 }
 function redraw(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 
@@ -196,6 +204,6 @@ document.getElementById('branch-close').onclick=()=>{panel.hidden=true;document.
 document.getElementById('branch-clear').onclick=()=>{activeBranch=null;redraw()};
 document.getElementById('place-close').onclick=()=>document.getElementById('place-info').hidden=true;
 canvas.addEventListener('keydown',e=>{const delta={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(delta){panX+=delta[0]*canvasRatio;panY+=delta[1]*canvasRatio;redraw()}else if(e.key==='Home')jumpTo('名古屋');else if(e.key==='+'||e.key==='=')zoomAt(1.25);else if(e.key==='-')zoomAt(.8);else return;e.preventDefault()});
-focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-13',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0),railStyle:'sleepers-and-stations',heritageScale:2.1,terrainStyle:'smooth-miniature'};
+focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-13.1',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0),railStyle:'sleepers-and-stations',heritageScale:2.1,terrainStyle:'smooth-miniature'};
 })();
 </script></body></html>
