@@ -71,21 +71,56 @@ function block(x,y,z,h,col,w=1,d=1){let a=xy(x,y,z+h),b=xy(x+w,y,z+h),c=xy(x+w,y
 const pointById=new Map(),occupied=new Set();
 function sitePosition(lon,lat){const [x,y]=coord(lon,lat);let ix=Math.floor(x),iy=Math.floor(y);if(!at(ix,iy)){let found=false;for(let r=1;r<=6&&!found;r++)for(let j=-r;j<=r&&!found;j++)for(let i=-r;i<=r&&!found;i++)if(at(ix+i,iy+j)){ix+=i;iy+=j;found=true}}return {x:ix+.5,y:iy+.5,z:height(ix,iy)}}
 for(const [id,name,lon,lat,kind,pref] of gamePoints){const pos=sitePosition(lon,lat);pointById.set(id,{id,name,kind,pref,...pos});occupied.add(Math.floor(pos.y)*W+Math.floor(pos.x))}
-const decorations=gameModels.map(([id,name,lon,lat,model,kind])=>{const p=sitePosition(lon,lat);let best=null;for(let r=2;r<=7&&!best;r++)for(const [dx,dy] of [[r,-r],[-r,-r],[r,r],[-r,r],[r,0],[-r,0],[0,-r],[0,r]]){const x=Math.floor(p.x)+dx,y=Math.floor(p.y)+dy,key=y*W+x;if(at(x,y)&&at(x+1,y)&&at(x,y+1)&&!occupied.has(key)){best={x:x+.5,y:y+.5,z:height(x,y)};occupied.add(key);break}}const d={id,name,model,kind,...(best||p)};pointById.set(id,{...p,id,name,kind});return d});
+const decorations=gameModels.map(([id,name,lon,lat,model,kind])=>{const p=sitePosition(lon,lat);let best=null;for(let r=4;r<=10&&!best;r++)for(const [dx,dy] of [[r,-r],[-r,-r],[r,r],[-r,r],[r,0],[-r,0],[0,-r],[0,r]]){const x=Math.floor(p.x)+dx,y=Math.floor(p.y)+dy,key=y*W+x;if(at(x,y)&&at(x+1,y)&&at(x,y+1)&&!occupied.has(key)){best={x:x+.5,y:y+.5,z:height(x,y)};occupied.add(key);break}}const d={id,name,model,kind,...(best||p)};pointById.set(id,{...p,id,name,kind});return d});
 const modeColors={rail:'#f6d778',express:'#f5a851',shinkansen:'#fff1ba',bus:'#e9a96d',walk:'#d9ead3',ropeway:'#c8b0e7',air:'#a7e2ff',ferry:'#a0dbed'};
 const routeLines=gameRoutes.map(([id,from,to,mode,coordinates])=>{const a=pointById.get(from),b=pointById.get(to);const raw=coordinates.map(([lon,lat])=>coord(lon,lat));if(a)raw[0]=[a.x,a.y];if(b)raw[raw.length-1]=[b.x,b.y];const pts=[];const sea=mode==='air'||mode==='ferry';for(let i=0;i<raw.length-1;i++){const [x,y]=raw[i],[nx,ny]=raw[i+1];const steps=sea?1:Math.max(1,Math.ceil(Math.hypot(nx-x,ny-y)));for(let j=0;j<steps;j++){const t=j/steps,xx=x+(nx-x)*t,yy=y+(ny-y)*t;pts.push([xx,yy,sea?.2:height(Math.floor(xx),Math.floor(yy))+.12])}}const last=raw.at(-1);if(last)pts.push([...last,sea?.2:height(Math.floor(last[0]),Math.floor(last[1]))+.12]);return {id,mode,pts,from,to,bounds:[Math.min(...raw.map(p=>p[0])),Math.min(...raw.map(p=>p[1])),Math.max(...raw.map(p=>p[0])),Math.max(...raw.map(p=>p[1]))]}});
 function visible(x,y,z=0,margin=50){const [px,py]=xy(x,y,z);return px>=-margin&&py>=-margin&&px<=width+margin&&py<=heightPx+margin}
 
 // Board cells are distributed at consistent world-space intervals, not per input vertex.
-function boardSamples(pts,spacing=2.65){const out=[];if(pts.length<2)return out;let total=0,next=spacing*.85;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<1e-6)continue;while(next<=total+d){const t=(next-total)/d;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]);next+=spacing}total+=d}if(out.length&&total-(next-spacing)<spacing*.48)out.pop();return out}
-const boardColors={rail:'#f7f3df',express:'#ffe3a1',shinkansen:'#fff0b5',bus:'#efbc88',walk:'#c9e4ab',ropeway:'#d9c4f4',air:'#a9dcf7',ferry:'#96dbdf'};
-const boardRoutes=routeLines.map(r=>({...r,cells:boardSamples(r.pts,r.mode==='air'?4.5:r.mode==='ferry'?3.4:2.65),key:[r.from,r.to].sort().join('|')+'|'+r.mode}));
+
+function boardSamples(pts,spacing=7){const out=[];if(pts.length<2)return out;let total=0,next=spacing;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<1e-6)continue;while(next<=total+d){const t=(next-total)/d;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]);next+=spacing}total+=d}if(out.length&&total-(next-spacing)<spacing*.55)out.pop();return out}
+const boardColors={rail:'#2879c7',express:'#d4633f',shinkansen:'#e1b348',bus:'#ca8a36',walk:'#6ca75b',ropeway:'#9573bc',air:'#529bd8',ferry:'#4eb7bd'};
+const isRail=m=>m==='rail'||m==='express'||m==='shinkansen';
+const boardRoutes=routeLines.map(r=>({...r,cells:boardSamples(r.pts,r.mode==='air'?13:r.mode==='ferry'?10:7),key:[r.from,r.to].sort().join('|')+'|'+(isRail(r.mode)?'rail':r.mode)}));
 const uniqueRoutes=[...new Map(boardRoutes.map(r=>[r.key,r])).values()];
-function tile(px,py,w,hh,color,station=false){const x=px-w/2,y=py-hh/2,r=Math.min(2.5,w*.15);ctx.fillStyle='#23383f';ctx.beginPath();ctx.roundRect(x-.8,y+.8,w+1.6,hh+1.8,r);ctx.fill();ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,hh,r);ctx.fill();if(w>=5){ctx.strokeStyle=station?'#fff2be':'#fffdf0';ctx.lineWidth=Math.min(1.2,w*.10);ctx.stroke();ctx.fillStyle='#ffffff4a';ctx.fillRect(x+r,y+1,Math.max(0,w-2*r),Math.min(1.4,hh*.18))}}
-function drawRoutes(){if(!showRoutes)return;const s=scale(),w=Math.max(2.4,Math.min(25,s*1.52)),hh=Math.max(2,Math.min(17,s*.99));ctx.save();const seen=new Set(),drawn=new Set();const routes=activeBranch?[...boardRoutes].sort((a,b)=>Number(activeBranch.has(a.id))-Number(activeBranch.has(b.id))):uniqueRoutes;for(const r of routes){const selected=!!activeBranch&&activeBranch.has(r.id);if(seen.has(r.key)&&!selected)continue;seen.add(r.key);const [x0,y0,x1,y1]=r.bounds;const p0=xy(x0,y0,20),p1=xy(x1,y1,0);if(p1[0]<-30||p0[0]>width+30||p1[1]<-30||p0[1]>heightPx+30)continue;ctx.globalAlpha=activeBranch&&!selected?.20:1;const color=selected?'#ffe295':boardColors[r.mode]||'#f7f3df';const stride=Math.max(1,Math.ceil(3.2/(s*1.7)));for(let i=0;i<r.cells.length;i+=stride){const [x,y,z]=r.cells[i],[px,py]=xy(x,y,z+.12);if(px<-w||px>width+w||py<-hh||py>heightPx+hh)continue;const key=Math.round(px/Math.max(2,w*.65))+':'+Math.round(py/Math.max(2,hh*.65));if(drawn.has(key)&&!selected)continue;drawn.add(key);tile(px,py,w,hh,color)}}ctx.restore()}
-function drawNodes(){if(!showRoutes)return;const s=scale();ctx.save();const drawn=new Set();for(const p of [...pointById.values()].sort((a,b)=>Number(mandatory.has(b.id))-Number(mandatory.has(a.id)))){if(!gamePointIds.has(p.id)||!visible(p.x,p.y,p.z,30))continue;const [x,y]=xy(p.x,p.y,p.z+.35),major=mandatory.has(p.id),w=Math.max(major?5:3.5,Math.min(major?34:24,s*(major?2.15:1.65))),hh=w*.68;const key=Math.round(x/Math.max(4,w*.7))+':'+Math.round(y/Math.max(4,hh*.7));if(drawn.has(key))continue;drawn.add(key);tile(x,y,w,hh,major?'#e8b34f':'#e8efe7',true);if(major&&w>9){ctx.fillStyle='#71532f';ctx.fillRect(x-w*.26,y-1,w*.52,2)}}ctx.restore()}
+const nodeOrder=[...pointById.values()].sort((a,b)=>Number(mandatory.has(a.id))-Number(mandatory.has(b.id)));
+function tile(px,py,w,hh,color,station=false){
+ const x=px-w/2,y=py-hh/2,edge=Math.max(1,Math.min(3,w*.09));
+ ctx.fillStyle='#233840';ctx.fillRect(x-edge,y+edge,w+edge*2,hh+edge*2);
+ ctx.fillStyle='#f8f5e8';ctx.fillRect(x-edge,y-edge,w+edge*2,hh+edge*2);
+ ctx.fillStyle=shade(color,.72);ctx.fillRect(x,y,w,hh);
+ ctx.fillStyle=color;ctx.fillRect(x,y,w-edge,hh-edge);
+ if(w>8){ctx.fillStyle='#ffffff45';ctx.fillRect(x,y,w-edge,edge);ctx.fillRect(x,y,edge,hh-edge)}
+}
+function pathPoints(pts){ctx.beginPath();for(let i=0;i<pts.length;i++){const p=pts[i];i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}}
+function railTrack(pts,w,selected){
+ pathPoints(pts);ctx.lineCap='butt';ctx.lineJoin='round';ctx.strokeStyle='#35464b';ctx.lineWidth=w+2;ctx.stroke();
+ ctx.strokeStyle=selected?'#ffe5a1':'#f6f3e5';ctx.lineWidth=w;ctx.stroke();
+ ctx.strokeStyle='#a8aaa3';ctx.lineWidth=w*.65;ctx.stroke();
+ if(w<3.2){ctx.strokeStyle='#4c5558';ctx.lineWidth=Math.max(.7,w*.30);ctx.stroke();return}
+ let distance=0,next=w*.28;const spacing=Math.max(3,w*.47);ctx.beginPath();
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<.0001)continue;
+  while(next<=distance+d){const t=(next-distance)/d,px=a[0]+dx*t,py=a[1]+dy*t,half=w*.31;if(px>=-w&&px<=width+w&&py>=-w&&py<=heightPx+w){ctx.moveTo(px-dy/d*half,py+dx/d*half);ctx.lineTo(px+dy/d*half,py-dx/d*half)}next+=spacing}distance+=d}
+ ctx.strokeStyle='#40464a';ctx.lineWidth=Math.max(1,w*.21);ctx.stroke();
+ // Two narrow continuous rails, drawn along the track edges.
+ for(const side of [-1,1]){ctx.beginPath();for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,off=w*.23*side;const px=pts[i][0]-(b[1]-a[1])/d*off,py=pts[i][1]+(b[0]-a[0])/d*off;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.strokeStyle='#e7e7df';ctx.lineWidth=Math.max(.7,w*.10);ctx.stroke()}
+}
+function drawRoutes(){if(!showRoutes)return;const s=scale(),w=Math.max(1.1,Math.min(30,s*1.65)),seen=new Set(),marks=[],drawn=new Set();ctx.save();
+ const routes=activeBranch?[...boardRoutes].sort((a,b)=>Number(activeBranch.has(a.id))-Number(activeBranch.has(b.id))):uniqueRoutes;
+ for(const r of routes){const selected=!!activeBranch&&activeBranch.has(r.id);if(seen.has(r.key)&&!selected)continue;seen.add(r.key);const [x0,y0,x1,y1]=r.bounds,p0=xy(x0,y0,20),p1=xy(x1,y1,0);if(p1[0]<-45||p0[0]>width+45||p1[1]<-45||p0[1]>heightPx+45)continue;ctx.globalAlpha=activeBranch&&!selected?.20:1;
+ const pts=r.pts.map(p=>xy(p[0],p[1],p[2]+.17));if(pts.length<2)continue;
+ if(isRail(r.mode)){railTrack(pts,w,selected)}
+ else{pathPoints(pts);ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(r.mode==='walk'?[w*.16,w*.35]:r.mode==='air'||r.mode==='ferry'?[w*.7,w*.55]:[]);ctx.strokeStyle='#f5f0df';ctx.lineWidth=Math.max(1,w*.87);ctx.stroke();ctx.strokeStyle=selected?'#e1ae4f':boardColors[r.mode];ctx.lineWidth=Math.max(.65,w*.48);ctx.stroke();ctx.setLineDash([])}
+ if(s>=.75){for(const p of r.cells){const [px,py]=xy(p[0],p[1],p[2]+.2);if(px<-w||px>width+w||py<-w||py>heightPx+w)continue;const key=Math.round(px/Math.max(3,w))+':'+Math.round(py/Math.max(3,w));if(drawn.has(key)&&!selected)continue;drawn.add(key);marks.push([px,py,selected?'#f4c55d':boardColors[r.mode],ctx.globalAlpha])}}
+ }
+ const tw=Math.max(4,Math.min(42,s*2.5));for(const [x,y,c,alpha] of marks){ctx.globalAlpha=alpha;tile(x,y,tw,tw*.72,c)}ctx.restore()
+}
+function drawNodes(){if(!showRoutes)return;const s=scale();ctx.save();for(const p of nodeOrder){if(!gamePointIds.has(p.id)||!visible(p.x,p.y,p.z,40))continue;const [x,y]=xy(p.x,p.y,p.z+.4),major=mandatory.has(p.id),w=Math.max(major?3.5:2.5,Math.min(major?52:40,s*(major?3.4:2.8))),hh=w*.75;
+ const color=p.id==='nagoya'?'#e8b64d':p.id==='tokyo'?'#e8b64d':major?'#775ab0':'#2879c7';tile(x,y,w,hh,color,true);
+ if(major&&w>12){ctx.fillStyle='#faf0d7';ctx.fillRect(x-w*.25,y-hh*.13,w*.50,hh*.35);ctx.fillStyle='#364c62';ctx.fillRect(x-w*.08,y+hh*.01,w*.16,hh*.20);ctx.fillStyle='#d4c6ed';ctx.fillRect(x-w*.33,y-hh*.25,w*.66,hh*.14)}
+ }ctx.restore()}
 const gamePointIds=new Set(gamePoints.map(p=>p[0]));
-function drawModel(p){if(!visible(p.x,p.y,p.z,65))return;const x=p.x-1,y=p.y-1,z=p.z+.03,B=(dx,dy,dz,h,c,w=1,d=1)=>block(x+dx,y+dy,z+dz,h,c,w,d);const m=p.model;
+function drawModel(p){const s=scale();if(s<.7||!visible(p.x,p.y,p.z,Math.max(65,s*10)))return;const size=(p.kind==='cultural'||p.kind==='natural')?2.1:1.85,x=p.x-1*size,y=p.y-1*size,z=p.z+.03,B=(dx,dy,dz,h,c,w=1,d=1)=>block(x+dx*size,y+dy*size,z+dz*size,h*size,c,w*size,d*size);const m=p.model;
 if(m==='castle'){B(0,0,0,.5,'#7d8580',2.7,2.4);for(let i=0;i<3;i++){const o=i*.36,w=2.4-i*.7;B(.15+o,.1+o,.5+i*.85,.6,'#f3e9ce',w,w*.85);B(o,o,.99+i*.85,.27,'#3c696b',w+.3,w*.85+.3)}}
 else if(m==='temple'||m==='onsen'){B(0,0,0,.25,'#9c8b72',2.6,2.2);B(.2,.25,.25,1,'#ad6243',2.2,1.6);B(0,0,1.25,.30,'#40575b',2.6,2.1);B(.3,.3,1.55,.30,'#40575b',2,1.5);B(.6,.55,1.85,.2,'#607575',1.4,1)}
 else if(m==='torii'){B(.1,.5,0,2,'#c34f37',.36,.36);B(1.9,.5,0,2,'#c34f37',.36,.36);B(0,.4,1.45,.25,'#cd5a39',2.4,.45);B(-.15,.25,2,.3,'#713c30',2.7,.7)}
@@ -143,6 +178,6 @@ document.getElementById('branch-close').onclick=()=>{panel.hidden=true;document.
 document.getElementById('branch-clear').onclick=()=>{activeBranch=null;redraw()};
 document.getElementById('place-close').onclick=()=>document.getElementById('place-info').hidden=true;
 canvas.addEventListener('keydown',e=>{const delta={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(delta){panX+=delta[0]*canvasRatio;panY+=delta[1]*canvasRatio;redraw()}else if(e.key==='Home')jumpTo('名古屋');else if(e.key==='+'||e.key==='=')zoomAt(1.25);else if(e.key==='-')zoomAt(.8);else return;e.preventDefault()});
-focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-11',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0)};
+focusStart();resize();canvas.style.visibility='visible';document.getElementById('terrain-fallback').style.display='none';if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);window.momoTerrain={region:'japan-all',landCells:367617,grid:[W,H],tileCssPixels:WORLD_TILE_PX,source:'Natural Earth 1:10m',version:'japan-world-12',routes:gameRoutes.length,models:gameModels.length,checkpoints:gamePoints.length,chapters:gameChapters.length,fixedScale:false,boardTiles:boardRoutes.reduce((n,r)=>n+r.cells.length,0),railStyle:'sleepers-and-stations',heritageScale:2.1};
 })();
 </script></body></html>
