@@ -1,0 +1,25 @@
+{
+  "id": "/world.html",
+  "name": "TIM",
+  "short_name": "TIM",
+  "lang": "ja",
+  "start_url": "/world.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#427f92",
+  "theme_color": "#244b37",
+  "icons": [
+    {
+      "src": "/tim-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/tim-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
